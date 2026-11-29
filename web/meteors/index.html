@@ -183,6 +183,8 @@
   .sources h3 { margin: 14px 0 4px; font-size: 0.78rem; color: var(--mint); letter-spacing: 0.08em; }
   .sources ul { padding-left: 1.2em; margin: 0; } .sources li, .sources p { margin: 0 0 6px; }
   .sources .close { position: absolute; right: 10px; top: 10px; }
+  .sources details { margin-top: 4px; } .sources summary { cursor: pointer; color: var(--mint); }
+  .sources pre.lic { white-space: pre-wrap; font-size: 0.66rem; line-height: 1.5; color: var(--text-dim); margin: 6px 0 0; }
 
   .msg { position: fixed; inset: 0; display: none; place-items: center; z-index: 9; padding: 24px; text-align: center; color: var(--text-dim); background: rgba(2, 6, 15, .85); }
   .msg.on { display: grid; }
@@ -316,7 +318,6 @@
   .icon-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; }
   .icon-btn:hover { background: #10263a; }
   .icon-btn[aria-pressed="true"] { background: var(--mint); color: var(--navy-800); border-color: var(--mint); }
-  #constBtn[aria-disabled="true"] { cursor: default; }
   #viewReset[aria-disabled="true"] { opacity: 0.4; cursor: default; }
   #constBtn svg circle { fill: currentColor; stroke: none; }
   #constBtn svg { width: 22px; height: 22px; stroke-width: 1.6; }
@@ -326,6 +327,7 @@
   .corners { position: absolute; z-index: 3; pointer-events: none; }
   .corners .icon-btn { position: absolute; bottom: 0; width: 44px; height: 44px; pointer-events: auto; color: #a9e9cf; }
   #constBtn { left: 0; } #viewReset { right: 0; }
+  .corners .icon-btn[aria-pressed="true"] { background: var(--mint); color: var(--navy-800); border-color: var(--mint); } /* オンのときはミントで塗る */
   .stats { position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none; text-shadow: 0 0 8px #02060f, 0 0 2px #02060f;
     display: flex; flex-direction: column; gap: 10px; }
   .tot { display: flex; flex-direction: column; line-height: 1; pointer-events: auto; }
@@ -446,8 +448,7 @@
       </svg>
     </div>
     <div class="corners" id="corners">
-      <!-- 星座線は段階4で。いまは見た目だけ -->
-      <button type="button" class="icon-btn" id="constBtn" aria-label="星座線を表示（準備中）" aria-pressed="false" aria-disabled="true" title="準備中">
+      <button type="button" class="icon-btn" id="constBtn" aria-label="星座線を表示" aria-pressed="false">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17L9 12L14 14L20 6"/><circle cx="4" cy="17" r="1.8"/><circle cx="9" cy="12" r="1.8"/><circle cx="14" cy="14" r="1.8"/><circle cx="20" cy="6" r="1.8"/></svg>
       </button>
       <button type="button" class="icon-btn" id="viewReset" aria-label="視点を真上に戻す" aria-disabled="true">
@@ -517,6 +518,19 @@
     <li>放射点：<span id="srcRadiant">—</span>。その夜にその地域で GMN が記録した、その群の流星の地心放射点（RAgeo・DECgeo）の中央値です（目安。2026-11-28 から。しし座流星群は前は <a href="https://www.ta3.sk/IAUC22DB/MDC2022/Roje/pojedynczy_obiekt.php?kodstrumienia=00013" target="_blank" rel="noopener">IAU 流星データセンター</a>の赤経 154.4°・赤緯 +21.4° を使っていました）。主な流星群がいくつか流れると、うっすら光らせています（演出）</li>
     <li>天の川：ESO の全天の天の川パノラマ「The Milky Way panorama」（画像 eso0932a。クレジット <a href="https://www.eso.org/public/images/eso0932a/" target="_blank" rel="noopener">ESO/S. Brunier</a>。<a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="noopener">CC BY 4.0</a>）を、2048×1024 に縮めて少しぼかし、その時刻・その場所の空の向きに描き直しています（加工）。地上で撮った写真をつなげたものです。画像の図法は公式には書かれていないので、銀河座標の正距円筒図法として大小マゼラン雲・アンドロメダ銀河の位置で確かめました（天の川の位置は目安）。月明かりや薄明があるとうすくしています</li>
     <li>月：位置と満ち欠けは簡単な式で計算しています（2026-11-18 の夜で、国立天文台の月の入り〈福岡 19日 0:50・大阪 0:28・東京 0:10〉と 2〜3分、NASA の輝面比〈11/18 21時 約60%〉と 0.2% 以内で合うことを確かめました）。見やすいように実際（約0.5°）より大きく描いています。月が出ているあいだは空を明るくし、暗い星と天の川をうすくしています（目安）</li>
+    <li>星座線（左下のボタン）：<a href="https://github.com/ofrohn/d3-celestial" target="_blank" rel="noopener">d3-celestial</a> の星座線のデータ（constellations.lines.json。IAU の星座のページをもとに作者が一部を直した線）を、ヒッパルコス星表の星（0.05°以内）の番号に直して、星と同じ投影で引いています。おおぐま座ξ星は星表に位置がないので、d3-celestial の座標のままです。星座名は<a href="https://www.nao.ac.jp/new-info/constellation2.html" target="_blank" rel="noopener">国立天文台「星座名・星座略符一覧」</a>。その夜の主な流星群の放射点がある星座（d3-celestial の星座の境界データ〈もとは Davenhall &amp; Leggett 1989, VizieR VI/49〉で、B1875 の座標に直して判定）を金色にしています。放射点が星座の境目の近くにあると、流星群の名前とちがう星座になることがあります（ペルセウス座流星群→カシオペヤ座、4月こと座流星群→ヘルクレス座）
+      <details><summary>d3-celestial のライセンス（BSD-3-Clause）</summary><pre class="lic" lang="en">Copyright (c) 2015, Olaf Frohn
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre></details></li>
     <li>日の入り・日の出・太陽と星の動きは、おおよその式で計算しています</li>
   </ul>
   <p>非公式のファンメイド試作です。</p>
@@ -930,6 +944,8 @@ function drawSky(now) {
   const magCut = 6 - 2.2 * ml;
   if (starFade > 0) drawStars(starFade, magCut);
 
+  drawConstellations(); // 星座線（左下のボタンでオンのときだけ。2026-11-28 段階4）
+
   drawMoon(mo);
 
   // 空の大きな線：天の赤道と黄道（大きな円は魚眼ではふちに向かって大きく曲がる）
@@ -1007,6 +1023,49 @@ function drawStars(starFade, magCut) {
   for (let k = 0; k < STAR_LEVELS; k++) if (paths[k]) { ctx.fillStyle = starFills[k]; ctx.fill(paths[k]); }
 }
 
+// 星座線：d3-celestial の線（BSD-3-Clause）を、ヒッパルコス星表の星の番号の組に直したもの（data/constellations.json。
+// scripts/gmn/build_constellations.py）。星の点と同じ投影で引く。線は1px・不透明度0.35、名前は小さく。
+// その夜の主な流星群の放射点がある星座（星座の境界で判定）だけ、金色の1.5pxの線と太字の名前で（2026-11-28 オーナーの改修案）
+let constOn = false, conData = null, conTab = null, conLoading = null;
+function prepConst(d) {
+  const pos = new Map();
+  for (const [k, v] of Object.entries(d.stars)) pos.set(+k, v);
+  for (const [k, v] of Object.entries(d.extra || {})) pos.set(+k, v);
+  const sc = ([ra, dec]) => [ra * DEG, Math.sin(dec * DEG), Math.cos(dec * DEG)];
+  conTab = d.cons.map(c => ({ id: c.id, ja: c.ja, lines: c.lines.map(l => l.map(h => sc(pos.get(h)))), label: sc(c.label) }));
+  conData = d;
+}
+function drawConstellations() {
+  if (!constOn || !conTab) return;
+  const lst = (gmst(simT) + city.lon) * DEG, sl = Math.sin(city.lat * DEG), cl = Math.cos(city.lat * DEG), C = VIEW.c;
+  const hl = night && conData.radiant_con ? conData.radiant_con[night.file] : null;
+  const hor = ([ra, sd, cd]) => { const H = lst - ra, ch = Math.cos(H); return [-cd * Math.sin(H), sd * cl - cd * ch * sl, sl * sd + cl * cd * ch]; };
+  const vis = v => v[2] > -0.03 && v[0] * C[0] + v[1] * C[1] + v[2] * C[2] > 0; // 地平線より上（少し下まで）・見ている半球
+  const norm = new Path2D(), gold = new Path2D(), labels = [];
+  for (const c of conTab) {
+    const pth = c.id === hl ? gold : norm;
+    for (const line of c.lines) {
+      let prev = null;
+      for (const st of line) {
+        const v = hor(st), ok = vis(v), p = ok ? projV(v[0], v[1], v[2]) : null;
+        if (p && prev) { pth.moveTo(prev[0], prev[1]); pth.lineTo(p[0], p[1]); }
+        prev = p;
+      }
+    }
+    const lv = hor(c.label);
+    if (lv[2] > 0.05 && vis(lv)) { const [x, y] = projV(lv[0], lv[1], lv[2]); if (Math.hypot(x - cx, y - cy) < R * 0.86) labels.push([x, y, c.ja, c.id === hl]); } // ふちに近い名前は切れるので出さない
+  }
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.strokeStyle = 'rgba(183,200,230,0.35)'; ctx.lineWidth = 1; ctx.stroke(norm);
+  ctx.strokeStyle = 'rgba(242,194,122,0.9)'; ctx.lineWidth = 1.5; ctx.stroke(gold);
+  const fs = Math.max(9, Math.min(12, S * 0.02));
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  for (const [x, y, t, h] of labels) {
+    ctx.font = `${h ? 700 : 400} ${h ? fs + 1.5 : fs}px "Zen Kaku Gothic New", sans-serif`;
+    ctx.fillStyle = h ? 'rgba(242,194,122,0.95)' : 'rgba(183,200,230,0.6)'; ctx.fillText(t, x, y);
+  }
+  ctx.restore();
+}
 // 天の赤道・黄道の線：点の計算は空が少し回ったとき（30秒ぶん）だけやり直す
 const skyLineCache = {};
 function drawSkyLine(fn, color, label) {
@@ -1435,6 +1494,17 @@ sky.addEventListener('pointermove', e => {
 });
 const endDrag = () => { if (skyDrag) { skyDrag = false; mw.key = ''; } }; // 指を離したら天の川を細かく描き直す
 sky.addEventListener('pointerup', endDrag); sky.addEventListener('pointercancel', endDrag);
+// 星座線のボタン：はじめはオフ。オンにしたとき、はじめてデータを読む（約14KB）
+const constBtn = document.getElementById('constBtn');
+constBtn.addEventListener('click', async () => {
+  if (!constOn && !conTab) {
+    constBtn.setAttribute('aria-busy', 'true');
+    try { conLoading = conLoading || fetch('data/constellations.json').then(r => r.json()); prepConst(await conLoading); }
+    catch (e) { conLoading = null; constBtn.removeAttribute('aria-busy'); return; }
+    constBtn.removeAttribute('aria-busy');
+  }
+  constOn = !constOn; constBtn.setAttribute('aria-pressed', String(constOn));
+});
 document.getElementById('viewReset').addEventListener('click', () => { if (isZenith()) return; setView([0, 0, 1], [0, 1, 0]); VIEW.up = [0, 1, 0]; VIEW.rt = [-1, 0, 0]; VIEW.ver++; mw.key = ''; });
 
 // ---------- 時間を進める ----------
