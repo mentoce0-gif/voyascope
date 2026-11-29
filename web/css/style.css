@@ -1753,3 +1753,52 @@ dialog.greeting > .card-inner > .greet-actions .btn-primary { background: none; 
 @media (min-width: 1181px) {
   #app:not(.has-selected):not(.list-planned) .tips-bar { --right-gap: 372px; }
 }
+
+/* ---------- PC：はじめの画面の情報を減らす（2026-11-29 オーナー） ----------
+   同じものを2か所に出さない・説明は押したら出す・下のバーを1段に。スマホ（900px まで）は変えない */
+.help-btn { display: none; }
+@media (min-width: 901px) {
+  /* 環の説明：「環」の横の「?」で出す */
+  .help-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    margin-left: -6px;
+    padding: 0;
+    border: 1px solid var(--mint-dim);
+    border-radius: 50%;
+    background: none;
+    color: var(--text-dim);
+    font: 700 0.7rem "JetBrains Mono", ui-monospace, monospace;
+    cursor: pointer;
+  }
+  .help-btn[aria-expanded="true"] { color: var(--navy-900); background: var(--mint); border-color: var(--mint); }
+  .help-btn:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+  #app:not(.show-scale-note) .scale-note { display: none; }
+  /* 「現在の地球」：日時は右上の時計と同じなので出さない */
+  .earth-info dt:first-of-type, .earth-info dd:first-of-type { display: none; }
+  /* 射場の名前：打ち上げ予定のみ（これから行く）のときだけいつも出す。ほかはひし形だけで、マウスを乗せる・選ぶと出る */
+  #app:not([data-view="launches"]) .site-marker:not(.selected):not(.peek):not(.beacon):not(.soon) .tag { visibility: hidden; }
+  #app:not([data-view="launches"]) .site-marker:hover .tag,
+  #app:not([data-view="launches"]) .site-marker:focus-visible .tag { visibility: visible; }
+
+  /* 下のバー：タイムラインと表示の切り替えを1段に（入らない幅では2段）。ボタンを小さく */
+  .bottom-bar { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 28px; padding: 6px 20px calc(env(safe-area-inset-bottom) + 4px); }
+  .timeline { flex: 1 1 480px; max-width: 720px; gap: 8px; }
+  .round-btn { width: 30px; height: 30px; }
+  .round-btn svg { width: 13px; height: 13px; }
+  .timeline .btn, .controls-row .btn { min-height: 28px; padding: 0.2em 0.7em; font-size: 0.75rem; }
+  .slider-wrap { padding-bottom: 12px; }
+  .ticks { height: 11px; font-size: 9px; }
+  .controls-row { flex: none; gap: 10px; }
+  .fam-legend { gap: 10px; }
+  .controls-row .toggle { font-size: 0.74rem; }
+  .footnote, .bottom-bar .warning { flex-basis: 100%; }
+  .footnote { font-size: 0.68rem; }
+}
+/* PC の広い画面：右の列と同じものは上のバーに出さない（次の出来事・今夜の通過）。列が隠れているあいだは出す */
+@media (min-width: 1181px) {
+  #app:not(.has-selected):not(.list-planned) .next-chip { display: none; }
+  #app.tonight-in-panel:not(.has-selected):not(.list-planned) .tonight-chip { display: none; }
+}
