@@ -2,57 +2,18 @@
   "$comment": "Launch Library 2（The Space Devs）の打ち上げ予定から scripts/fetch-launches.mjs が作る。手で編集しない。宇宙機関の公式の発表ではない（画面では「参考」の印を付ける）",
   "source": "https://thespacedevs.com/llapi",
   "source_label": "Launch Library 2（The Space Devs）",
-  "fetched_at": "2026-11-29T07:27:39.747Z",
+  "fetched_at": "2026-11-29T20:31:51.512Z",
   "days_ahead": 45,
   "launches": [
     {
-      "id": "d74afbc7-0de5-491c-be05-4e9c31f736ac",
-      "net": "2026-11-29T15:47:23.000Z",
-      "precision": "sec",
-      "window_end": null,
-      "status": "go",
-      "status_label": "Go",
-      "status_ja": "日時が確かめられている",
-      "updated": "2026-11-29T02:38:09Z",
-      "rocket": {
-        "name": "Falcon 9",
-        "full_name": "Falcon 9 Block 5"
-      },
-      "provider": {
-        "name": "SpaceX",
-        "ja": "スペースX"
-      },
-      "mission": {
-        "name": "Cygnus CRS-2 NG-25",
-        "placeholder": false,
-        "type": "Resupply",
-        "type_ja": "物資の補給",
-        "orbit": "Low Earth Orbit",
-        "orbit_ja": "低軌道"
-      },
-      "site": {
-        "location_id": 12,
-        "name": "Cape Canaveral SFS, FL, USA",
-        "ja": "ケープカナベラル宇宙軍基地",
-        "short": "ケープカナベラル",
-        "pad": "Space Launch Complex 40",
-        "country": "USA",
-        "country_ja": "アメリカ",
-        "position": {
-          "lat": 28.56194122,
-          "lng": -80.57735736
-        }
-      }
-    },
-    {
       "id": "b0d27def-0a88-44c3-a947-1fd5b8503e2c",
-      "net": "2026-11-30T02:26:00.000Z",
-      "precision": "min",
+      "net": "2026-11-30T04:22:05.000Z",
+      "precision": "sec",
       "window_end": "2026-11-30T06:26:00.000Z",
       "status": "go",
       "status_label": "Go",
       "status_ja": "日時が確かめられている",
-      "updated": "2026-11-29T04:43:32Z",
+      "updated": "2026-11-29T17:24:31Z",
       "rocket": {
         "name": "Falcon 9",
         "full_name": "Falcon 9 Block 5"
@@ -169,7 +130,7 @@
       "status": "tbc",
       "status_label": "TBC",
       "status_ja": "日付はほぼ決まり、公式の確認を待っている",
-      "updated": "2026-11-23T16:43:43Z",
+      "updated": "2026-11-29T11:29:44Z",
       "rocket": {
         "name": "Falcon 9",
         "full_name": "Falcon 9 Block 5"
