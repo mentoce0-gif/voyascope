@@ -4,15 +4,15 @@
   "norad_id": 57800,
   "name": "XRISM",
   "format": "omm",
-  "epoch": "2026-11-28T10:52:25.738Z",
+  "epoch": "2026-11-28T10:52:25.739Z",
   "source": "https://celestrak.org/NORAD/elements/gp.php?CATNR=57800&FORMAT=JSON",
-  "fetched_at": "2026-11-28T20:06:25.978Z",
+  "fetched_at": "2026-11-29T07:27:35.772Z",
   "omm": {
     "OBJECT_NAME": "XRISM",
     "OBJECT_ID": "2023-137A",
-    "EPOCH": "2026-11-28T10:52:25.738752",
+    "EPOCH": "2026-11-28T10:52:25.739616",
     "MEAN_MOTION": 15.13650175,
-    "ECCENTRICITY": 0.0007637,
+    "ECCENTRICITY": 0.00076368,
     "INCLINATION": 31.0038,
     "RA_OF_ASC_NODE": 14.5664,
     "ARG_OF_PERICENTER": 183.4402,
@@ -22,7 +22,7 @@
     "NORAD_CAT_ID": 57800,
     "ELEMENT_SET_NO": 999,
     "REV_AT_EPOCH": 17776,
-    "BSTAR": 0.00015034,
+    "BSTAR": 0.00015033676,
     "MEAN_MOTION_DOT": 0.00002871,
     "MEAN_MOTION_DDOT": 0
   }
