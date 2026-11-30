@@ -661,6 +661,7 @@ function startApp({ craft, prefectures, events, launchesData, later }) {
     if (!isViewMode(mode)) return;
     viewMode = mode;
     saveView(mode);
+    app.dataset.view = mode; // PC：打ち上げ予定のみのときだけ、射場の名前をいつも出す（CSS）
     for (const b of viewSwitch.querySelectorAll("[data-view]")) b.setAttribute("aria-pressed", String(b.dataset.view === mode));
     centerView(mode);
     if (!fromList) {
@@ -766,6 +767,13 @@ function startApp({ craft, prefectures, events, launchesData, later }) {
       $(".scale-note").hidden = !showRings;
     });
   }
+  // PC：環の説明は「?」を押したときだけ出す（2026-11-29 オーナー：はじめの画面の情報を減らす）
+  const ringsHelp = $("#rings-help");
+  ringsHelp.addEventListener("click", () => {
+    const on = !app.classList.contains("show-scale-note");
+    app.classList.toggle("show-scale-note", on);
+    ringsHelp.setAttribute("aria-expanded", String(on));
+  });
 
   const listPanel = $("#list-panel");
   $("#list-open").addEventListener("click", () => {
@@ -1159,7 +1167,10 @@ function startApp({ craft, prefectures, events, launchesData, later }) {
       if (html !== eventsHtml) eventsBody.innerHTML = eventsHtml = html;
     }
     // 右の列（PC の広い画面）。画面の幅を変えたときにすぐ出せるよう、隠れているあいだも作っておく（変わったときだけ書き換える）
-    const nextPanelNew = eventsListHtml(listed, now, { tonight: tonightRow(), summary: true });
+    const tonightNow = tonightRow();
+    const nextPanelNew = eventsListHtml(listed, now, { tonight: tonightNow, summary: true });
+    // 右の列に今夜の通過が出ているあいだは、上のバーの「今夜」を PC の広い画面で出さない（CSS）
+    app.classList.toggle("tonight-in-panel", !!tonightNow);
     if (nextPanelNew !== nextPanelHtml) nextPanelBody.innerHTML = nextPanelHtml = nextPanelNew;
     // 上のバー：いちばん近い予定（延期なら「延期」と出る）
     const next = listed[0];

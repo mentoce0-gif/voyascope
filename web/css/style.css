@@ -1383,6 +1383,7 @@ dialog.greeting > .card-inner > .greet-actions .btn-primary { background: none; 
     left: 50%;
     transform: translateX(-50%);
     height: var(--nav-h);
+    width: max-content; /* left:50% のままだと幅が画面の半分までに縮み、1000px 前後で「流星を眺める」が折り返していた */
     display: flex;
     align-items: center;
     gap: 6px;
@@ -1680,13 +1681,13 @@ dialog.greeting > .card-inner > .greet-actions .btn-primary { background: none; 
     color: var(--amber);
     font-size: 0.875rem;
     text-decoration: none;
+    white-space: nowrap;
     backdrop-filter: blur(4px);
   }
   .room-nav .room-link:hover { background: rgba(255, 181, 71, 0.14); }
   /* 流星を眺める（/meteors/・試験版）：SpaceTips の琥珀色と見分けるため、流星の画面の水色の枠 */
   .room-nav .room-link.meteor-link { border-color: rgba(143, 216, 255, 0.7); color: #8fd8ff; }
   .room-nav .room-link.meteor-link:hover { background: rgba(143, 216, 255, 0.12); }
-  .scope-fab { display: none; }
 }
 .scope-fab {
   position: absolute;
@@ -1710,6 +1711,8 @@ dialog.greeting > .card-inner > .greet-actions .btn-primary { background: none; 
   -webkit-user-select: none;
   -webkit-touch-callout: none;
 }
+/* PC は部屋の帯で行き先を選ぶので出さない（基本の指定より後ろに置く。前に置くと上書きされて、PC でも出ていた） */
+@media (min-width: 901px) { .scope-fab { display: none; } }
 .scope-fab[aria-expanded="true"] { box-shadow: 0 0 30px rgba(94, 242, 194, 0.9); z-index: 31; }
 .scope-fab:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
 .scope-eye { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--mint); position: relative; }
@@ -1752,4 +1755,53 @@ dialog.greeting > .card-inner > .greet-actions .btn-primary { background: none; 
 /* PC：帯の真ん中を、環の注記と同じく左右の列のあいだに */
 @media (min-width: 1181px) {
   #app:not(.has-selected):not(.list-planned) .tips-bar { --right-gap: 372px; }
+}
+
+/* ---------- PC：はじめの画面の情報を減らす（2026-11-29 オーナー） ----------
+   同じものを2か所に出さない・説明は押したら出す・下のバーを1段に。スマホ（900px まで）は変えない */
+.help-btn { display: none; }
+@media (min-width: 901px) {
+  /* 環の説明：「環」の横の「?」で出す */
+  .help-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    margin-left: -6px;
+    padding: 0;
+    border: 1px solid var(--mint-dim);
+    border-radius: 50%;
+    background: none;
+    color: var(--text-dim);
+    font: 700 0.7rem "JetBrains Mono", ui-monospace, monospace;
+    cursor: pointer;
+  }
+  .help-btn[aria-expanded="true"] { color: var(--navy-900); background: var(--mint); border-color: var(--mint); }
+  .help-btn:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+  #app:not(.show-scale-note) .scale-note { display: none; }
+  /* 「現在の地球」：日時は右上の時計と同じなので出さない */
+  .earth-info dt:first-of-type, .earth-info dd:first-of-type { display: none; }
+  /* 射場の名前：打ち上げ予定のみ（これから行く）のときだけいつも出す。ほかはひし形だけで、マウスを乗せる・選ぶと出る */
+  #app:not([data-view="launches"]) .site-marker:not(.selected):not(.peek):not(.beacon):not(.soon) .tag { visibility: hidden; }
+  #app:not([data-view="launches"]) .site-marker:hover .tag,
+  #app:not([data-view="launches"]) .site-marker:focus-visible .tag { visibility: visible; }
+
+  /* 下のバー：タイムラインと表示の切り替えを1段に（入らない幅では2段）。ボタンを小さく */
+  .bottom-bar { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 28px; padding: 6px 20px calc(env(safe-area-inset-bottom) + 4px); }
+  .timeline { flex: 1 1 480px; max-width: 720px; gap: 8px; }
+  .round-btn { width: 30px; height: 30px; }
+  .round-btn svg { width: 13px; height: 13px; }
+  .timeline .btn, .controls-row .btn { min-height: 28px; padding: 0.2em 0.7em; font-size: 0.75rem; }
+  .slider-wrap { padding-bottom: 12px; }
+  .ticks { height: 11px; font-size: 9px; }
+  .controls-row { flex: none; gap: 10px; }
+  .fam-legend { gap: 10px; }
+  .controls-row .toggle { font-size: 0.74rem; }
+  .footnote, .bottom-bar .warning { flex-basis: 100%; }
+  .footnote { font-size: 0.68rem; }
+}
+/* PC の広い画面：右の列と同じものは上のバーに出さない（次の出来事・今夜の通過）。列が隠れているあいだは出す */
+@media (min-width: 1181px) {
+  #app:not(.has-selected):not(.list-planned) .next-chip { display: none; }
+  #app.tonight-in-panel:not(.has-selected):not(.list-planned) .tonight-chip { display: none; }
 }
