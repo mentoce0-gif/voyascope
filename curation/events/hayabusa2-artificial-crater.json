@@ -1,0 +1,35 @@
+{
+  "id": "hayabusa2-artificial-crater",
+  "kind": "milestone",
+  "regions": [
+    "japan"
+  ],
+  "title": {
+    "ja": "衝突装置でリュウグウに人工クレーターを作る",
+    "en": "Hayabusa2 makes an artificial crater"
+  },
+  "summary": {
+    "value": "小惑星に人工のクレーターを作ったのは世界で初めて",
+    "source": "https://www.jaxa.jp/projects/sas/hayabusa2/index_j.html",
+    "as_of": "2026-11-30"
+  },
+  "when": {
+    "value": {
+      "date": "2019-04-05"
+    },
+    "source": "https://www.jaxa.jp/projects/sas/hayabusa2/index_j.html",
+    "as_of": "2026-11-30"
+  },
+  "status": {
+    "value": "done",
+    "source": "https://www.jaxa.jp/projects/sas/hayabusa2/index_j.html",
+    "as_of": "2026-11-30"
+  },
+  "links": [
+    {
+      "label": "JAXA 小惑星探査機「はやぶさ２」",
+      "url": "https://www.jaxa.jp/projects/sas/hayabusa2/index_j.html"
+    }
+  ],
+  "updated_at": "2026-11-30"
+}

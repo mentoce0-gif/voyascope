@@ -398,6 +398,141 @@
       "updated_at": "2026-10-26"
     },
     {
+      "id": "hayabusa2-artificial-crater",
+      "kind": "milestone",
+      "regions": [
+        "japan"
+      ],
+      "title": {
+        "ja": "衝突装置でリュウグウに人工クレーターを作る",
+        "en": "Hayabusa2 makes an artificial crater"
+      },
+      "summary": {
+        "value": "小惑星に人工のクレーターを作ったのは世界で初めて",
+        "source": "https://www.jaxa.jp/projects/sas/hayabusa2/index_j.html",
+        "as_of": "2026-11-30"
+      },
+      "when": {
+        "value": {
+          "date": "2019-04-05"
+        },
+        "source": "https://www.jaxa.jp/projects/sas/hayabusa2/index_j.html",
+        "as_of": "2026-11-30"
+      },
+      "status": {
+        "value": "done",
+        "source": "https://www.jaxa.jp/projects/sas/hayabusa2/index_j.html",
+        "as_of": "2026-11-30"
+      },
+      "links": [
+        {
+          "label": "JAXA 小惑星探査機「はやぶさ２」",
+          "url": "https://www.jaxa.jp/projects/sas/hayabusa2/index_j.html"
+        }
+      ],
+      "updated_at": "2026-11-30"
+    },
+    {
+      "id": "hayabusa2-capsule-return",
+      "kind": "milestone",
+      "regions": [
+        "japan"
+      ],
+      "title": {
+        "ja": "サンプルのカプセルが地球に帰還（本体は次の旅へ）",
+        "en": "Hayabusa2 capsule returns to Earth"
+      },
+      "summary": {
+        "value": "地球に戻ったのはカプセルだけ。中のリュウグウのサンプルは約5.4グラム",
+        "source": "https://www.jaxa.jp/topics/2020/index_j.html",
+        "as_of": "2026-11-30",
+        "note": "重さは2020年12月18日の発表"
+      },
+      "when": {
+        "value": {
+          "date": "2020-12-06"
+        },
+        "source": "https://www.jaxa.jp/press/2026/06/20260609-1_j.html",
+        "as_of": "2026-11-30",
+        "note": "本体は地球を離れ、延長運用へ（2026年6月9日の発表の年表）"
+      },
+      "status": {
+        "value": "done",
+        "source": "https://www.jaxa.jp/press/2026/06/20260609-1_j.html",
+        "as_of": "2026-11-30"
+      },
+      "links": [
+        {
+          "label": "JAXA プレスリリース（2026年6月9日・これまでの実績と今後の予定）",
+          "url": "https://www.jaxa.jp/press/2026/06/20260609-1_j.html"
+        },
+        {
+          "label": "JAXA 小惑星探査機「はやぶさ２」",
+          "url": "https://www.jaxa.jp/projects/sas/hayabusa2/index_j.html"
+        },
+        {
+          "label": "JAXA トピックス 2020年（サンプルは約5.4グラム）",
+          "url": "https://www.jaxa.jp/topics/2020/index_j.html"
+        }
+      ],
+      "updated_at": "2026-11-30"
+    },
+    {
+      "id": "hayabusa2-earth-swingby-2015",
+      "kind": "flyby",
+      "regions": [
+        "japan"
+      ],
+      "title": {
+        "ja": "はやぶさ2 の地球スイングバイ",
+        "en": "Hayabusa2 Earth swing-by (2015)"
+      },
+      "when": {
+        "value": {
+          "date": "2015-12-03"
+        },
+        "source": "https://www.jaxa.jp/press/2026/06/20260609-1_j.html",
+        "as_of": "2026-11-30"
+      },
+      "status": {
+        "value": "done",
+        "source": "https://www.jaxa.jp/press/2026/06/20260609-1_j.html",
+        "as_of": "2026-11-30"
+      },
+      "links": [
+        {
+          "label": "JAXA プレスリリース（2026年6月9日・これまでの実績と今後の予定）",
+          "url": "https://www.jaxa.jp/press/2026/06/20260609-1_j.html"
+        }
+      ],
+      "updated_at": "2026-11-30"
+    },
+    {
+      "id": "hayabusa2-earth-swingby-2028",
+      "kind": "flyby",
+      "regions": [
+        "japan"
+      ],
+      "title": {
+        "ja": "はやぶさ2 の地球スイングバイ",
+        "en": "Hayabusa2 Earth swing-by (2028)"
+      },
+      "when": {
+        "value": {
+          "month": "2028-06"
+        },
+        "source": "https://www.jaxa.jp/press/2026/06/20260609-1_j.html",
+        "as_of": "2026-11-30"
+      },
+      "links": [
+        {
+          "label": "JAXA プレスリリース（2026年6月9日・これまでの実績と今後の予定）",
+          "url": "https://www.jaxa.jp/press/2026/06/20260609-1_j.html"
+        }
+      ],
+      "updated_at": "2026-11-30"
+    },
+    {
       "id": "hayabusa2-earth-swingby",
       "kind": "flyby",
       "regions": [
@@ -431,6 +566,210 @@
         }
       ],
       "updated_at": "2026-10-01"
+    },
+    {
+      "id": "hayabusa2-ky26-arrival",
+      "kind": "arrival",
+      "regions": [
+        "japan"
+      ],
+      "title": {
+        "ja": "はやぶさ2 が最終目的地の小惑星 1998 KY26 に到着（ランデブー）",
+        "en": "Hayabusa2 rendezvous with 1998 KY26"
+      },
+      "summary": {
+        "value": "最終目的地。到着（ランデブー）して、探査を行うことをめざす",
+        "source": "https://www.isas.jaxa.jp/missions/spacecraft/current/hayabusa2.html",
+        "as_of": "2026-11-30"
+      },
+      "when": {
+        "value": {
+          "month": "2031-07"
+        },
+        "source": "https://www.jaxa.jp/press/2026/06/20260609-1_j.html",
+        "as_of": "2026-11-30"
+      },
+      "links": [
+        {
+          "label": "JAXA プレスリリース（2026年6月9日・これまでの実績と今後の予定）",
+          "url": "https://www.jaxa.jp/press/2026/06/20260609-1_j.html"
+        },
+        {
+          "label": "ISAS 小惑星探査機「はやぶさ２」",
+          "url": "https://www.isas.jaxa.jp/missions/spacecraft/current/hayabusa2.html"
+        }
+      ],
+      "updated_at": "2026-11-30"
+    },
+    {
+      "id": "hayabusa2-ryugu-arrival",
+      "kind": "arrival",
+      "regions": [
+        "japan"
+      ],
+      "title": {
+        "ja": "はやぶさ2 が小惑星リュウグウに到着",
+        "en": "Hayabusa2 arrives at Ryugu"
+      },
+      "when": {
+        "value": {
+          "date": "2018-06-27"
+        },
+        "source": "https://www.jaxa.jp/press/2026/06/20260609-1_j.html",
+        "as_of": "2026-11-30"
+      },
+      "status": {
+        "value": "done",
+        "source": "https://www.jaxa.jp/press/2026/06/20260609-1_j.html",
+        "as_of": "2026-11-30"
+      },
+      "links": [
+        {
+          "label": "JAXA プレスリリース（2026年6月9日・これまでの実績と今後の予定）",
+          "url": "https://www.jaxa.jp/press/2026/06/20260609-1_j.html"
+        }
+      ],
+      "updated_at": "2026-11-30"
+    },
+    {
+      "id": "hayabusa2-ryugu-departure",
+      "kind": "milestone",
+      "regions": [
+        "japan"
+      ],
+      "title": {
+        "ja": "はやぶさ2 がリュウグウを出発",
+        "en": "Hayabusa2 departs Ryugu"
+      },
+      "when": {
+        "value": {
+          "date": "2019-11-13"
+        },
+        "source": "https://www.jaxa.jp/press/2026/06/20260609-1_j.html",
+        "as_of": "2026-11-30"
+      },
+      "status": {
+        "value": "done",
+        "source": "https://www.jaxa.jp/press/2026/06/20260609-1_j.html",
+        "as_of": "2026-11-30"
+      },
+      "links": [
+        {
+          "label": "JAXA プレスリリース（2026年6月9日・これまでの実績と今後の予定）",
+          "url": "https://www.jaxa.jp/press/2026/06/20260609-1_j.html"
+        }
+      ],
+      "updated_at": "2026-11-30"
+    },
+    {
+      "id": "hayabusa2-torifune-flyby",
+      "kind": "flyby",
+      "regions": [
+        "japan"
+      ],
+      "title": {
+        "ja": "はやぶさ2 が小惑星トリフネをフライバイ",
+        "en": "Hayabusa2 flies by Torifune"
+      },
+      "summary": {
+        "value": "表面から約400mのところを通り、観測に成功した",
+        "source": "https://www.hayabusa2.jaxa.jp/topics/20260705_flyby/",
+        "as_of": "2026-11-30",
+        "note": "距離は今後の詳しい解析で変わることがある（JAXA）"
+      },
+      "when": {
+        "value": {
+          "date": "2026-07-05"
+        },
+        "source": "https://www.jaxa.jp/press/2026/06/20260609-1_j.html",
+        "as_of": "2026-11-30"
+      },
+      "status": {
+        "value": "done",
+        "source": "https://www.hayabusa2.jaxa.jp/topics/20260705_flyby/",
+        "as_of": "2026-11-30"
+      },
+      "links": [
+        {
+          "label": "JAXA プレスリリース（2026年6月9日・これまでの実績と今後の予定）",
+          "url": "https://www.jaxa.jp/press/2026/06/20260609-1_j.html"
+        },
+        {
+          "label": "はやぶさ2 トピックス：トリフネのフライバイ探査に成功（2026年8月7日）",
+          "url": "https://www.hayabusa2.jaxa.jp/topics/20260705_flyby/"
+        }
+      ],
+      "updated_at": "2026-11-30"
+    },
+    {
+      "id": "hayabusa2-touchdown-1",
+      "kind": "milestone",
+      "regions": [
+        "japan"
+      ],
+      "title": {
+        "ja": "1回目のタッチダウン（リュウグウの表面のサンプルを採取）",
+        "en": "Hayabusa2 first touchdown"
+      },
+      "when": {
+        "value": {
+          "date": "2019-02-22"
+        },
+        "source": "https://www.jaxa.jp/projects/sas/hayabusa2/index_j.html",
+        "as_of": "2026-11-30"
+      },
+      "status": {
+        "value": "done",
+        "source": "https://www.jaxa.jp/projects/sas/hayabusa2/index_j.html",
+        "as_of": "2026-11-30"
+      },
+      "links": [
+        {
+          "label": "JAXA 小惑星探査機「はやぶさ２」",
+          "url": "https://www.jaxa.jp/projects/sas/hayabusa2/index_j.html"
+        }
+      ],
+      "updated_at": "2026-11-30"
+    },
+    {
+      "id": "hayabusa2-touchdown-2",
+      "kind": "milestone",
+      "regions": [
+        "japan"
+      ],
+      "title": {
+        "ja": "2回目のタッチダウン（地下の物質を採取）",
+        "en": "Hayabusa2 second touchdown"
+      },
+      "summary": {
+        "value": "自分で作った人工クレーターのまわりの、地下の物質をねらった",
+        "source": "https://www.hayabusa2.jaxa.jp/enjoy/material/press/Hayabusa2_Press_20230320.pdf",
+        "as_of": "2026-11-30",
+        "note": "資料の5ページ"
+      },
+      "when": {
+        "value": {
+          "date": "2019-07-11"
+        },
+        "source": "https://www.jaxa.jp/projects/sas/hayabusa2/index_j.html",
+        "as_of": "2026-11-30"
+      },
+      "status": {
+        "value": "done",
+        "source": "https://www.jaxa.jp/projects/sas/hayabusa2/index_j.html",
+        "as_of": "2026-11-30"
+      },
+      "links": [
+        {
+          "label": "JAXA 小惑星探査機「はやぶさ２」",
+          "url": "https://www.jaxa.jp/projects/sas/hayabusa2/index_j.html"
+        },
+        {
+          "label": "はやぶさ2 記者説明会資料（2023年3月20日、PDF）",
+          "url": "https://www.hayabusa2.jaxa.jp/enjoy/material/press/Hayabusa2_Press_20230320.pdf"
+        }
+      ],
+      "updated_at": "2026-11-30"
     },
     {
       "id": "iss-irosa-final-spacewalk",
