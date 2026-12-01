@@ -5,6 +5,16 @@
 > PR の番号：#1〜#36 は作り直す前のリポジトリ（`voyascope-archive`、非公開）のもの。#1 から振り直した新しい番号は、このリポジトリのもの。
 
 
+## 2026-12-01
+
+- **外部の監査（SEO・AI 検索）を照合して、小さな直しだけ**（オーナー：ア〜エ）
+  - ISS の船外活動（`iss-irosa-final-spacewalk`）を `done` に。出典は NASA ISS ブログ 2026-11-05「Spacewalkers Install Final Roll-Out Solar Array」（"installed and deployed the eighth and final ... IROSA ... completing the power augmentation upgrades"）。概要を過去形にし、もとの「最大30%増」は新しい出典にないので外した。リンクの NASA+ 中継を外し、終わった記事に差し替え（リンクは3つまで）。飛行士の名前は入れない
+  - ISS の一言ページの動画「IROSA が8基になるまで」を外した（オーナー：イ。動画の中の「予定」が合わない。`config/mission-videos.json`・`web/assets/video/` から削除）
+  - 一言ページの日付をそろえた（`build-summaries.mjs`）：画面の表示・JSON-LD の `dateModified`・sitemap の `lastmod` を、カードとひもづく出来事の新しいほうに。出来事のほうが新しいときは「このページの最終更新：…（カードの最終確認：…）」。前はボイジャー1号が画面と JSON-LD で 10-04、sitemap で 11-18 だった
+  - パンくずの構造化データ（BreadcrumbList）を一覧と一言ページ23本に（オーナー：エ。Search Console の「パンくずリスト」で観測できる）。画面の見た目は変えていない
+  - 流星を眺める（`/meteors/`）の noindex を外し、sitemap に入れた（オーナー：ア）
+  - 照合で採らなかったもの：監査の robots.txt 例（学習用の GPTBot・ClaudeBot を許可する形で、10-12 の方針と逆）、llms.txt、毎日の Horizons 取得（JPL への確認が先）。lang・OG・JSON-LD・reduced-motion はすでにあった。「15つの問い」は見つからなかった（監査の取り違え）
+
 ## 2026-11-28
 
 - **流星を眺める（見上げる）：UI改修 段階4「星座フィルター」**（オーナー：d3-celestial・星座名は国立天文台）
