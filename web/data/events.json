@@ -443,10 +443,10 @@
         "en": "Spacewalk to install the eighth and final IROSA"
       },
       "summary": {
-        "value": "ISS に足してきた新しい太陽電池パネル IROSA（Roll-Out Solar Array）8基のうち、残る8基目を船外活動で取り付ける。8基そろうと、ISS の発電の力は160キロワットから約215キロワットに（最大30%増）",
-        "source": "https://www.nasa.gov/blogs/spacestation/2026/10/29/spacewalkers-install-roll-out-solar-arrays-for-power-generation/",
-        "as_of": "2026-11-02",
-        "note": "NASA の ISS ブログ（2026-10-29）。3B の電力系統に取り付ける"
+        "value": "ISS に足してきた新しい太陽電池パネル IROSA（Roll-Out Solar Array）8基のうち、最後の8基目を船外活動で取り付けた。8基そろって、ISS の発電の力は160キロワットから約215キロワットに",
+        "source": "https://www.nasa.gov/blogs/spacestation/2026/11/05/spacewalkers-install-final-roll-out-solar-array/",
+        "as_of": "2026-12-01",
+        "note": "NASA の ISS ブログ（2026-11-05）。3B の電力系統に取り付けた。2021年2月から18回の船外活動で8基をそろえた"
       },
       "when": {
         "value": {
@@ -457,9 +457,10 @@
         "note": "原文「scheduled to start at 8:30 a.m. EST on Thursday」（日本時間22:30）。中継は7:00 EST から"
       },
       "status": {
-        "value": "scheduled",
-        "source": "https://www.nasa.gov/blogs/spacestation/2026/11/03/crew-keeps-up-spacewalk-preps-research-and-cargo-operations/",
-        "as_of": "2026-11-04"
+        "value": "done",
+        "source": "https://www.nasa.gov/blogs/spacestation/2026/11/05/spacewalkers-install-final-roll-out-solar-array/",
+        "as_of": "2026-12-01",
+        "note": "原文「installed and deployed the eighth and final ... IROSA」（11/5、米国東部時間15:35に終了）"
       },
       "links": [
         {
@@ -467,15 +468,15 @@
           "url": "https://www.nasa.gov/blogs/spacestation/2026/10/29/spacewalkers-install-roll-out-solar-arrays-for-power-generation/"
         },
         {
-          "label": "NASA+ 生中継「U.S. Spacewalk 101」（英語）",
-          "url": "https://plus.nasa.gov/scheduled-video/u-s-spacewalk-101/"
+          "label": "NASA ISS ブログ（2026年11月5日・終わった・英語）",
+          "url": "https://www.nasa.gov/blogs/spacestation/2026/11/05/spacewalkers-install-final-roll-out-solar-array/"
         },
         {
           "label": "NASA 国際宇宙ステーション",
           "url": "https://www.nasa.gov/international-space-station/"
         }
       ],
-      "updated_at": "2026-11-04"
+      "updated_at": "2026-12-01"
     },
     {
       "id": "leonids-2026",
