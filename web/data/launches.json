@@ -2,57 +2,18 @@
   "$comment": "Launch Library 2（The Space Devs）の打ち上げ予定から scripts/fetch-launches.mjs が作る。手で編集しない。宇宙機関の公式の発表ではない（画面では「参考」の印を付ける）",
   "source": "https://thespacedevs.com/llapi",
   "source_label": "Launch Library 2（The Space Devs）",
-  "fetched_at": "2026-12-04T07:56:30.519Z",
+  "fetched_at": "2026-12-04T20:50:59.066Z",
   "days_ahead": 45,
   "launches": [
     {
-      "id": "8bf5f61e-a7e1-41e6-aede-7b87e4beebab",
-      "net": "2026-12-04T12:55:00.000Z",
-      "precision": "min",
-      "window_end": "2026-12-04T13:24:00.000Z",
-      "status": "go",
-      "status_label": "Go",
-      "status_ja": "日時が確かめられている",
-      "updated": "2026-12-02T20:29:33Z",
-      "rocket": {
-        "name": "Falcon 9",
-        "full_name": "Falcon 9 Block 5"
-      },
-      "provider": {
-        "name": "SpaceX",
-        "ja": "スペースX"
-      },
-      "mission": {
-        "name": "CHORUS",
-        "placeholder": false,
-        "type": "Earth Science",
-        "type_ja": "地球観測",
-        "orbit": "Low Earth Orbit",
-        "orbit_ja": "低軌道"
-      },
-      "site": {
-        "location_id": 12,
-        "name": "Cape Canaveral SFS, FL, USA",
-        "ja": "ケープカナベラル宇宙軍基地",
-        "short": "ケープカナベラル",
-        "pad": "Space Launch Complex 40",
-        "country": "USA",
-        "country_ja": "アメリカ",
-        "position": {
-          "lat": 28.56194122,
-          "lng": -80.57735736
-        }
-      }
-    },
-    {
       "id": "5591cfa3-6336-41ab-a37a-7c57aa28ab5f",
-      "net": "2026-12-04T20:02:00.000Z",
+      "net": "2026-12-05T19:48:00.000Z",
       "precision": "min",
-      "window_end": "2026-12-04T23:02:00.000Z",
+      "window_end": "2026-12-05T22:48:00.000Z",
       "status": "go",
       "status_label": "Go",
       "status_ja": "日時が確かめられている",
-      "updated": "2026-12-02T02:57:26Z",
+      "updated": "2026-12-04T18:40:35Z",
       "rocket": {
         "name": "Falcon 9",
         "full_name": "Falcon 9 Block 5"
@@ -85,13 +46,13 @@
     },
     {
       "id": "b0dc988c-ea4a-423f-81b6-6b0fbe7cc17c",
-      "net": "2026-12-06T15:54:00.000Z",
+      "net": "2026-12-07T15:50:00.000Z",
       "precision": "min",
       "window_end": null,
       "status": "go",
       "status_label": "Go",
       "status_ja": "日時が確かめられている",
-      "updated": "2026-12-03T21:07:22Z",
+      "updated": "2026-12-04T20:17:36Z",
       "rocket": {
         "name": "Falcon 9",
         "full_name": "Falcon 9 Block 5"
@@ -119,6 +80,45 @@
         "position": {
           "lat": 34.632,
           "lng": -120.611
+        }
+      }
+    },
+    {
+      "id": "269aaac7-1875-4fd8-88df-dadfdea16c50",
+      "net": "2026-12-09T23:25:00.000Z",
+      "precision": "hour",
+      "window_end": "2026-12-09T23:41:00.000Z",
+      "status": "go",
+      "status_label": "Go",
+      "status_ja": "日時が確かめられている",
+      "updated": "2026-12-04T13:18:30Z",
+      "rocket": {
+        "name": "Long March 4B",
+        "full_name": "Long March 4B"
+      },
+      "provider": {
+        "name": "China Aerospace Science and Technology Corporation",
+        "ja": "中国航天科技集団（CASC）"
+      },
+      "mission": {
+        "name": "積み荷は非公表",
+        "placeholder": true,
+        "type": null,
+        "type_ja": null,
+        "orbit": null,
+        "orbit_ja": null
+      },
+      "site": {
+        "location_id": 17,
+        "name": "Jiuquan Satellite Launch Center, People's Republic of China",
+        "ja": "酒泉衛星発射センター",
+        "short": "酒泉",
+        "pad": "Launch Area 94 (SLS-2 / 603)",
+        "country": "CHN",
+        "country_ja": "中国",
+        "position": {
+          "lat": 40.960482,
+          "lng": 100.298059
         }
       }
     },
