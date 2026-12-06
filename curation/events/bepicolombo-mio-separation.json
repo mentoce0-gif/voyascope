@@ -12,7 +12,7 @@
   "summary": {
     "value": "水星を回る軌道に入ったあと、2機が分かれる。観測の本番は2027年4月から",
     "source": "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/Latest_updates_BepiColombo_s_arrival_at_Mercury",
-    "as_of": "2026-10-01"
+    "as_of": "2026-12-06"
   },
   "when": {
     "value": {
@@ -20,8 +20,8 @@
       "to": "2026-12-10"
     },
     "source": "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/Latest_updates_BepiColombo_s_arrival_at_Mercury",
-    "as_of": "2026-10-01",
-    "note": "ESA の発表は「9–10 December 2026」"
+    "as_of": "2026-12-06",
+    "note": "ESA の発表は「9–10 December 2026」（11/23 の更新でも変わらず）"
   },
   "links": [
     {
@@ -33,5 +33,5 @@
       "url": "https://www.jaxa.jp/projects/sas/bepi/index_j.html"
     }
   ],
-  "updated_at": "2026-10-01"
+  "updated_at": "2026-12-06"
 }
