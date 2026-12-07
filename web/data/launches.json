@@ -2,7 +2,7 @@
   "$comment": "Launch Library 2（The Space Devs）の打ち上げ予定から scripts/fetch-launches.mjs が作る。手で編集しない。宇宙機関の公式の発表ではない（画面では「参考」の印を付ける）",
   "source": "https://thespacedevs.com/llapi",
   "source_label": "Launch Library 2（The Space Devs）",
-  "fetched_at": "2026-12-06T20:31:21.724Z",
+  "fetched_at": "2026-12-07T08:11:55.773Z",
   "days_ahead": 45,
   "launches": [
     {
@@ -13,7 +13,7 @@
       "status": "go",
       "status_label": "Go",
       "status_ja": "日時が確かめられている",
-      "updated": "2026-12-04T20:17:36Z",
+      "updated": "2026-12-07T08:05:43Z",
       "rocket": {
         "name": "Falcon 9",
         "full_name": "Falcon 9 Block 5"
@@ -158,6 +158,45 @@
         "position": {
           "lat": 34.632,
           "lng": -120.611
+        }
+      }
+    },
+    {
+      "id": "4fa7ff46-0475-41a1-ab4b-3eeea7386f54",
+      "net": "2026-12-11T03:10:00.000Z",
+      "precision": "hour",
+      "window_end": "2026-12-11T03:31:00.000Z",
+      "status": "go",
+      "status_label": "Go",
+      "status_ja": "日時が確かめられている",
+      "updated": "2026-12-07T07:52:44Z",
+      "rocket": {
+        "name": "Long March 4B",
+        "full_name": "Long March 4B"
+      },
+      "provider": {
+        "name": "China Aerospace Science and Technology Corporation",
+        "ja": "中国航天科技集団（CASC）"
+      },
+      "mission": {
+        "name": "積み荷は非公表",
+        "placeholder": true,
+        "type": null,
+        "type_ja": null,
+        "orbit": null,
+        "orbit_ja": null
+      },
+      "site": {
+        "location_id": 19,
+        "name": "Taiyuan Satellite Launch Center, People's Republic of China",
+        "ja": "太原衛星発射センター",
+        "short": "太原",
+        "pad": "Launch Complex 9",
+        "country": "CHN",
+        "country_ja": "中国",
+        "position": {
+          "lat": 38.863128,
+          "lng": 111.589567
         }
       }
     },
