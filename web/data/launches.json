@@ -2,7 +2,7 @@
   "$comment": "Launch Library 2（The Space Devs）の打ち上げ予定から scripts/fetch-launches.mjs が作る。手で編集しない。宇宙機関の公式の発表ではない（画面では「参考」の印を付ける）",
   "source": "https://thespacedevs.com/llapi",
   "source_label": "Launch Library 2（The Space Devs）",
-  "fetched_at": "2026-12-08T01:59:53.701Z",
+  "fetched_at": "2026-12-08T18:26:19.826Z",
   "days_ahead": 45,
   "launches": [
     {
@@ -392,6 +392,45 @@
         "position": {
           "lat": 30.400938,
           "lng": 130.97564
+        }
+      }
+    },
+    {
+      "id": "7149bbf6-bf27-4115-bb19-8c7c7b93fad9",
+      "net": "2027-01-22T06:00:00.000Z",
+      "precision": "min",
+      "window_end": "2027-01-22T06:20:00.000Z",
+      "status": "go",
+      "status_label": "Go",
+      "status_ja": "日時が確かめられている",
+      "updated": "2026-11-24T11:40:25Z",
+      "rocket": {
+        "name": "KAIROS",
+        "full_name": "Kii-based Advanced & Instant ROcket System"
+      },
+      "provider": {
+        "name": "Space One",
+        "ja": null
+      },
+      "mission": {
+        "name": "JSDF SDA Demonstration satellite",
+        "placeholder": false,
+        "type": "Space Situational Awareness",
+        "type_ja": null,
+        "orbit": "Sun-Synchronous Orbit",
+        "orbit_ja": "太陽同期軌道"
+      },
+      "site": {
+        "location_id": 166,
+        "name": "Spaceport Kii, Japan",
+        "ja": "スペースポート紀伊",
+        "short": "串本",
+        "pad": "Space One Launch Pad",
+        "country": "JPN",
+        "country_ja": "日本",
+        "position": {
+          "lat": 33.544224,
+          "lng": 135.889502
         }
       }
     }
