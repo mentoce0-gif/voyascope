@@ -1,0 +1,36 @@
+{
+  "id": "bepicolombo-science-start",
+  "kind": "milestone",
+  "regions": [
+    "world",
+    "japan"
+  ],
+  "title": {
+    "ja": "ベピコロンボの観測の本番が始まる",
+    "en": "BepiColombo's science phase begins"
+  },
+  "summary": {
+    "value": "水星を回る ESA の MPO と JAXA の「みお」で、観測の本番（科学観測の段階）に入る",
+    "source": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury",
+    "as_of": "2026-12-09"
+  },
+  "when": {
+    "value": {
+      "month": "2027-04"
+    },
+    "source": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury",
+    "as_of": "2026-12-09",
+    "note": "ESA の原文「The mission's science phase is set to begin in April 2027」"
+  },
+  "links": [
+    {
+      "label": "ESA ベピコロンボ到着の最新情報（英語）",
+      "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury"
+    },
+    {
+      "label": "JAXA 国際水星探査計画 BepiColombo／みお",
+      "url": "https://www.jaxa.jp/projects/sas/bepi/index_j.html"
+    }
+  ],
+  "updated_at": "2026-12-09"
+}
