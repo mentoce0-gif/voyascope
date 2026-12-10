@@ -17,9 +17,9 @@
   },
   "status": {
     "value": "operating",
-    "source": "https://www.isas.jaxa.jp/topics/004695.html",
-    "as_of": "2026-12-09",
-    "note": "水星を回る軌道に入った（JAXA 宇宙科学研究所のお知らせ、2026年11月24日）"
+    "source": "https://www.isas.jaxa.jp/topics/004720.html",
+    "as_of": "2026-12-10",
+    "note": "水星を回る軌道で「みお」と MPO が分かれた（2026年12月10日 7:47 日本時間）。みおの状態は数日かけて確かめる（JAXA）"
   },
   "location": {
     "value": "8年の旅のあと、2026年11月22日（日本時間）に水星を回る軌道に入った。いまは水星のまわりを回っている",
@@ -47,5 +47,5 @@
     },
     { "label": "JAXA 水星磁気圏探査機「みお」", "url": "https://mio.isas.jaxa.jp/mission/" }
   ],
-  "updated_at": "2026-12-09"
+  "updated_at": "2026-12-10"
 }
