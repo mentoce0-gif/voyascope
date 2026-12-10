@@ -2,48 +2,9 @@
   "$comment": "Launch Library 2（The Space Devs）の打ち上げ予定から scripts/fetch-launches.mjs が作る。手で編集しない。宇宙機関の公式の発表ではない（画面では「参考」の印を付ける）",
   "source": "https://thespacedevs.com/llapi",
   "source_label": "Launch Library 2（The Space Devs）",
-  "fetched_at": "2026-12-09T11:22:26.260Z",
+  "fetched_at": "2026-12-10T03:01:30.680Z",
   "days_ahead": 45,
   "launches": [
-    {
-      "id": "269aaac7-1875-4fd8-88df-dadfdea16c50",
-      "net": "2026-12-09T23:25:00.000Z",
-      "precision": "hour",
-      "window_end": "2026-12-09T23:41:00.000Z",
-      "status": "go",
-      "status_label": "Go",
-      "status_ja": "日時が確かめられている",
-      "updated": "2026-12-04T13:18:30Z",
-      "rocket": {
-        "name": "Long March 4B",
-        "full_name": "Long March 4B"
-      },
-      "provider": {
-        "name": "China Aerospace Science and Technology Corporation",
-        "ja": "中国航天科技集団（CASC）"
-      },
-      "mission": {
-        "name": "積み荷は非公表",
-        "placeholder": true,
-        "type": null,
-        "type_ja": null,
-        "orbit": null,
-        "orbit_ja": null
-      },
-      "site": {
-        "location_id": 17,
-        "name": "Jiuquan Satellite Launch Center, People's Republic of China",
-        "ja": "酒泉衛星発射センター",
-        "short": "酒泉",
-        "pad": "Launch Area 94 (SLS-2 / 603)",
-        "country": "CHN",
-        "country_ja": "中国",
-        "position": {
-          "lat": 40.960482,
-          "lng": 100.298059
-        }
-      }
-    },
     {
       "id": "8fca9e92-5fe8-405e-8713-a4c9ccff9c95",
       "net": "2026-12-10T14:00:00.000Z",
@@ -124,13 +85,13 @@
     },
     {
       "id": "548df42c-ae26-4cc9-921a-f0042941911a",
-      "net": "2026-12-11T06:00:00.000Z",
+      "net": "2026-12-11T13:15:00.000Z",
       "precision": "hour",
-      "window_end": "2026-12-11T14:30:00.000Z",
-      "status": "tbc",
-      "status_label": "TBC",
-      "status_ja": "日付はほぼ決まり、公式の確認を待っている",
-      "updated": "2026-12-07T20:55:54Z",
+      "window_end": "2026-12-11T14:35:00.000Z",
+      "status": "go",
+      "status_label": "Go",
+      "status_ja": "日時が確かめられている",
+      "updated": "2026-12-09T20:29:20Z",
       "rocket": {
         "name": "Electron",
         "full_name": "Electron"
@@ -279,6 +240,45 @@
       }
     },
     {
+      "id": "987c220c-0e1f-41ed-95b4-5980efa8e907",
+      "net": "2026-12-17T02:00:00.000Z",
+      "precision": "hour",
+      "window_end": "2026-12-17T06:00:00.000Z",
+      "status": "tbc",
+      "status_label": "TBC",
+      "status_ja": "日付はほぼ決まり、公式の確認を待っている",
+      "updated": "2026-12-09T16:01:01Z",
+      "rocket": {
+        "name": "Smart Dragon 3",
+        "full_name": "Smart Dragon 3"
+      },
+      "provider": {
+        "name": "China Rocket Co. Ltd.",
+        "ja": null
+      },
+      "mission": {
+        "name": "積み荷は非公表",
+        "placeholder": true,
+        "type": null,
+        "type_ja": null,
+        "orbit": null,
+        "orbit_ja": null
+      },
+      "site": {
+        "location_id": 185,
+        "name": "Haiyang Oriental Spaceport",
+        "ja": null,
+        "short": null,
+        "pad": "Rizhao offshore launch location",
+        "country": "CHN",
+        "country_ja": "中国",
+        "position": {
+          "lat": 35.391667,
+          "lng": 119.598667
+        }
+      }
+    },
+    {
       "id": "22e117bf-041c-49d5-9d09-7b180036e143",
       "net": "2026-12-18T00:36:00.000Z",
       "precision": "min",
@@ -357,6 +357,84 @@
       }
     },
     {
+      "id": "9b9db235-8ffb-4569-b09b-0e852ad231a0",
+      "net": "2026-12-19T08:53:00.000Z",
+      "precision": "min",
+      "window_end": "2026-12-19T11:18:00.000Z",
+      "status": "go",
+      "status_label": "Go",
+      "status_ja": "日時が確かめられている",
+      "updated": "2026-12-09T19:54:01Z",
+      "rocket": {
+        "name": "Falcon 9",
+        "full_name": "Falcon 9 Block 5"
+      },
+      "provider": {
+        "name": "SpaceX",
+        "ja": "スペースX"
+      },
+      "mission": {
+        "name": "Amazon Leo (LF-04)",
+        "placeholder": false,
+        "type": "Communications",
+        "type_ja": "通信",
+        "orbit": "Low Earth Orbit",
+        "orbit_ja": "低軌道"
+      },
+      "site": {
+        "location_id": 12,
+        "name": "Cape Canaveral SFS, FL, USA",
+        "ja": "ケープカナベラル宇宙軍基地",
+        "short": "ケープカナベラル",
+        "pad": "Space Launch Complex 40",
+        "country": "USA",
+        "country_ja": "アメリカ",
+        "position": {
+          "lat": 28.56194122,
+          "lng": -80.57735736
+        }
+      }
+    },
+    {
+      "id": "b6d8c3ba-e676-4366-b3fe-5769486a91ce",
+      "net": "2026-12-20T23:00:00.000Z",
+      "precision": "hour",
+      "window_end": "2026-12-21T02:00:00.000Z",
+      "status": "tbc",
+      "status_label": "TBC",
+      "status_ja": "日付はほぼ決まり、公式の確認を待っている",
+      "updated": "2026-12-09T16:04:13Z",
+      "rocket": {
+        "name": "Long March 8A",
+        "full_name": "Long March 8A"
+      },
+      "provider": {
+        "name": "China Aerospace Science and Technology Corporation",
+        "ja": "中国航天科技集団（CASC）"
+      },
+      "mission": {
+        "name": "SatNet LEO Group TBD?",
+        "placeholder": false,
+        "type": "Communications",
+        "type_ja": "通信",
+        "orbit": "Low Earth Orbit",
+        "orbit_ja": "低軌道"
+      },
+      "site": {
+        "location_id": 8,
+        "name": "Wenchang Space Launch Site, People's Republic of China",
+        "ja": "文昌宇宙発射場",
+        "short": "文昌",
+        "pad": "Commercial LC-1",
+        "country": "CHN",
+        "country_ja": "中国",
+        "position": {
+          "lat": 19.597275,
+          "lng": 110.930753
+        }
+      }
+    },
+    {
       "id": "935c53f8-218c-425f-9644-6d083e9aa2fc",
       "net": "2026-12-21T20:30:00.000Z",
       "precision": "min",
@@ -392,84 +470,6 @@
         "position": {
           "lat": 34.632,
           "lng": -120.611
-        }
-      }
-    },
-    {
-      "id": "21561fba-dc41-41b3-9d18-e13339fc3396",
-      "net": "2027-01-10T23:00:00.000Z",
-      "precision": "min",
-      "window_end": "2027-01-11T01:00:00.000Z",
-      "status": "go",
-      "status_label": "Go",
-      "status_ja": "日時が確かめられている",
-      "updated": "2026-12-07T16:58:06Z",
-      "rocket": {
-        "name": "H3-30",
-        "full_name": "H3-30"
-      },
-      "provider": {
-        "name": "Mitsubishi Heavy Industries",
-        "ja": "三菱重工業"
-      },
-      "mission": {
-        "name": "IGS Optical Time Diversification 1",
-        "placeholder": false,
-        "type": "Government/Top Secret",
-        "type_ja": "政府（内容は非公開）",
-        "orbit": "Low Earth Orbit",
-        "orbit_ja": "低軌道"
-      },
-      "site": {
-        "location_id": 26,
-        "name": "Tanegashima Space Center, Japan",
-        "ja": "種子島宇宙センター",
-        "short": "種子島",
-        "pad": "Yoshinobu Launch Complex LP-2",
-        "country": "JPN",
-        "country_ja": "日本",
-        "position": {
-          "lat": 30.400938,
-          "lng": 130.97564
-        }
-      }
-    },
-    {
-      "id": "7149bbf6-bf27-4115-bb19-8c7c7b93fad9",
-      "net": "2027-01-22T06:00:00.000Z",
-      "precision": "min",
-      "window_end": "2027-01-22T06:20:00.000Z",
-      "status": "go",
-      "status_label": "Go",
-      "status_ja": "日時が確かめられている",
-      "updated": "2026-11-24T11:40:25Z",
-      "rocket": {
-        "name": "KAIROS",
-        "full_name": "Kii-based Advanced & Instant ROcket System"
-      },
-      "provider": {
-        "name": "Space One",
-        "ja": null
-      },
-      "mission": {
-        "name": "JSDF SDA Demonstration satellite",
-        "placeholder": false,
-        "type": "Space Situational Awareness",
-        "type_ja": null,
-        "orbit": "Sun-Synchronous Orbit",
-        "orbit_ja": "太陽同期軌道"
-      },
-      "site": {
-        "location_id": 166,
-        "name": "Spaceport Kii, Japan",
-        "ja": "スペースポート紀伊",
-        "short": "串本",
-        "pad": "Space One Launch Pad",
-        "country": "JPN",
-        "country_ja": "日本",
-        "position": {
-          "lat": 33.544224,
-          "lng": 135.889502
         }
       }
     }
