@@ -23,14 +23,14 @@
       },
       "status": {
         "value": "operating",
-        "source": "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/Latest_updates_BepiColombo_s_arrival_at_Mercury",
-        "as_of": "2026-10-03",
-        "note": "ESA の最新情報（2026年9月28日の更新）"
+        "source": "https://www.isas.jaxa.jp/topics/004695.html",
+        "as_of": "2026-12-09",
+        "note": "水星を回る軌道に入った（JAXA 宇宙科学研究所のお知らせ、2026年11月24日）"
       },
       "location": {
-        "value": "8年かけて太陽系の内側を旅し、いま水星に着こうとしている（最後の接近の途中）",
-        "source": "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/Latest_updates_BepiColombo_s_arrival_at_Mercury",
-        "as_of": "2026-10-03"
+        "value": "8年の旅のあと、2026年11月22日（日本時間）に水星を回る軌道に入った。いまは水星のまわりを回っている",
+        "source": "https://www.isas.jaxa.jp/topics/004695.html",
+        "as_of": "2026-12-09"
       },
       "mission": {
         "value": "JAXA の「みお」と ESA の MPO、2機の探査機を水星のまわりに送り、水星を同時に観測する",
@@ -49,7 +49,9 @@
       },
       "events": [
         "bepicolombo-mercury-orbit",
-        "bepicolombo-mio-separation"
+        "bepicolombo-mio-separation",
+        "bepicolombo-mosif-separation",
+        "bepicolombo-science-start"
       ],
       "official_links": [
         {
@@ -61,7 +63,7 @@
           "url": "https://mio.isas.jaxa.jp/mission/"
         }
       ],
-      "updated_at": "2026-10-04"
+      "updated_at": "2026-12-09"
     },
     {
       "id": "hayabusa2",

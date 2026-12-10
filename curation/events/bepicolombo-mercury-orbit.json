@@ -10,27 +10,37 @@
     "en": "BepiColombo enters orbit around Mercury"
   },
   "summary": {
-    "value": "ESA と JAXA の水星探査。ESA の MPO と JAXA の「みお」の2機で水星を回るのは、この計画が初めて",
-    "source": "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/Latest_updates_BepiColombo_s_arrival_at_Mercury",
-    "as_of": "2026-10-01"
+    "value": "ESA と JAXA の水星探査。ESA の MPO と JAXA の「みお」の2機で水星を回るのは、この計画が初めて。噴射はソフトウェアの不具合で早く終わり、1周75時間の軌道に入った（予定は58時間）。2機が分かれることには影響しない",
+    "source": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury",
+    "as_of": "2026-12-09"
   },
   "when": {
     "value": {
-      "date": "2026-11-21"
+      "at": "2026-11-21T18:24:00Z"
     },
-    "source": "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/Latest_updates_BepiColombo_s_arrival_at_Mercury",
-    "as_of": "2026-10-01",
-    "note": "ESA の発表は日付だけ（時刻なし）"
+    "source": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury",
+    "as_of": "2026-12-09",
+    "note": "噴射を始めた時刻。ESA の原文「starting at 18:24 UTC」。JAXA は「11月22日（日本時間）」"
+  },
+  "status": {
+    "value": "done",
+    "source": "https://www.isas.jaxa.jp/topics/004695.html",
+    "as_of": "2026-12-09",
+    "note": "原文「2026年11月22日（日本時間）に水星周回軌道へ投入されました」"
   },
   "links": [
     {
+      "label": "JAXA 宇宙科学研究所「水星到着」（2026年11月24日）",
+      "url": "https://www.isas.jaxa.jp/topics/004695.html"
+    },
+    {
       "label": "ESA ベピコロンボ到着の最新情報（英語）",
-      "url": "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/Latest_updates_BepiColombo_s_arrival_at_Mercury"
+      "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury"
     },
     {
       "label": "JAXA 国際水星探査計画 BepiColombo／みお",
       "url": "https://www.jaxa.jp/projects/sas/bepi/index_j.html"
     }
   ],
-  "updated_at": "2026-10-01"
+  "updated_at": "2026-12-09"
 }

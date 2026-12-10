@@ -16,22 +16,25 @@
   },
   "when": {
     "value": {
-      "from": "2026-12-09",
-      "to": "2026-12-10"
+      "date": "2026-12-10"
     },
-    "source": "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/Latest_updates_BepiColombo_s_arrival_at_Mercury",
-    "as_of": "2026-10-01",
-    "note": "ESA の発表は「9–10 December 2026」"
+    "source": "https://www.isas.jaxa.jp/topics/004695.html",
+    "as_of": "2026-12-09",
+    "note": "JAXA は「2026年12月10日（日本時間）」。ESA は「9–10 December」（中央ヨーロッパ時間の夜）"
   },
   "links": [
     {
-      "label": "ESA ベピコロンボ到着の最新情報（英語）",
-      "url": "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/Latest_updates_BepiColombo_s_arrival_at_Mercury"
+      "label": "JAXA 宇宙科学研究所「水星到着」（2026年11月24日）",
+      "url": "https://www.isas.jaxa.jp/topics/004695.html"
+    },
+    {
+      "label": "ESA 2機が分かれるお知らせ（2026年12月4日・英語）",
+      "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/bepicolombo-orbiters-to-separate-on-9-10-december"
     },
     {
       "label": "JAXA 国際水星探査計画 BepiColombo／みお",
       "url": "https://www.jaxa.jp/projects/sas/bepi/index_j.html"
     }
   ],
-  "updated_at": "2026-10-01"
+  "updated_at": "2026-12-09"
 }
