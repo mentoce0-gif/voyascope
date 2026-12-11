@@ -86,7 +86,7 @@
       "status": {
         "value": "operating",
         "source": "https://www.hayabusa2.jaxa.jp/topics/20260928_IES/",
-        "as_of": "2026-10-03",
+        "as_of": "2026-11-30",
         "note": "2026年8月にイオンエンジンの電源の一部が故障。別の組み合わせ（クロス運転）で運用を続ける"
       },
       "location": {
@@ -95,9 +95,9 @@
         "as_of": "2026-10-03"
       },
       "mission": {
-        "value": "小惑星リュウグウの表面の物質（サンプル）を地球に届けたあと、「拡張ミッション」で別の小惑星をめざす",
-        "source": "https://www.isas.jaxa.jp/missions/spacecraft/current/hayabusa2",
-        "as_of": "2026-10-03"
+        "value": "小惑星リュウグウの表面の物質（サンプル）を地球に届けたあと、半分近く残ったイオンエンジンの燃料（キセノン）で、別の小惑星をめざす「拡張ミッション」を続けている",
+        "source": "https://www.isas.jaxa.jp/missions/spacecraft/current/hayabusa2.html",
+        "as_of": "2026-11-30"
       },
       "distance": {
         "method": "horizons",
@@ -110,7 +110,17 @@
         "as_of": "2026-10-04"
       },
       "events": [
-        "hayabusa2-earth-swingby"
+        "hayabusa2-earth-swingby-2015",
+        "hayabusa2-ryugu-arrival",
+        "hayabusa2-touchdown-1",
+        "hayabusa2-artificial-crater",
+        "hayabusa2-touchdown-2",
+        "hayabusa2-ryugu-departure",
+        "hayabusa2-capsule-return",
+        "hayabusa2-torifune-flyby",
+        "hayabusa2-earth-swingby",
+        "hayabusa2-earth-swingby-2028",
+        "hayabusa2-ky26-arrival"
       ],
       "official_links": [
         {
@@ -122,7 +132,7 @@
           "url": "https://www.hayabusa2.jaxa.jp/topics/20260928_IES/"
         }
       ],
-      "updated_at": "2026-10-04"
+      "updated_at": "2026-11-30"
     },
     {
       "id": "juno",

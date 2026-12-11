@@ -1,0 +1,34 @@
+{
+  "id": "hayabusa2-ky26-arrival",
+  "kind": "arrival",
+  "regions": [
+    "japan"
+  ],
+  "title": {
+    "ja": "はやぶさ2 が最終目的地の小惑星 1998 KY26 に到着（ランデブー）",
+    "en": "Hayabusa2 rendezvous with 1998 KY26"
+  },
+  "summary": {
+    "value": "最終目的地。到着（ランデブー）して、探査を行うことをめざす",
+    "source": "https://www.isas.jaxa.jp/missions/spacecraft/current/hayabusa2.html",
+    "as_of": "2026-11-30"
+  },
+  "when": {
+    "value": {
+      "month": "2031-07"
+    },
+    "source": "https://www.jaxa.jp/press/2026/06/20260609-1_j.html",
+    "as_of": "2026-11-30"
+  },
+  "links": [
+    {
+      "label": "JAXA プレスリリース（2026年6月9日・これまでの実績と今後の予定）",
+      "url": "https://www.jaxa.jp/press/2026/06/20260609-1_j.html"
+    },
+    {
+      "label": "ISAS 小惑星探査機「はやぶさ２」",
+      "url": "https://www.isas.jaxa.jp/missions/spacecraft/current/hayabusa2.html"
+    }
+  ],
+  "updated_at": "2026-11-30"
+}

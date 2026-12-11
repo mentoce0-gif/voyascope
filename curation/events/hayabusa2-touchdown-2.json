@@ -1,0 +1,40 @@
+{
+  "id": "hayabusa2-touchdown-2",
+  "kind": "milestone",
+  "regions": [
+    "japan"
+  ],
+  "title": {
+    "ja": "2回目のタッチダウン（地下の物質を採取）",
+    "en": "Hayabusa2 second touchdown"
+  },
+  "summary": {
+    "value": "自分で作った人工クレーターのまわりの、地下の物質をねらった",
+    "source": "https://www.hayabusa2.jaxa.jp/enjoy/material/press/Hayabusa2_Press_20230320.pdf",
+    "as_of": "2026-11-30",
+    "note": "資料の5ページ"
+  },
+  "when": {
+    "value": {
+      "date": "2019-07-11"
+    },
+    "source": "https://www.jaxa.jp/projects/sas/hayabusa2/index_j.html",
+    "as_of": "2026-11-30"
+  },
+  "status": {
+    "value": "done",
+    "source": "https://www.jaxa.jp/projects/sas/hayabusa2/index_j.html",
+    "as_of": "2026-11-30"
+  },
+  "links": [
+    {
+      "label": "JAXA 小惑星探査機「はやぶさ２」",
+      "url": "https://www.jaxa.jp/projects/sas/hayabusa2/index_j.html"
+    },
+    {
+      "label": "はやぶさ2 記者説明会資料（2023年3月20日、PDF）",
+      "url": "https://www.hayabusa2.jaxa.jp/enjoy/material/press/Hayabusa2_Press_20230320.pdf"
+    }
+  ],
+  "updated_at": "2026-11-30"
+}
