@@ -1,0 +1,30 @@
+{
+  "id": "hayabusa2-earth-swingby-2015",
+  "kind": "flyby",
+  "regions": [
+    "japan"
+  ],
+  "title": {
+    "ja": "はやぶさ2 の地球スイングバイ",
+    "en": "Hayabusa2 Earth swing-by (2015)"
+  },
+  "when": {
+    "value": {
+      "date": "2015-12-03"
+    },
+    "source": "https://www.jaxa.jp/press/2026/06/20260609-1_j.html",
+    "as_of": "2026-11-30"
+  },
+  "status": {
+    "value": "done",
+    "source": "https://www.jaxa.jp/press/2026/06/20260609-1_j.html",
+    "as_of": "2026-11-30"
+  },
+  "links": [
+    {
+      "label": "JAXA プレスリリース（2026年6月9日・これまでの実績と今後の予定）",
+      "url": "https://www.jaxa.jp/press/2026/06/20260609-1_j.html"
+    }
+  ],
+  "updated_at": "2026-11-30"
+}

@@ -1,0 +1,45 @@
+{
+  "id": "hayabusa2-capsule-return",
+  "kind": "milestone",
+  "regions": [
+    "japan"
+  ],
+  "title": {
+    "ja": "サンプルのカプセルが地球に帰還（本体は次の旅へ）",
+    "en": "Hayabusa2 capsule returns to Earth"
+  },
+  "summary": {
+    "value": "地球に戻ったのはカプセルだけ。中のリュウグウのサンプルは約5.4グラム",
+    "source": "https://www.jaxa.jp/topics/2020/index_j.html",
+    "as_of": "2026-11-30",
+    "note": "重さは2020年12月18日の発表"
+  },
+  "when": {
+    "value": {
+      "date": "2020-12-06"
+    },
+    "source": "https://www.jaxa.jp/press/2026/06/20260609-1_j.html",
+    "as_of": "2026-11-30",
+    "note": "本体は地球を離れ、延長運用へ（2026年6月9日の発表の年表）"
+  },
+  "status": {
+    "value": "done",
+    "source": "https://www.jaxa.jp/press/2026/06/20260609-1_j.html",
+    "as_of": "2026-11-30"
+  },
+  "links": [
+    {
+      "label": "JAXA プレスリリース（2026年6月9日・これまでの実績と今後の予定）",
+      "url": "https://www.jaxa.jp/press/2026/06/20260609-1_j.html"
+    },
+    {
+      "label": "JAXA 小惑星探査機「はやぶさ２」",
+      "url": "https://www.jaxa.jp/projects/sas/hayabusa2/index_j.html"
+    },
+    {
+      "label": "JAXA トピックス 2020年（サンプルは約5.4グラム）",
+      "url": "https://www.jaxa.jp/topics/2020/index_j.html"
+    }
+  ],
+  "updated_at": "2026-11-30"
+}
