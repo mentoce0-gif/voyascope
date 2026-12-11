@@ -639,11 +639,13 @@ body { overflow: hidden; }
 .st-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
 .st-dot.ok { background: var(--mint); box-shadow: 0 0 6px var(--mint-dim); }
 .st-dot.down { background: var(--amber); box-shadow: 0 0 6px var(--amber-dim); }
+.st-dot.prep { background: transparent; border: 1px solid var(--mint); }
 .st-notice { margin: 6px 0 2px; padding: 5px 8px; border: 1px dashed var(--amber-dim); border-radius: 4px; font-size: 0.8rem; line-height: 1.5; }
 .st-notice.active { border-style: solid; background: rgba(255, 181, 71, 0.08); }
 .st-tag { display: inline-block; margin-right: 6px; padding: 0 5px; border: 1px solid var(--amber); border-radius: 3px; color: var(--amber); font-size: 0.7rem; }
 .st-src { margin-top: 4px; }
 .st-src a { color: var(--mint); }
+.pl a { color: var(--mint); text-underline-offset: 3px; }
 .st-badge { display: inline-block; margin-left: 4px; padding: 0 4px; border: 1px dashed var(--amber-dim); border-radius: 3px; color: var(--amber); font-size: 0.65rem; font-weight: 400; vertical-align: 1px; }
 .st-badge.down { border-style: solid; }
 .crew-summary { font-weight: 700; }
@@ -1681,6 +1683,9 @@ dialog.greeting > .card-inner > .greet-actions .btn-primary { background: none; 
     backdrop-filter: blur(4px);
   }
   .room-nav .room-link:hover { background: rgba(255, 181, 71, 0.14); }
+  /* 流星を眺める（/meteors/・試験版）：SpaceTips の琥珀色と見分けるため、流星の画面の水色の枠 */
+  .room-nav .room-link.meteor-link { border-color: rgba(143, 216, 255, 0.7); color: #8fd8ff; }
+  .room-nav .room-link.meteor-link:hover { background: rgba(143, 216, 255, 0.12); }
   .scope-fab { display: none; }
 }
 .scope-fab {

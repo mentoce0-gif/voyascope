@@ -6,9 +6,9 @@
    "name": "ベピコロンボ（みお）",
    "title": "ベピコロンボが水星を回る軌道に入る",
    "when": {
-    "date": "2026-11-21"
+    "at": "2026-11-21T18:24:00Z"
    },
-   "status": "scheduled",
+   "status": "done",
    "href": "missions/bepicolombo/"
   },
   {
@@ -17,11 +17,120 @@
    "name": "ベピコロンボ（みお）",
    "title": "「みお」と MPO が分かれる",
    "when": {
-    "from": "2026-12-09",
-    "to": "2026-12-10"
+    "at": "2026-12-09T22:47:00Z"
+   },
+   "status": "done",
+   "href": "missions/bepicolombo/"
+  },
+  {
+   "id": "bepicolombo-mosif-separation",
+   "card": "bepicolombo",
+   "name": "ベピコロンボ（みお）",
+   "title": "「みお」の日よけ（MOSIF）の切り離し",
+   "when": {
+    "date": "2026-12-16"
    },
    "status": "scheduled",
    "href": "missions/bepicolombo/"
+  },
+  {
+   "id": "bepicolombo-science-start",
+   "card": "bepicolombo",
+   "name": "ベピコロンボ（みお）",
+   "title": "ベピコロンボの観測の本番が始まる",
+   "when": {
+    "month": "2027-04"
+   },
+   "status": "scheduled",
+   "href": "missions/bepicolombo/"
+  },
+  {
+   "id": "hayabusa2-earth-swingby-2015",
+   "card": "hayabusa2",
+   "name": "はやぶさ２",
+   "title": "はやぶさ2 の地球スイングバイ",
+   "when": {
+    "date": "2015-12-03"
+   },
+   "status": "done",
+   "href": "missions/hayabusa2/"
+  },
+  {
+   "id": "hayabusa2-ryugu-arrival",
+   "card": "hayabusa2",
+   "name": "はやぶさ２",
+   "title": "はやぶさ2 が小惑星リュウグウに到着",
+   "when": {
+    "date": "2018-06-27"
+   },
+   "status": "done",
+   "href": "missions/hayabusa2/"
+  },
+  {
+   "id": "hayabusa2-touchdown-1",
+   "card": "hayabusa2",
+   "name": "はやぶさ２",
+   "title": "1回目のタッチダウン（リュウグウの表面のサンプルを採取）",
+   "when": {
+    "date": "2019-02-22"
+   },
+   "status": "done",
+   "href": "missions/hayabusa2/"
+  },
+  {
+   "id": "hayabusa2-artificial-crater",
+   "card": "hayabusa2",
+   "name": "はやぶさ２",
+   "title": "衝突装置でリュウグウに人工クレーターを作る",
+   "when": {
+    "date": "2019-04-05"
+   },
+   "status": "done",
+   "href": "missions/hayabusa2/"
+  },
+  {
+   "id": "hayabusa2-touchdown-2",
+   "card": "hayabusa2",
+   "name": "はやぶさ２",
+   "title": "2回目のタッチダウン（地下の物質を採取）",
+   "when": {
+    "date": "2019-07-11"
+   },
+   "status": "done",
+   "href": "missions/hayabusa2/"
+  },
+  {
+   "id": "hayabusa2-ryugu-departure",
+   "card": "hayabusa2",
+   "name": "はやぶさ２",
+   "title": "はやぶさ2 がリュウグウを出発",
+   "when": {
+    "date": "2019-11-13"
+   },
+   "status": "done",
+   "href": "missions/hayabusa2/"
+  },
+  {
+   "id": "hayabusa2-capsule-return",
+   "card": "hayabusa2",
+   "name": "はやぶさ２",
+   "title": "サンプルのカプセルが地球に帰還（本体は次の旅へ）",
+   "when": {
+    "date": "2020-12-06"
+   },
+   "status": "done",
+   "href": "missions/hayabusa2/"
+  },
+  {
+   "id": "hayabusa2-torifune-flyby",
+   "card": "hayabusa2",
+   "name": "はやぶさ２",
+   "title": "はやぶさ2 が小惑星トリフネをフライバイ",
+   "when": {
+    "date": "2026-07-05"
+   },
+   "status": "done",
+   "href": "missions/hayabusa2/"
   },
   {
    "id": "hayabusa2-earth-swingby",
@@ -30,6 +139,28 @@
    "title": "はやぶさ2 の地球スイングバイ",
    "when": {
     "month": "2027-12"
+   },
+   "status": "scheduled",
+   "href": "missions/hayabusa2/"
+  },
+  {
+   "id": "hayabusa2-earth-swingby-2028",
+   "card": "hayabusa2",
+   "name": "はやぶさ２",
+   "title": "はやぶさ2 の地球スイングバイ",
+   "when": {
+    "month": "2028-06"
+   },
+   "status": "scheduled",
+   "href": "missions/hayabusa2/"
+  },
+  {
+   "id": "hayabusa2-ky26-arrival",
+   "card": "hayabusa2",
+   "name": "はやぶさ２",
+   "title": "はやぶさ2 が最終目的地の小惑星 1998 KY26 に到着（ランデブー）",
+   "when": {
+    "month": "2031-07"
    },
    "status": "scheduled",
    "href": "missions/hayabusa2/"
@@ -53,7 +184,7 @@
    "when": {
     "at": "2026-11-18T10:16:07Z"
    },
-   "status": "scheduled",
+   "status": "done",
    "href": "missions/voyager-1/"
   },
   {
@@ -64,7 +195,7 @@
    "when": {
     "at": "2026-11-05T13:30:00Z"
    },
-   "status": "scheduled",
+   "status": "done",
    "href": "missions/iss/"
   }
  ]

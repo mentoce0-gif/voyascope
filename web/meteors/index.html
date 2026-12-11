@@ -1,0 +1,1743 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>流星を眺める（試験版）— VOYASCOPE</title>
+<!-- 流星を眺める｜見上げるver.：試作の部屋 04 から、2026-11-21 に鍵なしの /meteors/ へ（オーナー）。試験版のあいだは検索に出さない -->
+<meta name="description" content="流星群の夜（ふたご座・ペルセウス座・しし座など）に観測された流星を、日本・北アメリカ・ヨーロッパの街から見上げた空に。Global Meteor Network のデータから。VOYASCOPE の試験版（非公式ファンメイド作品）。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://voyascope.org/meteors/">
+<meta property="og:image" content="https://voyascope.org/assets/earth/hero-1600.webp">
+<meta property="og:title" content="流星を眺める（試験版）— VOYASCOPE">
+<meta property="og:description" content="流星群の夜に実際に観測された流星を、見上げた空に（非公式ファンメイド作品）。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#050e1f">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  /* 色・文字は VOYASCOPE 本体（web/css/style.css）と MMX の「いまどこ」の計器（web/mmx/now/）にそろえる */
+  :root {
+    --navy-900: #050e1f; --navy-800: #07142b;
+    --mint: #5ef2c2; --mint-dim: rgba(94, 242, 194, 0.55); --mint-faint: rgba(94, 242, 194, 0.16);
+    --amber: #ffb547; --amber-dim: rgba(255, 181, 71, 0.6);
+    --sky: #8fd8ff;              /* しし座以外の流星・時刻の表示（水色） */
+    --text: #d9f4ea; --text-dim: #8fb3a8;
+    --panel-bg: rgba(7, 20, 43, 0.84); --panel-border: rgba(94, 242, 194, 0.18); --rule: rgba(143, 179, 168, 0.2);
+    --font-body: "Zen Kaku Gothic New", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #02060f; color: var(--text); font-family: var(--font-body); line-height: 1.6;
+    overflow: hidden; -webkit-text-size-adjust: 100%; }
+  .mono { font-family: var(--font-mono); }
+  [hidden] { display: none !important; }
+  a { color: var(--mint); text-underline-offset: 3px; }
+
+  /* 全体：スマホは縦に積む。広い画面は空（左）と計器（右） */
+  .app { position: fixed; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto auto;
+    grid-template-areas: "top" "dome" "panel" "time"; padding: calc(env(safe-area-inset-top) + 10px) 14px 0; gap: 6px; }
+  @media (min-width: 900px) and (min-aspect-ratio: 1/1) {
+    .app { grid-template-columns: minmax(0, 1fr) 460px; grid-template-rows: auto minmax(0, 1fr) auto;
+      grid-template-areas: "top top" "dome panel" "time time"; padding: 14px 24px 0; column-gap: 28px; }
+    .panel-wrap { align-self: center; }
+  }
+
+  .top { grid-area: top; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand img { height: 18px; width: auto; display: block; }
+  .brand-sub { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em; color: var(--text-dim); }
+  .where { font-size: 0.8rem; color: var(--text-dim); letter-spacing: 0.06em; }
+  .where b { color: var(--text); font-weight: 700; }
+  .spacer { flex: 1; }
+  .where .date-short { display: none; }
+  @media (max-width: 899px), (max-aspect-ratio: 1/1) { .where .date-short { display: inline; color: var(--text-dim); } }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  button { appearance: none; font-family: var(--font-body); font-size: 0.78rem; line-height: 1.3; color: var(--mint);
+    background: rgba(7, 20, 43, 0.72); border: 1px solid var(--mint-dim); border-radius: 3px; padding: 0.4em 0.8em;
+    min-height: 32px; cursor: pointer; transition: background .15s, color .15s; touch-action: manipulation; }
+  button:hover { background: var(--mint-faint); }
+  button:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+  button.cur { background: var(--mint); color: var(--navy-800); }
+  .other { font-size: 0.72rem; color: var(--text-dim); text-decoration: none; border-bottom: 1px solid var(--rule); }
+
+  /* 魚眼の空 */
+  .dome { grid-area: dome; position: relative; min-height: 0; display: grid; place-items: center; }
+  .dome-box { position: relative; }
+  .dome canvas, .dome svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .dome canvas#sky { touch-action: none; cursor: grab; }
+  .dome canvas#sky:active { cursor: grabbing; }
+  .view-reset { position: absolute; right: 0; top: 0; z-index: 3; font-size: 0.72rem; min-height: 30px; padding: 0.3em 0.8em; border-radius: 999px; background: rgba(7, 20, 43, 0.9); }
+  .dome svg { pointer-events: none; overflow: visible; }
+  .rim-ring { fill: none; stroke: rgba(143, 216, 255, 0.28); stroke-width: 1.2; }
+  .rim-alt { fill: none; stroke: rgba(143, 216, 255, 0.07); stroke-width: 1; stroke-dasharray: 2 8; }
+  .rim-dir { font-family: var(--font-body); font-size: 30px; fill: var(--text); opacity: 0.85; text-anchor: middle; dominant-baseline: central; }
+  .rim-dir.n { fill: var(--amber); }
+  .rim-time { font-family: var(--font-mono); font-size: 30px; fill: var(--sky); letter-spacing: 0.08em; }
+  .rim-time .u { font-size: 18px; fill: rgba(143, 216, 255, 0.6); }
+  .rim-log { font-family: var(--font-mono); font-size: 15px; fill: rgba(217, 244, 234, 0.55); letter-spacing: 0.28em; }
+  .rim-log .live { fill: var(--amber); }
+
+  /* 数 */
+  /* 観測の窓の左上：流星を観測した数（2026-11-22 オーナー） */
+  .count { position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none; text-align: left; line-height: 1.15;
+    text-shadow: 0 0 8px #02060f, 0 0 2px #02060f; }
+  .count b { font-family: var(--font-mono); font-size: clamp(1.8rem, 7vw, 2.6rem); font-weight: 700; color: var(--text); letter-spacing: 0.02em; }
+  .count .unit { display: block; font-size: 0.74rem; letter-spacing: 0.1em; color: var(--text); }
+  .count-break { margin-top: 4px; font-size: 0.7rem; color: var(--text-dim); letter-spacing: 0.04em; }
+  .count-break span { display: block; }
+  .count-break b { font-family: var(--font-mono); font-size: 1.05em; font-weight: 700; color: var(--text); margin-left: 4px; letter-spacing: 0; }
+  .count-break small { font-size: 0.9em; margin-left: 2px; }
+  .count-break i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin: 0 5px 1px 0; vertical-align: middle; }
+  .count-break i.o { background: var(--amber); box-shadow: 0 0 6px var(--amber-dim); } .count-break i.c { background: var(--sky); }
+  /* 観測の窓の右下：宇宙から見るへ */
+
+  /* 計器（MMX の「いまどこ」と同じことば：字間の広い英大文字・等幅の大きな数字・細い区切り線・琥珀色の枠だけのタグ） */
+  .panel-wrap { grid-area: panel; }
+  /* 1行の計器：再生・記号・名前・数値（2026-11-22 オーナーのスケッチ） */
+  .tm { display: flex; align-items: center; gap: 12px; }
+  .play { flex: none; width: 52px; height: 52px; border-radius: 50%; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+    border: 1.5px solid var(--amber); color: var(--amber); background: rgba(7, 20, 43, 0.9); }
+  .play.on { background: var(--amber); color: var(--navy-800); }
+  .play .pi { font-size: 15px; line-height: 1; }
+  .play .ps { font-size: 9.5px; letter-spacing: 0.02em; line-height: 1.1; }
+  .emb { flex: none; width: 56px; height: 56px; overflow: visible; }
+  .emb-ring { fill: rgba(2, 6, 15, 0.6); stroke: rgba(143, 216, 255, 0.35); stroke-width: 1; }
+  .emb-n { stroke: var(--amber); stroke-width: 1.4; }
+  .emb-path { fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; animation: emb-draw 0.8s ease-in forwards; }
+  .emb-head { opacity: 0; animation: emb-head 0.6s ease-out forwards; }
+  @keyframes emb-draw { to { stroke-dashoffset: 0; } }
+  @keyframes emb-head { 0% { opacity: 1; r: 3.4; } 100% { opacity: 0.9; r: 2.2; } }
+  @media (prefers-reduced-motion: reduce) { .emb-path { animation: none; stroke-dashoffset: 0; } .emb-head { animation: none; opacity: 0.9; } }
+  .nm { flex: 1 1 auto; min-width: 0; }
+  .nm-name { font-size: 1.12rem; font-weight: 700; letter-spacing: 0.04em; line-height: 1.5rem; height: 1.5rem; } /* 行の高さは固定（字を小さくしても変わらない） */
+  .nm-name sup { font-size: 0.6em; color: var(--text-dim); margin-left: 1px; }
+  .nm-name .fire { margin-left: 8px; font-size: 0.6rem; font-weight: 700; color: #ffd9a0; border: 1px solid rgba(255, 217, 160, 0.7); border-radius: 3px; padding: 0 5px; vertical-align: 3px; }
+  .nm-dir { margin-top: 2px; font-size: 0.72rem; color: var(--sky); letter-spacing: 0.04em; }
+  /* 計器の高さを変えない（折り返しで高さが変わり、投影窓の大きさまで変わっていた。2026-11-22）：
+     名前は1行、方角の行はいつも2行ぶんの高さをとる（「肉眼ではほぼ見えない」が付いても切れない） */
+  .nm-name { white-space: nowrap; overflow: hidden; text-overflow: clip; }
+  /* 計器のカードの幅は中身で変えない（長い流星群の名前で広がっていた。2026-11-22） */
+  .panel-wrap, .tm { min-width: 0; max-width: 100%; overflow: hidden; }
+  .nm-dir { white-space: pre-line; line-height: 1.45; height: 2.9em; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .st { flex: none; width: 8.4em; margin: 0; display: grid; gap: 1px; font-family: var(--font-mono); font-size: 0.72rem; font-variant-numeric: tabular-nums; } /* 右の列は幅を固定（数字の桁で名前の位置が動かない） */
+  .st div { display: grid; grid-template-columns: 3.2em auto; gap: 6px; }
+  .st dt { color: var(--text-dim); letter-spacing: 0.08em; }
+  .st dd { margin: 0; color: var(--text); white-space: nowrap; }
+  .st dd small { font-size: 0.85em; color: var(--text-dim); margin-left: 3px; }
+  .tm { background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: 10px; padding: 10px 12px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .tm-head { display: flex; align-items: center; gap: 10px; }
+  .tm-kicker { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.22em; color: var(--mint); }
+  .tag { margin-left: auto; font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.2em; color: var(--amber); border: 1px solid var(--amber-dim); padding: 2px 6px; border-radius: 3px; }
+  .tag.fire { margin-left: auto; color: #ffd9a0; border-color: rgba(255, 217, 160, 0.7); background: rgba(255, 181, 71, 0.12); }
+  .tag.fire + .tag { margin-left: 0; }
+  .tm-see b { font-weight: 700; color: inherit; }
+  .tag.sky { color: var(--sky); border-color: rgba(143, 216, 255, 0.55); }
+  .tm-name { margin-top: 4px; font-size: 1.05rem; font-weight: 700; letter-spacing: 0.03em; }
+  .tm-name small { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 400; color: var(--text-dim); margin-left: 8px; letter-spacing: 0.06em; }
+  .tm-sub { font-family: var(--font-mono); font-size: 0.66rem; color: var(--text-dim); letter-spacing: 0.04em; line-height: 1.5; }
+  .tm-sub .from { font-family: var(--font-body); color: var(--sky); letter-spacing: 0.06em; }
+  .tm-see { margin-top: 4px; font-size: 0.7rem; color: var(--amber); letter-spacing: 0.04em; }
+  .tm-see::before { content: "◉ "; }
+  .tm-see.no { color: var(--text-dim); }
+  .tm-see.no::before { content: "◌ "; }
+  .tm-row { display: flex; gap: 14px; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--rule); }
+  .tm-q { flex: 1 1 0; min-width: 0; }
+  .tm-k { font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.16em; color: var(--text-dim); line-height: 1.3; white-space: nowrap; }
+  .tm-k small { display: block; font-family: var(--font-body); font-size: 9px; letter-spacing: 0.08em; }
+  .tm-v { font-family: var(--font-mono); font-size: 1.3rem; font-weight: 700; line-height: 1.1; padding-left: 8px; margin-top: 4px; border-left: 1.5px solid var(--mint); white-space: nowrap; }
+  .tm-v small { font-size: 0.62rem; font-weight: 400; color: var(--text-dim); margin-left: 3px; }
+  .tm-track { display: block; width: 100%; height: 58px; margin-top: 8px; overflow: visible; }
+  .tm-track .base { stroke: var(--rule); stroke-width: 1; }
+  .tm-track .grid { stroke: rgba(143, 179, 168, 0.1); stroke-width: 1; stroke-dasharray: 2 4; }
+  .tm-track .path { fill: none; stroke: var(--sky); stroke-width: 1.4; }
+  .tm-track .dot { fill: var(--navy-800); stroke: var(--amber); stroke-width: 1.6; }
+  .tm-track .dot-in { fill: var(--amber); }
+  .tm-track text { font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.08em; fill: var(--text-dim); }
+  .tm-track text.hl { fill: var(--amber); }
+  .tm-meta { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--rule);
+    font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.14em; color: var(--text-dim); }
+  .tm-meta b { color: var(--text); font-weight: 700; margin-left: 4px; letter-spacing: 0.04em; }
+  .tm-empty { font-size: 0.78rem; color: var(--text-dim); padding: 10px 0 4px; }
+
+  /* 夜のタイムライン */
+  .time { grid-area: time; padding-bottom: 4px; }
+  .ctrl { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
+  .ctrl .lab { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.2em; color: var(--text-dim); margin-right: 2px; }
+  .ctrl button { min-height: 30px; padding: 0.3em 0.7em; }
+  #playBtn { border-color: var(--amber); color: var(--amber); min-width: 44px; }
+  #playBtn.on { background: var(--amber); color: var(--navy-800); }
+  .tl-wrap { position: relative; height: 74px; }
+  #tl { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: pointer; }
+
+  .credit { font-size: 0.56rem; line-height: 1.5; color: var(--text-dim); padding: 6px 0 calc(6px + env(safe-area-inset-bottom)); border-top: 1px solid var(--panel-border); margin-top: 4px; }
+  .credit button { font-size: 0.56rem; min-height: 0; padding: 0 6px; margin-left: 4px; }
+
+  .sources { position: fixed; z-index: 8; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(580px, calc(100% - 28px));
+    max-height: calc(100% - 80px); overflow: auto; padding: 16px 18px; font-size: 0.8rem; line-height: 1.75;
+    background: rgba(7, 20, 43, 0.97); border: 1px solid var(--panel-border); border-radius: 10px; }
+  .sources h2 { margin: 0 0 8px; font-size: 1.02rem; }
+  .sources h3 { margin: 14px 0 4px; font-size: 0.78rem; color: var(--mint); letter-spacing: 0.08em; }
+  .sources ul { padding-left: 1.2em; margin: 0; } .sources li, .sources p { margin: 0 0 6px; }
+  .sources .close { position: absolute; right: 10px; top: 10px; }
+  .sources details { margin-top: 4px; } .sources summary { cursor: pointer; color: var(--mint); }
+  .sources pre.lic { white-space: pre-wrap; font-size: 0.66rem; line-height: 1.5; color: var(--text-dim); margin: 6px 0 0; }
+
+  .msg { position: fixed; inset: 0; display: none; place-items: center; z-index: 9; padding: 24px; text-align: center; color: var(--text-dim); background: rgba(2, 6, 15, .85); }
+  .msg.on { display: grid; }
+
+  @media (max-width: 899px), (max-aspect-ratio: 1/1) {
+    /* スマホ：空の円のすぐ下に計器。余った高さはタイムラインの上にまとめる */
+    /* 空の円は上、計器・タイムライン・出典は下端にまとめる（あいだを空ける。2026-11-22 オーナーのスケッチ） */
+    .app { grid-template-rows: auto minmax(0, 1fr) auto auto !important; grid-template-areas: "top" "dome" "panel" "time" !important;
+      padding-bottom: env(safe-area-inset-bottom) !important; }
+    .tm { gap: 9px; padding: 8px 10px; }
+    .play { width: 46px; height: 46px; }
+    .emb { width: 44px; height: 44px; }
+    .nm-name { font-size: 0.98rem; letter-spacing: 0.02em; }
+    .nm-dir { font-size: 0.66rem; }
+    .st { font-size: 0.66rem; }
+    .st div { grid-template-columns: 2.9em auto; gap: 4px; }
+    .st { width: 8.6em; }
+    .app { gap: 4px; padding-left: 12px; padding-right: 12px; }
+    .brand-sub { display: none; }
+    .where .date-long { display: none; }
+    .top { gap: 8px; }
+    /* 場所の切り替え：ひとつながりのセグメントを横いっぱいに（iOS・Android で見慣れた形。押しやすい高さ 36px） */
+    .top { row-gap: 10px; }
+    .where { font-size: 0.82rem; }
+    .tm { padding: 8px 12px 7px; }
+    .tm-track { display: none; }
+    .tm-name { font-size: 0.92rem; margin-top: 2px; }
+    .tm-row { margin-top: 6px; padding-top: 6px; gap: 10px; }
+    .tm-k small { display: none; }
+    .tm-v { font-size: 1.05rem; margin-top: 2px; }
+    .tm-meta { font-size: 8.5px; gap: 2px 10px; }
+    .ctrl .note { display: none; }
+    .ctrl button { padding: 0.25em 0.6em; }
+    .tl-wrap { height: 64px; }
+  }
+  @media (max-height: 760px) and (max-width: 899px) {
+    .tm-meta { display: none; }
+  }
+
+  /* ===== 投影の窓に目を集める（2026-11-22 オーナー：参考画像） ===== */
+  body { background: radial-gradient(ellipse 70% 55% at 50% 45%, #0a1a38 0%, #050c1c 55%, #02060f 100%); }
+  .rim-glow { fill: none; stroke: url(#rimGrad); stroke-width: 12; opacity: 0.85; } /* ぼかしは SVG の filter（Safari でも効く） */
+  /* 外周の光は左上が強く右下へ弱まるグラデーション。外側に部分的な弧を重ねて、ところどころ外径が大きく見えるように */
+  .rim-arc { fill: none; stroke-linecap: round; }
+  .rim-arc.a { stroke: url(#arcGradA); stroke-width: 6; }
+  .rim-arc.a2 { stroke: url(#arcGradA); stroke-width: 2; opacity: 0.8; }
+  .rim-arc.b { stroke: url(#arcGradB); stroke-width: 4.5; }
+  .rim-ring { stroke: url(#rimGrad) !important; stroke-width: 2.2 !important; }
+  .rim-tick { stroke: rgba(190, 228, 255, 0.45); stroke-width: 1.6; }
+  .rim-card { stroke: rgba(217, 244, 234, 0.85); stroke-width: 2.4; }
+  .rim-dir { font-weight: 700; }
+  .rim-log { opacity: 0.7; }
+  .cnt-row { display: inline-flex; align-items: center; gap: 6px; }
+  .dome .count svg.cnt-ic { position: static; inset: auto; width: 26px; height: 26px; flex: none; stroke: var(--amber); stroke-width: 2.2; stroke-linecap: round; fill: var(--amber); }
+  .count-break span.leo { display: inline-block; border: 1px solid var(--amber-dim); border-radius: 999px; padding: 1px 10px 1px 8px; margin: 2px 0 3px -2px; background: rgba(255, 181, 71, 0.08); color: var(--text); }
+  /* 計器とタイムラインを1枚のカードに */
+  .panel-wrap { background: var(--panel-bg); border: 1px solid rgba(143, 216, 255, 0.22); border-radius: 16px; padding: 10px 12px 6px;
+    box-shadow: 0 0 24px rgba(30, 80, 160, 0.18); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .panel-wrap .tm { background: none !important; border: 0 !important; padding: 0 0 10px !important; border-radius: 0; backdrop-filter: none; border-bottom: 1px solid var(--rule) !important; }
+  .panel-wrap .tl-wrap { margin-top: 6px; }
+  /* 名前と方角は左、MAG／VELO／ALTI は右に縦に並べる（2026-11-22 オーナーのスケッチ） */
+  .nm { flex: 1 1 0 !important; min-width: 0; }
+  .st dd { font-weight: 700; }
+  .credit { border-top: 0 !important; text-align: center; }
+  @media (max-width: 339px) {
+    .panel-wrap { padding: 8px 8px 4px; }
+    .nm-name { font-size: 0.95rem !important; line-height: 1.3rem; height: 1.3rem; }
+  }
+
+  /* ===== 改修（2026-11-28 オーナーの改修案 Main.dc.html）：上部の2行・投影窓を最大化・四隅に統計とボタン ===== */
+  .top { display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
+  .brandbar { height: 22px; display: flex; align-items: center; gap: 12px; }
+  /* ロゴは VOYASCOPE 本体と同じ画像（2026-11-28 オーナー）。押せる高さは 44px（行は 22px のまま） */
+  .logo { display: flex; align-items: center; height: 44px; margin: -11px 0; }
+  .logo img { display: block; height: 19px; width: auto; }
+  /* 「出典と注記」：字は小さいまま、押せる範囲を 44px に広げる */
+  .credit button#srcBtn { position: relative; }
+  .credit button#srcBtn::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 64px); height: 44px; transform: translate(-50%, -50%); } /* 押せる高さ 44px（字の行は 22px のまま） */
+  .logo:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+  .mw { font-size: 10px; letter-spacing: 0.18em; color: #8ea3c2; padding-left: 12px; border-left: 1px solid rgba(142, 163, 194, 0.5); line-height: 14px; } /* ロゴの右に「| METEOR WATCH」 */
+  .ctl { display: flex; align-items: center; gap: 8px; }
+  .place { position: relative; flex: 1 1 auto; min-width: 0; height: 48px; border-radius: 24px; background: #8ff0c8; color: #06231a;
+    display: flex; align-items: center; gap: 8px; padding: 0 16px; font-size: 16px; font-weight: 700; cursor: pointer; }
+  .place { border: 0; min-height: 0; text-align: left; font-family: var(--font-body); }
+  .place:hover { background: #a6f4d4; }
+  .place:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+  .place .ic { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; }
+  .place .chev { stroke-width: 2.4; }
+  .place-label { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0.02em; }
+  /* 場所のシート（下から出る）：観測網の地域と街の2段のチップ。2026-11-28 段階2（オーナーの改修案。町の段は置かない） */
+  .sheet-wrap { position: fixed; inset: 0; z-index: 7; display: flex; flex-direction: column; justify-content: flex-end; }
+  .sheet-back { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; border: 0; border-radius: 0; padding: 0; background: rgba(2, 5, 12, 0.62); cursor: default; }
+  .sheet-back:hover { background: rgba(2, 5, 12, 0.62); }
+  .sheet { position: relative; width: 100%; max-width: 520px; margin: 0 auto; background: #0d1730; border: 1px solid #2a3d66; border-bottom: 0; border-radius: 24px 24px 0 0;
+    padding: 10px 18px calc(26px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 14px;
+    transform: translateY(0); transition: transform .22s ease-out; }
+  .sheet-wrap.closing .sheet, .sheet-wrap.opening .sheet { transform: translateY(100%); }
+  .sheet-wrap.closing .sheet-back, .sheet-wrap.opening .sheet-back { opacity: 0; }
+  .sheet-back { transition: opacity .22s; }
+  @media (prefers-reduced-motion: reduce) { .sheet, .sheet-back { transition: none; } }
+  .sheet-handle { align-self: center; width: 40px; height: 4px; border-radius: 2px; background: #3a4c72; }
+  .sheet h2 { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: 0.02em; }
+  .sheet-row { display: flex; flex-direction: column; gap: 6px; }
+  .sheet-lab { font-size: 12px; color: #8ea3c2; letter-spacing: 0.04em; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { height: 44px; min-height: 44px; border-radius: 22px; border: 1.5px solid #2a3d66; background: #0b1a2c; color: #e6eef8; padding: 0 16px;
+    font-size: 14px; font-weight: 700; letter-spacing: 0.02em; }
+  .chip:hover { background: #12243a; }
+  .chip[aria-pressed="true"] { border-color: #8ff0c8; background: #8ff0c8; color: #06231a; }
+  .sheet-note { margin: -4px 0 0; font-size: 11px; line-height: 1.6; color: #8ea3c2; }
+  .sheet-go { height: 48px; min-height: 48px; border-radius: 24px; border: 0; background: #8ff0c8; color: #06231a; font-size: 15px; font-weight: 700; margin-top: 2px; }
+  .sheet-go:hover { background: #a6f4d4; }
+  /* 日付のシート：おまかせ＋流星群の夜のリスト（見本の形。選んでいる夜は琥珀の枠） */
+  .night-list { display: flex; flex-direction: column; gap: 8px; max-height: min(46vh, 380px); overflow-y: auto; margin: -2px -2px 0; padding: 2px; }
+  .night-row { width: 100%; min-height: 52px; border-radius: 14px; border: 1.5px solid #2a3d66; background: #0b1a2c; color: #e6eef8;
+    display: flex; align-items: center; gap: 12px; padding: 0 14px; text-align: left; font-family: var(--font-body); }
+  .night-row:hover { background: #12243a; }
+  .night-row[aria-pressed="true"] { border-color: #f2b155; background: #2a1f10; }
+  .night-row .dot { width: 8px; height: 8px; border-radius: 50%; background: #f2b155; flex: none; }
+  .night-row .nr-name { flex: 1 1 auto; min-width: 0; font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .night-row .nr-date { font-size: 12px; color: #a9bbd4; }
+  .night-row .nr-n { font-size: 12px; color: #f2d7a6; min-width: 46px; text-align: right; }
+  .night-auto { color: #8ff0c8; }
+  .night-auto svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; flex: none; }
+  .night-auto[aria-pressed="true"] { border-color: #8ff0c8; background: #0b1a2c; }
+  /* カードの群名の上：おまかせ再生（ミント）／選んだ日（淡い琥珀） */
+  .nm-mode { font-size: 11px; line-height: 14px; height: 14px; letter-spacing: 0.04em; color: #8ff0c8; white-space: nowrap; overflow: hidden; }
+  .nm-mode.pick { color: #f2d7a6; }
+  .icon-btn { flex: none; width: 48px; height: 48px; min-height: 0; border-radius: 50%; padding: 0; border: 1.5px solid #2f6f5d; background: #0b1a2c; color: #8ff0c8;
+    display: inline-flex; align-items: center; justify-content: center; }
+  .icon-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; }
+  .icon-btn:hover { background: #10263a; }
+  .icon-btn[aria-pressed="true"] { background: var(--mint); color: var(--navy-800); border-color: var(--mint); }
+  #viewReset[aria-disabled="true"] { opacity: 0.4; cursor: default; }
+  #constBtn svg circle { fill: currentColor; stroke: none; }
+  #constBtn svg { width: 22px; height: 22px; stroke-width: 1.6; }
+  /* .dome svg（空の上の輪の図）の「左上に広げる」指定がボタンのアイコンにかからないように（アイコンが左上にずれていた） */
+  .dome .corners .icon-btn svg { position: static; inset: auto; display: block; width: 20px; height: 20px; }
+  .dome .corners #constBtn svg { width: 22px; height: 22px; }
+  .corners { position: absolute; z-index: 3; pointer-events: none; }
+  .corners .icon-btn { position: absolute; bottom: 0; width: 44px; height: 44px; pointer-events: auto; color: #a9e9cf; }
+  #constBtn { left: 0; } #viewReset { right: 0; }
+  .corners .icon-btn[aria-pressed="true"] { background: var(--mint); color: var(--navy-800); border-color: var(--mint); } /* オンのときはミントで塗る */
+  .stats { position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none; text-shadow: 0 0 8px #02060f, 0 0 2px #02060f;
+    display: flex; flex-direction: column; gap: 10px; }
+  .tot { display: flex; flex-direction: column; line-height: 1; pointer-events: auto; }
+  .tot-l { font-size: 12px; letter-spacing: 0.06em; color: #b9c8dc; }
+  .tot-n { margin-top: 6px; white-space: nowrap; }
+  .tot-n b { font-family: var(--font-mono); font-size: 40px; font-weight: 700; color: #f2f7fc; font-variant-numeric: tabular-nums; }
+  .tot-n small { margin-left: 4px; font-size: 13px; color: #b9c8dc; }
+  /* 内訳：色の点・名前・割合の横棒・個数（列をそろえるため、3行を1つのグリッドに） */
+  .brk { display: grid; grid-template-columns: 8px max-content minmax(28px, 1fr) max-content; align-items: center; column-gap: 8px; row-gap: 7px;
+    font-size: 12px; line-height: 1.35; color: #d4deeb; width: 236px; pointer-events: auto; }
+  .brk .dot { width: 8px; height: 8px; border-radius: 50%; }
+  .brk .bl { white-space: nowrap; letter-spacing: 0.02em; }
+  .brk .bar { position: relative; height: 6px; border-radius: 3px; background: rgba(142, 163, 194, 0.18); overflow: hidden; }
+  .brk .bar span { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 3px; transition: width .3s; }
+  .brk .bn { text-align: right; white-space: nowrap; }
+  .brk .bn b { font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: #f2f7fc; font-variant-numeric: tabular-nums; }
+  .brk .bn small { margin-left: 3px; font-size: 10.5px; color: #b9c8dc; }
+  /* 色は空の上の流星と同じ（しし座＝琥珀・ほかの群と散在＝水色。散在は少し淡く） */
+  .dot.leo, .bar.leo span { background: var(--amber); }
+  .dot.oth, .bar.oth span { background: var(--sky); }
+  .dot.spo, .bar.spo span { background: rgba(143, 216, 255, 0.55); }
+  @media (min-width: 900px) and (min-aspect-ratio: 1/1) {
+    .top { flex-direction: row; align-items: center; gap: 24px; }
+    .brandbar { flex: 1 1 auto; }
+    .ctl { flex: none; width: 460px; }
+    .logo img { height: 22px; }
+    /* 広い画面：統計は右の列の上（カードの上）。左上の角は画面の比率によって輪にかかるため（1280×800 で重なっていた） */
+    .stats { left: calc(100% + 28px); top: 12px; width: 460px; flex-direction: row; justify-content: space-between; align-items: flex-end; gap: 16px; }
+    .brk { width: 270px; }
+  }
+  @media (max-width: 899px), (max-aspect-ratio: 1/1) {
+    /* スマホ：縦に流す（ドームの大きさは画面の幅で決める。アドレスバーの出入りで変わらない）。低い画面ではページを送る */
+    html, body { height: auto; min-height: 100%; overflow-x: hidden; overflow-y: auto; }
+    .app { position: relative; inset: auto; min-height: 100vh; min-height: 100dvh; display: flex !important; flex-direction: column;
+      padding: calc(env(safe-area-inset-top) + 14px) 16px env(safe-area-inset-bottom) !important; gap: 0; }
+    .ctl { margin-top: 0; }
+    .dome { display: block; flex: none; margin-top: 8px; overflow-x: clip; overflow-y: visible; margin-left: -16px; margin-right: -16px; padding: 0 16px; }
+    .dome-box { position: absolute; }
+    .corners { left: 16px !important; right: 16px !important; }
+    .stats { left: 16px; right: 16px; flex-direction: row; justify-content: space-between; align-items: flex-end; gap: 12px; }
+    .brk { width: auto; flex: 0 1 236px; min-width: 0; }
+    .panel-wrap { margin-top: 12px; }
+    .time { margin-top: 4px; }
+    .rim-log { display: none; } /* METEOR WATCH は上の行に出したので、輪のまわりからは外す */
+  }
+  @media (max-width: 370px) {
+    /* 狭い画面（320〜370幅）：4桁でも内訳が切れないように、字を少し小さく・群の数は省く */
+    .tot-l { font-size: 11px; } .tot-n b { font-size: 32px; }
+    .brk { font-size: 11px; column-gap: 6px; } .brk .bn b { font-size: 12px; }
+    .brk .grp { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- 上部：ロゴの細い行 ＋ 操作の行（場所チップ・カレンダー）。2026-11-28 オーナーの改修案（Main.dc.html） -->
+  <header class="top">
+    <div class="brandbar">
+      <a class="logo" href="../" aria-label="VOYASCOPE のトップへ"><img src="../assets/brand/logo-600.webp" alt="VOYASCOPE" width="600" height="104"></a>
+      <span class="mw mono">METEOR WATCH</span>
+      <span class="brand-sub">流星を眺める｜見上げる ・ 試験版</span>
+    </div>
+    <div class="ctl">
+      <button type="button" class="place" id="placeBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="placeSheet">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        <span class="sr">見上げる場所：</span><span class="place-label" id="placeLabel">—</span><span class="sr">（押すと選べます）</span>
+        <svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <button type="button" class="icon-btn" id="calBtn" aria-label="流星群の日を選ぶ" aria-haspopup="dialog" aria-expanded="false" aria-controls="dateSheet">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="dome" id="dome">
+    <!-- 統計：左に この夜の流星の数（場所チップの真下・日没から再生中の時刻まで）、右に内訳（色の点・名前・割合の横棒・個数）。2026-11-28 オーナーの参考画像 -->
+    <div class="stats" id="stats">
+      <div class="tot" id="roTotal" title="日本のまわりで GMN のカメラが記録した流星（日没から いまの時刻まで）"><span class="tot-l">この夜の流星</span><span class="tot-n"><b id="count">0</b><small>個</small></span></div>
+      <div class="brk" aria-label="内訳">
+        <i class="dot leo"></i><span class="bl" id="lMain">しし座</span><span class="bar leo"><span id="bLeo"></span></span><span class="bn"><b id="cLeo">0</b><small>個</small></span>
+        <i class="dot oth"></i><span class="bl" id="cOthJa">ほかの群</span><span class="bar oth"><span id="bOth"></span></span><span class="bn"><b id="cOth">0</b><small>個</small></span>
+        <i class="dot spo"></i><span class="bl">散在</span><span class="bar spo"><span id="bSpo"></span></span><span class="bn"><b id="cSpo">0</b><small>個</small></span>
+      </div>
+    </div>
+    <div class="dome-box" id="domeBox">
+      <canvas id="sky" aria-label="見上げた空の魚眼の図。はじめは中心が真上、円のふちが地平線、北が上、東が左。スワイプで見る方向を変えられる"></canvas>
+      <svg id="rim" viewBox="0 0 1000 1000" aria-hidden="true">
+        <defs>
+          <!-- 日付・時刻は左下（約195°〜256°）。外周の光の弧はここにかからないように置く（2026-11-22） -->
+          <path id="arcBL" d="M 22 500 A 478 478 0 0 0 500 978" /><!-- METEOR WATCH（arcTR）と同じ半径 478 -->
+          <path id="arcTR" d="M 500 22 A 478 478 0 0 1 978 500" />
+          <linearGradient id="rimGrad" x1="0.15" y1="0.05" x2="0.85" y2="0.95">
+            <stop offset="0" stop-color="#d8f1ff" stop-opacity="1"/>
+            <stop offset="0.45" stop-color="#8fd8ff" stop-opacity="0.75"/>
+            <stop offset="0.8" stop-color="#5ef2c2" stop-opacity="0.35"/>
+            <stop offset="1" stop-color="#5ef2c2" stop-opacity="0.15"/>
+          </linearGradient>
+          <linearGradient id="arcGradA" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#8fd8ff" stop-opacity="0"/><stop offset="0.5" stop-color="#d8f1ff" stop-opacity="0.9"/><stop offset="1" stop-color="#8fd8ff" stop-opacity="0"/></linearGradient>
+          <linearGradient id="arcGradB" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ef2c2" stop-opacity="0"/><stop offset="0.5" stop-color="#8fd8ff" stop-opacity="0.6"/><stop offset="1" stop-color="#5ef2c2" stop-opacity="0"/></linearGradient>
+          <filter id="fGlow" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="10"/></filter>
+          <filter id="fArc" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceGraphic" stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <circle class="rim-glow" cx="500" cy="500" r="441" filter="url(#fGlow)" />
+        <circle class="rim-ring" cx="500" cy="500" r="440" />
+        <path class="rim-arc a" d="M36.3 483.8 A464 464 0 0 1 435.4 40.5" filter="url(#fArc)" />
+        <path class="rim-arc a2" d="M49.2 353.5 A474 474 0 0 1 322.4 60.5" />
+        <path class="rim-arc b" d="M964.2 540.6 A466 466 0 0 1 620.6 950.1" filter="url(#fArc)" />
+        <path class="rim-tick" d="M461.7 61.7L460.9 52.7 M423.6 66.7L422.0 57.8 M386.1 75.0L383.8 66.3 M349.5 86.5L346.4 78.1 M314.0 101.2L310.2 93.1 M280.0 118.9L271.0 103.4 M247.6 139.6L242.5 132.2 M217.2 162.9L211.4 156.0 M188.9 188.9L182.5 182.5 M162.9 217.2L156.0 211.4 M139.6 247.6L132.2 242.5 M118.9 280.0L103.4 271.0 M101.2 314.0L93.1 310.2 M86.5 349.5L78.1 346.4 M75.0 386.1L66.3 383.8 M66.7 423.6L57.8 422.0 M61.7 461.7L52.7 460.9 M61.7 538.3L52.7 539.1 M66.7 576.4L57.8 578.0 M75.0 613.9L66.3 616.2 M86.5 650.5L78.1 653.6 M101.2 686.0L93.1 689.8 M118.9 720.0L103.4 729.0 M139.6 752.4L132.2 757.5 M162.9 782.8L156.0 788.6 M188.9 811.1L182.5 817.5 M217.2 837.1L211.4 844.0 M247.6 860.4L242.5 867.8 M280.0 881.1L271.0 896.6 M314.0 898.8L310.2 906.9 M349.5 913.5L346.4 921.9 M386.1 925.0L383.8 933.7 M423.6 933.3L422.0 942.2 M461.7 938.3L460.9 947.3 M538.3 938.3L539.1 947.3 M576.4 933.3L578.0 942.2 M613.9 925.0L616.2 933.7 M650.5 913.5L653.6 921.9 M686.0 898.8L689.8 906.9 M720.0 881.1L729.0 896.6 M752.4 860.4L757.5 867.8 M782.8 837.1L788.6 844.0 M811.1 811.1L817.5 817.5 M837.1 782.8L844.0 788.6 M860.4 752.4L867.8 757.5 M881.1 720.0L896.6 729.0 M898.8 686.0L906.9 689.8 M913.5 650.5L921.9 653.6 M925.0 613.9L933.7 616.2 M933.3 576.4L942.2 578.0 M938.3 538.3L947.3 539.1 M938.3 461.7L947.3 460.9 M933.3 423.6L942.2 422.0 M925.0 386.1L933.7 383.8 M913.5 349.5L921.9 346.4 M898.8 314.0L906.9 310.2 M881.1 280.0L896.6 271.0 M860.4 247.6L867.8 242.5 M837.1 217.2L844.0 211.4 M811.1 188.9L817.5 182.5 M782.8 162.9L788.6 156.0 M752.4 139.6L757.5 132.2 M720.0 118.9L729.0 103.4 M686.0 101.2L689.8 93.1 M650.5 86.5L653.6 78.1 M613.9 75.0L616.2 66.3 M576.4 66.7L578.0 57.8 M538.3 61.7L539.1 52.7" />
+        <path class="rim-card" d="M500.0 70.0L500.0 38.0 M70.0 500.0L38.0 500.0 M500.0 930.0L500.0 962.0 M930.0 500.0L962.0 500.0" />
+        <circle class="rim-alt" cx="500" cy="500" r="293.3" />
+        <circle class="rim-alt" cx="500" cy="500" r="146.7" />
+        <text class="rim-dir n" data-d="n" x="500" y="26">北</text>
+        <text class="rim-dir" data-d="e" x="30" y="500">東</text>
+        <text class="rim-dir" data-d="s" x="500" y="974">南</text>
+        <text class="rim-dir" data-d="w" x="970" y="500">西</text>
+        <text class="rim-time" dominant-baseline="hanging"><textPath href="#arcBL" startOffset="16%" id="rimTime">--:--</textPath></text>
+        <text class="rim-log"><textPath href="#arcTR" startOffset="14%">METEOR WATCH · OBSERVATION LOG · <tspan class="live" id="rimLive">観測中</tspan></textPath></text>
+      </svg>
+    </div>
+    <div class="corners" id="corners">
+      <button type="button" class="icon-btn" id="constBtn" aria-label="星座線を表示" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17L9 12L14 14L20 6"/><circle cx="4" cy="17" r="1.8"/><circle cx="9" cy="12" r="1.8"/><circle cx="14" cy="14" r="1.8"/><circle cx="20" cy="6" r="1.8"/></svg>
+      </button>
+      <button type="button" class="icon-btn" id="viewReset" aria-label="視点を真上に戻す" aria-disabled="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="panel-wrap">
+    <section class="tm" id="tm" aria-live="polite">
+      <button id="playBtn" class="play on" type="button" aria-label="速さを変える（押すたびに）"><span class="pi" id="playIcon">▶</span><span class="ps mono" id="playSpeed">×120</span></button>
+      <svg class="emb" id="iEmb" viewBox="0 0 60 60" aria-hidden="true"></svg>
+      <div class="nm"><div class="nm-mode" id="iMode"></div><div class="nm-name" id="iName">—</div><div class="nm-dir" id="iDir">時刻が進むと、流れた流星がここに出ます</div></div>
+      <dl class="st"><div><dt>MAG</dt><dd id="iMag">—</dd></div><div><dt>VELO</dt><dd id="iVel">—</dd></div><div><dt>ALTI</dt><dd id="iAlt">—</dd></div></dl>
+    </section>
+    <div class="tl-wrap"><canvas id="tl" aria-label="日没から夜明けまでのタイムライン。縦線が流星、細い曲線がしし座の放射点の高さ。ドラッグで時刻を動かせる"></canvas></div>
+  </div>
+
+  <section class="time" aria-label="出典">
+    <div class="credit">
+      データ：<a href="https://globalmeteornetwork.org/data/" target="_blank" rel="noopener">Global Meteor Network</a>（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="noopener">CC BY 4.0</a>・加工）／ 星：<a href="https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=I/239" target="_blank" rel="noopener">ヒッパルコス星表（ESA）</a>／ 天の川：<a href="https://www.eso.org/public/images/eso0932a/" target="_blank" rel="noopener">ESO/S. Brunier</a>（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="noopener">CC BY 4.0</a>・加工）／ 演出あり ／ 非公式ファンメイド
+      <button type="button" id="srcBtn">出典と注記</button>
+    </div>
+  </section>
+</div>
+
+<section class="sources" id="sources" hidden aria-label="出典と注記">
+  <button type="button" class="close" id="srcClose">閉じる</button>
+  <h2>出典と注記</h2>
+  <h3>流星のデータ</h3>
+  <p>Global Meteor Network（GMN）の軌道データ（日ごとの軌道サマリー）から、選んだ夜（夜の始まりの日を D として、日本 D 08:00〜21:00 UTC・北緯24〜46°・東経122〜146°／北アメリカ D 21:00〜翌日 15:00 UTC・北緯25〜55°・西経60〜125°／ヨーロッパ D 15:00〜翌日 08:00 UTC・北緯35〜62°・西経12°〜東経30°）に、光り始めか消えた点がその範囲に入る流星を抜き出し、見上げた空に描き直しました（加工）。使った値：開始の時刻・光り始めと消えた点の緯度・経度・高さ・速さ・最大の明るさ（等級）・一番明るかった高さ・継続時間・流星群のコード・観測した局の数。局のコードは使っていません。</p>
+  <ul>
+    <li>データのページ：<a href="https://globalmeteornetwork.org/data/" target="_blank" rel="noopener">https://globalmeteornetwork.org/data/</a> ／ ライセンス：<a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="noopener">CC BY 4.0</a> ／ 列の定義：<a href="https://globalmeteornetwork.org/data/media/GMN_orbit_data_columns.pdf" target="_blank" rel="noopener">GMN_orbit_data_columns.pdf</a></li>
+    <li id="srcFiles">使ったファイル：—</li>
+    <li>GMN はデータを作り直すことがあり、取り直すと件数が変わることがあります（<span id="srcGen">—</span> 版）</li>
+  </ul>
+  <p>GMN がデータを使うときに引用を求めている論文：</p>
+  <ul lang="en">
+    <li>Vida, D., Gural, P.S., Brown, P.G., Campbell-Brown, M. and Wiegert, P., 2020. Estimating trajectories of meteors: an observational Monte Carlo approach – I. Theory. <i>Monthly Notices of the Royal Astronomical Society</i>, 491(2), pp.2688–2705. <a href="https://academic.oup.com/mnras/article/491/2/2688/5626361" target="_blank" rel="noopener">MNRAS</a> ／ <a href="https://arxiv.org/abs/1911.02979" target="_blank" rel="noopener">arXiv</a></li>
+    <li>Vida, D., Šegon, D., Gural, P.S., Brown, P.G., McIntyre, M.J., Dijkema, T.J., Pavletić, L., Kukić, P., Mazur, M.J., Eschman, P. and Roggemans, P., 2021. The Global Meteor Network – Methodology and first results. <i>Monthly Notices of the Royal Astronomical Society</i>, 506(4), pp.5046–5074. <a href="https://academic.oup.com/mnras/article-abstract/506/4/5046/6347233" target="_blank" rel="noopener">MNRAS</a> ／ <a href="https://arxiv.org/abs/2107.12335" target="_blank" rel="noopener">arXiv</a></li>
+  </ul>
+  <h3>空の描き方</h3>
+  <ul>
+    <li>等距離射影の全天魚眼：中心が真上（天頂）、円のふちが地平線。北が上・東が左・西が右（見上げた空の向き）。点線の円は高さ30°・60°</li>
+    <li>流星：光り始めと消えた点を結ぶ3次元の直線を30に分け、見上げる場所からの方角・高さに直して描いています（だから曲線に見えます）。地平線より下の部分は描きません</li>
+    <li>見上げる場所：東京・大阪・福岡・ニューヨーク・トロント・デンバー・ロンドン・パリ・ザグレブの、それぞれ市の中心あたりの代表の点（標高0 m）。北アメリカとヨーロッパは、その地域で GMN の記録が多い街から選びました。時刻はその街の時刻（夏の夜は夏時間。EDT・MDT・BST・CEST）</li>
+    <li>「ここから見た明るさ」：GMN の最大の明るさ（100 km の距離に直した等級）を、見上げる場所から一番明るかった点までの距離で直したもの（等級＋5×log₁₀（距離÷100 km））。大気による減光は入れていないので、地平線に近い流星は実際にはもっと暗く見えます</li>
+    <li>線の太さ・輝き・残光の長さは「ここから見た明るさ」で決めています</li>
+    <li>肉眼で見えるかの目安：ここから見て6等より暗い流星は「肉眼ではほぼ見えない」として、細い点線でうっすら描いています（飛んでいたことは GMN に記録されているため）。6等は「理想的な暗い夜空で、肉眼で見える限界」（<a href="https://prc.nao.ac.jp/freqras/glossary.html" target="_blank" rel="noopener">国立天文台「星の明るさ」</a>）。4等は都心の空の目安（ボートル・スカイ・スケールのクラス9「Inner-city sky」〜4.0。<a href="https://www.env.go.jp/content/900400131.pdf" target="_blank" rel="noopener">環境省掲載「星空環境の評価指標の比較」表1</a>）。見え方は空の条件・人・大気で変わります。地平線の下の流星は空には描かず、計器とタイムラインにだけ出します</li>
+    <li>「〇〇くらい」：ここから見た明るさを、近い明るさの天体でたとえたものです。金星 −4.8等（2026年9月の最大光度。<a href="https://www.nao.ac.jp/astro/sky/2026/09-topics02.html" target="_blank" rel="noopener">国立天文台</a>）、木星 −2.1等（2026年11月16日。<a href="https://www.nao.ac.jp/astro/sky/2026/11-topics03.html" target="_blank" rel="noopener">国立天文台</a>）、シリウス −1.5・ベガ 0.0・スピカ 1.0・北極星 2.0（<a href="https://eco.mtk.nao.ac.jp/koyomi/faq/stars.html" target="_blank" rel="noopener">国立天文台暦計算室「おもな恒星」</a>）、満月 −12.74（<a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" target="_blank" rel="noopener">NASA</a>）。1等ちがうと明るさは約2.5倍、5等で100倍です（国立天文台）。GMN の明るさは目で見る明るさと少しちがう色の範囲（Gaia の G バンド）で測っているので、「くらい」は近い目安です</li>
+    <li>火球：100 km の距離で −4等より明るい流星に「FIREBALL 火球」と出します（<a href="https://www.iau.org/common/Uploaded%20files/Definitions%20of%20terms%20in%20meteor%20astronomy_F1.pdf" target="_blank" rel="noopener">IAU の用語の定義</a>。国立天文台は「マイナス4等程度より明るい流星のことを火球と呼ぶことが多い」。<a href="https://www.nao.ac.jp/faq/a0501.html" target="_blank" rel="noopener">国立天文台</a>）。見る場所によらない、流星そのものの明るさで決めています</li>
+    <li>GMN の明るさの測り方の限界：とても明るい流星はカメラで −1等くらいから写りが飽和することがあり、暗い流星は記録から漏れます（GMN の論文 Vida ほか 2021。2020年のペルセウス座流星群では、記録全体の実効的な限界は平均 +3.95等。Vida ほか 2022）</li>
+    <li>「◯個の流星を観測」：見上げる場所によらず、その地域のまわり（上の範囲）で GMN のカメラが記録した流星の数です。実際に流れた流星のすべてではありません（カメラのない場所・曇り・暗すぎる流星は入りません）</li>
+    <li><b>演出</b>：光っている時間は GMN の継続時間に合わせ、0.5秒より短いものは0.5秒までのばしています。ここから見て −2等より明るい流星だけ、消えるときの火花の粒と短い尾をつけています（実際の見え方の再現ではありません）</li>
+    <li>流星群の日：有名な流星群ごとに、目安の日の前後2晩のうち、その地域で GMN がその群の流星をいちばん多く記録した夜です（極大の予報ではありません。天気で地域ごとに夜がずれることがあります）。その群の流星が150個より少ない夜は載せていません。日付は夜の始まりの日です</li>
+    <li>おまかせ再生：日付を選ばないと、その地域の流星群の日から選びます。今日が出現期間の流星群があれば、その夜を優先します（出現期間は<a href="https://www.nao.ac.jp/astro/basic/major-meteor-shower.html" target="_blank" rel="noopener">国立天文台「主な流星群」</a>の表。毎年の目安）</li>
+    <li>色：その夜の主な流星群をオレンジ、それ以外を水色（流星の本当の色ではありません）</li>
+    <li>下の計器：左の丸を押すたびに速さが変わります（実時間 → 60倍 → 120倍 → 600倍 → 停止）。丸い記号は、向きが空の上で流れた向き、線の長さと描く速さが流星の速さ（速いほど長く一瞬で。目安）。「北西（NW）・仰角61°」は、一番明るかったところが見えた方角と高さです。MAG はここから見た明るさ（指を置くと「〇〇くらい」）</li>
+    <li><b>演出</b>：円のふちの建物・木のシルエットは、魚眼の見え方を分かりやすくするための作りものです（その街の本当の景色ではありません）。建物の縦の辺は、魚眼では空の中心へ向かう線になります。地上の光（街明かり・窓の明かり）は描いていません（本来の夜空）</li>
+    <li>点線の曲線：天の赤道（水色）と黄道（ミント）。空の大きな円で、魚眼ではふちに近いほど大きく曲がって見えます</li>
+    <li>流星群の名前：GMN の流星群のコードから。英名と番号は <a href="https://www.ta3.sk/IAUC22DB/MDC2022/Roje/roje_lista.php" target="_blank" rel="noopener">IAU 流星データセンターの一覧</a>。日本語名は<a href="https://www.nao.ac.jp/new-info/meteor/table-code.html" target="_blank" rel="noopener">国立天文台「流星群の和名一覧」</a>（2026年11月5日更新）。一覧にない10（おうし座τ・おうし座λ・うみへび座π・11月ペルセウス座ζ・やまねこ座28・11月りゅう座ι・12月こいぬ座・12月やまねこ座・おおいぬ座β・しし座φ）は、<a href="https://www.nao.ac.jp/new-info/meteor/index.html" target="_blank" rel="noopener">国立天文台の和名の決め方</a>にならって英名を直した訳です（公式の和名ではありません。名前に「＊」が付きます）。ほかの夜に出てくる小さな流星群で、一覧になく訳もまだないものは「流星群 XAR」のようにコードで出しています</li>
+    <li>「来た方向」：その流星の通り道（消えた点→光り始め）を空のかなたへまっすぐ伸ばした向きを、見上げる場所の方角と高さで表したもの。散在流星にも出します</li>
+  </ul>
+  <h3>星と放射点</h3>
+  <ul>
+    <li>星の位置と明るさ：ヒッパルコス星表から、6等より明るい星<span id="srcStars">—</span>個（ESA, 1997, The Hipparcos and Tycho Catalogues, ESA SP-1200。<a href="https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=I/239" target="_blank" rel="noopener">CDS/VizieR I/239</a> から取り出し。This research has made use of the VizieR catalogue access tool, CDS, Strasbourg, France〈DOI: 10.26093/cds/vizier〉）。6等は理想的な暗い夜空で肉眼で見える限界の目安（国立天文台）。位置は ICRS で、時刻に合わせて恒星時で回しています</li>
+    <li>放射点：<span id="srcRadiant">—</span>。その夜にその地域で GMN が記録した、その群の流星の地心放射点（RAgeo・DECgeo）の中央値です（目安。2026-11-28 から。しし座流星群は前は <a href="https://www.ta3.sk/IAUC22DB/MDC2022/Roje/pojedynczy_obiekt.php?kodstrumienia=00013" target="_blank" rel="noopener">IAU 流星データセンター</a>の赤経 154.4°・赤緯 +21.4° を使っていました）。主な流星群がいくつか流れると、うっすら光らせています（演出）</li>
+    <li>天の川：ESO の全天の天の川パノラマ「The Milky Way panorama」（画像 eso0932a。クレジット <a href="https://www.eso.org/public/images/eso0932a/" target="_blank" rel="noopener">ESO/S. Brunier</a>。<a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="noopener">CC BY 4.0</a>）を、2048×1024 に縮めて少しぼかし、その時刻・その場所の空の向きに描き直しています（加工）。地上で撮った写真をつなげたものです。画像の図法は公式には書かれていないので、銀河座標の正距円筒図法として大小マゼラン雲・アンドロメダ銀河の位置で確かめました（天の川の位置は目安）。月明かりや薄明があるとうすくしています</li>
+    <li>月：位置と満ち欠けは簡単な式で計算しています（2026-11-18 の夜で、国立天文台の月の入り〈福岡 19日 0:50・大阪 0:28・東京 0:10〉と 2〜3分、NASA の輝面比〈11/18 21時 約60%〉と 0.2% 以内で合うことを確かめました）。見やすいように実際（約0.5°）より大きく描いています。月が出ているあいだは空を明るくし、暗い星と天の川をうすくしています（目安）</li>
+    <li>星座線（左下のボタン）：<a href="https://github.com/ofrohn/d3-celestial" target="_blank" rel="noopener">d3-celestial</a> の星座線のデータ（constellations.lines.json。IAU の星座のページをもとに作者が一部を直した線）を、ヒッパルコス星表の星（0.05°以内）の番号に直して、星と同じ投影で引いています。おおぐま座ξ星は星表に位置がないので、d3-celestial の座標のままです。星座名は<a href="https://www.nao.ac.jp/new-info/constellation2.html" target="_blank" rel="noopener">国立天文台「星座名・星座略符一覧」</a>。その夜の主な流星群の放射点がある星座（d3-celestial の星座の境界データ〈もとは Davenhall &amp; Leggett 1989, VizieR VI/49〉で、B1875 の座標に直して判定）を金色にしています。放射点が星座の境目の近くにあると、流星群の名前とちがう星座になることがあります（ペルセウス座流星群→カシオペヤ座、4月こと座流星群→ヘルクレス座）
+      <details><summary>d3-celestial のライセンス（BSD-3-Clause）</summary><pre class="lic" lang="en">Copyright (c) 2015, Olaf Frohn
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre></details></li>
+    <li>日の入り・日の出・太陽と星の動きは、おおよその式で計算しています</li>
+  </ul>
+  <p>非公式のファンメイド試作です。</p>
+</section>
+
+<div class="sheet-wrap" id="placeSheet" hidden>
+  <button type="button" class="sheet-back" id="placeBack" tabindex="-1" aria-label="閉じる"></button>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="placeTitle">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <h2 id="placeTitle">見上げる場所を選ぶ</h2>
+    <div class="sheet-row"><div class="sheet-lab" id="labRegion">観測網の地域</div><div class="chips" id="chipsRegion" role="group" aria-labelledby="labRegion"></div></div>
+    <div class="sheet-row"><div class="sheet-lab" id="labCity">街</div><div class="chips" id="chipsCity" role="group" aria-labelledby="labCity"></div></div>
+    <p class="sheet-note">流星の数は、その地域のまわりで GMN のカメラが記録した数です（街を変えても同じ。空の見え方が変わります）</p>
+    <button type="button" class="sheet-go" id="placeGo">この場所で見る</button>
+  </div>
+</div>
+<div class="sheet-wrap" id="dateSheet" hidden>
+  <button type="button" class="sheet-back" id="dateBack" tabindex="-1" aria-label="閉じる"></button>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dateTitle">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <h2 id="dateTitle">流星群の日を選ぶ</h2>
+    <p class="sheet-note" id="dateSub">選ばなければ、用意した夜からおまかせで再生します</p>
+    <button type="button" class="night-row night-auto" id="nightAuto" aria-pressed="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.5c2 0 3.2 1 4.3 2.6l2.4 4.8C14.3 16 15.5 17 17.5 17H21M3 17h3.5c1.4 0 2.4-.5 3.2-1.4M14.3 8.4C15.1 7.5 16.1 7 17.5 7H21M18 4l3 3-3 3M18 14l3 3-3 3"/></svg>
+      <span class="nr-name">おまかせ（ランダム）</span>
+    </button>
+    <div class="night-list" id="nightList"></div>
+  </div>
+</div>
+<div class="msg" id="msg"></div>
+
+<script>
+(() => {
+'use strict';
+// 地域ごとのデータ（2026-11-22 オーナー：北アメリカ・ヨーロッパも）。街は、その地域で GMN の記録が多いところから3つ。
+// 並びの先頭が地域のはじめの街（地域を変えたら先頭に戻す。2026-11-28 段階2）。日本は福岡（いちばんよく見える。2026-11-22 オーナー）
+const REGIONS = {
+  japan:    { ja: '日本', area: '日本のまわり', cities: ['fukuoka', 'tokyo', 'osaka'], def: 'fukuoka',
+              box: '北緯24〜46°・東経122〜146°' },
+  namerica: { ja: '北アメリカ', area: '北アメリカのまわり', cities: ['toronto', 'newyork', 'denver'], def: 'toronto',
+              box: '北緯25〜55°・西経60〜125°' },
+  europe:   { ja: 'ヨーロッパ', area: 'ヨーロッパのまわり', cities: ['zagreb', 'london', 'paris'], def: 'zagreb',
+              box: '北緯35〜62°・西経12°〜東経30°' },
+};
+const STARS_URL = 'data/stars-hipparcos.json'; // ヒッパルコス星表・6等未満（星の位置は例外で ESA のデータも使う。2026-11-22 オーナー）
+// 夜：data/nights.json（GMN が実際に多く記録した、流星群の夜。地域ごと。scripts/gmn/fetch_and_filter.py --auto で作る。2026-11-28 段階3）
+let NIGHTS = null, night = null, mode = 'auto'; // mode：'auto'＝おまかせ再生・'pick'＝選んだ日
+// その夜の主な流星群と放射点（放射点は、その夜にその地域で GMN が記録したその群の流星の地心放射点の中央値。ファイルの meta.radiant）
+let MAIN = 'LEO', RADIANT = { ra: 154.4, dec: 21.4 };
+// 流星群の出現期間（おまかせで、今日が期間中の群の夜を優先する）：国立天文台「主な流星群」の表（https://www.nao.ac.jp/astro/basic/major-meteor-shower.html 2026-11-28 確認。毎年の目安）
+const ACTIVE = { QUA: ['12-28', '01-12'], LYR: ['04-14', '04-30'], PER: ['07-17', '08-24'], ORI: ['10-02', '11-07'], LEO: ['11-06', '11-30'], GEM: ['12-04', '12-20'] };
+const shortName = code => ((SHOWER_NAMES[code] || [code])[0]).replace(/流星群$/, '');
+// 見上げる場所：それぞれ市の中心あたりの代表の点。tz は時刻の表示（tzl＝標準時・tzd＝夏時間の略号。夏の夜は夏時間）
+const CITIES = {
+  tokyo:   { ja: '東京', lat: 35.68, lon: 139.77, region: 'japan', tz: 'Asia/Tokyo', tzl: 'JST', seed: 11 },
+  osaka:   { ja: '大阪', lat: 34.69, lon: 135.50, region: 'japan', tz: 'Asia/Tokyo', tzl: 'JST', seed: 47 },
+  fukuoka: { ja: '福岡', lat: 33.59, lon: 130.40, region: 'japan', tz: 'Asia/Tokyo', tzl: 'JST', seed: 83 },
+  newyork: { ja: 'ニューヨーク', lat: 40.71, lon: -74.01, region: 'namerica', tz: 'America/New_York', tzl: 'EST', tzd: 'EDT', seed: 17 },
+  toronto: { ja: 'トロント', lat: 43.65, lon: -79.38, region: 'namerica', tz: 'America/Toronto', tzl: 'EST', tzd: 'EDT', seed: 29 },
+  denver:  { ja: 'デンバー', lat: 39.74, lon: -104.99, region: 'namerica', tz: 'America/Denver', tzl: 'MST', tzd: 'MDT', seed: 61 },
+  london:  { ja: 'ロンドン', lat: 51.51, lon: -0.13, region: 'europe', tz: 'Europe/London', tzl: 'GMT', tzd: 'BST', seed: 23 },
+  paris:   { ja: 'パリ', lat: 48.86, lon: 2.35, region: 'europe', tz: 'Europe/Paris', tzl: 'CET', tzd: 'CEST', seed: 37 },
+  zagreb:  { ja: 'ザグレブ', lat: 45.81, lon: 15.98, region: 'europe', tz: 'Europe/Zagreb', tzl: 'CET', tzd: 'CEST', seed: 71 },
+};
+const DEG = Math.PI / 180;
+const NPTS = 31;              // 直線を30に分ける
+const MIN_SHOW = 0.5;         // 光る時間の下限（秒）
+const SPARK_MAG = -2;         // これより明るい流星だけ火花と尾
+const EYE_LIMIT = 6;          // 肉眼で見える限界：理想的な暗い夜空で6等級（国立天文台「星の明るさ」。C42・2026-11-22 確認）
+const CITY_LIMIT = 4;         // 都心の空の限界の目安：ボートル・スカイ・スケールのクラス9「Inner-city sky」〜4.0（環境省掲載資料 表1。C42）
+const FIREBALL_ABS = -4;      // 火球：100 km の距離で −4等より明るい（IAU F1 委員会の用語の定義。国立天文台は「マイナス4等程度より明るい」）
+// くらべる相手（見かけの等級）。出典：国立天文台暦計算室「おもな恒星」・国立天文台ほしぞら情報・NASA Moon Fact Sheet（C42）
+const MAG_REFS = [
+  [-8.7, '満月（−12.7等）と金星のあいだ'], [-3.45, '金星（−4.8等）くらい'], [-1.8, '木星（−2.1等）くらい'],
+  [-0.75, 'シリウス（−1.5等）くらい'], [0.5, 'ベガ（0等星）くらい'], [1.5, 'スピカ（1等星）くらい'],
+  [2.5, '北極星（2等星）くらい'], [4, '3〜4等の星くらい'], [6, '暗い星（5〜6等）くらい'], [99, '肉眼では見えない暗さ'],
+];
+const magLike = m => MAG_REFS.find(([lim]) => m <= lim)[1];
+let DATA_FROM = Date.parse('2026-11-18T08:00:00Z'), DATA_TO = Date.parse('2026-11-18T21:00:00Z'); // 地域のデータを読んだら、そのデータの範囲に
+const COL = { LEO: [255, 181, 71], OTHER: [143, 216, 255] };
+
+// ---------- 地球・空の計算 ----------
+const WA = 6378.137, WF = 1 / 298.257223563, WE2 = WF * (2 - WF);
+function ecef(lat, lon, h) {
+  const p = lat * DEG, l = lon * DEG, s = Math.sin(p), N = WA / Math.sqrt(1 - WE2 * s * s);
+  return [(N + h) * Math.cos(p) * Math.cos(l), (N + h) * Math.cos(p) * Math.sin(l), (N * (1 - WE2) + h) * s];
+}
+function enuFrame(lat, lon) {
+  const p = lat * DEG, l = lon * DEG;
+  return { o: ecef(lat, lon, 0),
+    e: [-Math.sin(l), Math.cos(l), 0],
+    n: [-Math.sin(p) * Math.cos(l), -Math.sin(p) * Math.sin(l), Math.cos(p)],
+    u: [Math.cos(p) * Math.cos(l), Math.cos(p) * Math.sin(l), Math.sin(p)] };
+}
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+function azAlt(F, P) { // P: ECEF の点 → 方角（北から東回り）・高さ（度）・距離（km）
+  const d = [P[0] - F.o[0], P[1] - F.o[1], P[2] - F.o[2]];
+  const E = dot(d, F.e), N = dot(d, F.n), U = dot(d, F.u), r = Math.hypot(E, N, U);
+  return { az: (Math.atan2(E, N) / DEG + 360) % 360, alt: Math.asin(U / r) / DEG, dist: r };
+}
+const jd = ms => ms / 86400000 + 2440587.5;
+const gmst = ms => ((280.46061837 + 360.98564736629 * (jd(ms) - 2451545)) % 360 + 360) % 360;
+function eqToHor(ra, dec, ms, lat, lon) {
+  const H = (gmst(ms) + lon - ra) * DEG, p = lat * DEG, d = dec * DEG;
+  const alt = Math.asin(Math.sin(p) * Math.sin(d) + Math.cos(p) * Math.cos(d) * Math.cos(H));
+  const az = Math.atan2(-Math.cos(d) * Math.sin(H), Math.sin(d) * Math.cos(p) - Math.cos(d) * Math.cos(H) * Math.sin(p));
+  return { az: (az / DEG + 360) % 360, alt: alt / DEG };
+}
+function sunRaDec(ms) {
+  const n = jd(ms) - 2451545, L = (280.46 + 0.9856474 * n) * DEG, g = (357.528 + 0.9856003 * n) * DEG;
+  const lam = L + (1.915 * Math.sin(g) + 0.020 * Math.sin(2 * g)) * DEG, eps = (23.439 - 4e-7 * n) * DEG;
+  return { ra: (Math.atan2(Math.cos(eps) * Math.sin(lam), Math.cos(lam)) / DEG + 360) % 360, dec: Math.asin(Math.sin(eps) * Math.sin(lam)) / DEG };
+}
+// ---------- 月（簡単な式。国立天文台の月の入りと 2〜3分、NASA の輝面比と 0.2% 以内で合うことを確かめた） ----------
+function moonPos(ms) {
+  const d = jd(ms) - 2451545, r = x => ((x % 360) + 360) % 360 * DEG;
+  const L = 218.316 + 13.176396 * d, M = 134.963 + 13.064993 * d, F = 93.272 + 13.229350 * d, D = 297.850 + 12.190749 * d, Ms = 357.529 + 0.98560028 * d;
+  const lam = L + 6.289 * Math.sin(r(M)) + 1.274 * Math.sin(r(2 * D - M)) + 0.658 * Math.sin(r(2 * D)) + 0.214 * Math.sin(r(2 * M)) - 0.186 * Math.sin(r(Ms)) - 0.114 * Math.sin(r(2 * F));
+  const bet = 5.128 * Math.sin(r(F)) + 0.281 * Math.sin(r(M + F)) + 0.278 * Math.sin(r(M - F)) + 0.173 * Math.sin(r(2 * D - F));
+  const dist = 385001 - 20905 * Math.cos(r(M)) - 3699 * Math.cos(r(2 * D - M)) - 2956 * Math.cos(r(2 * D));
+  const eps = (23.439 - 4e-7 * d) * DEG, l = r(lam), b = bet * DEG;
+  const ra = (Math.atan2(Math.sin(l) * Math.cos(eps) - Math.tan(b) * Math.sin(eps), Math.cos(l)) / DEG + 360) % 360;
+  const dec = Math.asin(Math.sin(b) * Math.cos(eps) + Math.cos(b) * Math.sin(eps) * Math.sin(l)) / DEG;
+  return { ra, dec, dist, lam: lam % 360, bet };
+}
+function moonNow() {
+  const m = moonPos(simT), h = eqToHor(m.ra, m.dec, simT, city.lat, city.lon);
+  const hp = Math.asin(6378.14 / m.dist) / DEG; h.alt -= hp * Math.cos(h.alt * DEG); // 地上から見た高さ（視差）
+  const s = sunRaDec(simT), sh = eqToHor(s.ra, s.dec, simT, city.lat, city.lon);
+  const nd = jd(simT) - 2451545, gS = (357.528 + 0.9856003 * nd) * DEG, lamS = 280.46 + 0.9856474 * nd + 1.915 * Math.sin(gS) + 0.020 * Math.sin(2 * gS);
+  const el = Math.acos(Math.cos(m.bet * DEG) * Math.cos((m.lam - lamS) * DEG));
+  const k = (1 - Math.cos(el)) / 2; // 輝面比
+  const light = h.alt > 0 ? k * Math.pow(Math.sin(Math.min(90, h.alt) * DEG), 0.5) : 0;
+  return { az: h.az, alt: h.alt, k, light, sunAz: sh.az, sunAlt: sh.alt };
+}
+function drawMoon(mo) {
+  if (mo.alt <= -0.5) return;
+  const [x, y] = proj(mo.az, Math.max(0, mo.alt)), r = Math.max(4.5, R * 0.022); // 見やすいように実際（約0.5°）より大きく
+  // まわりの光（月明かり）
+  const hg = ctx.createRadialGradient(x, y, r, x, y, r * 9);
+  hg.addColorStop(0, `rgba(230,235,245,${0.22 * mo.k})`); hg.addColorStop(1, 'rgba(230,235,245,0)');
+  ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(x, y, r * 9, 0, Math.PI * 2); ctx.fill();
+  // 欠け方：太陽のある向きに明るい側（太陽が地平線の下でも、魚眼の円の外へ延ばした位置で向きを出す）
+  const [sx, sy] = proj(mo.sunAz, Math.max(-60, Math.min(89, mo.sunAlt)));
+  const ang = Math.atan2(sy - y, sx - x);
+  ctx.save(); ctx.translate(x, y); ctx.rotate(ang);
+  ctx.fillStyle = 'rgba(40,46,60,0.9)'; ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#f2f0e6';
+  const tx = r * Math.abs(2 * mo.k - 1);
+  ctx.beginPath(); ctx.arc(0, 0, r, -Math.PI / 2, Math.PI / 2, false); // 太陽側の半円
+  if (mo.k >= 0.5) ctx.ellipse(0, 0, tx, r, 0, Math.PI / 2, -Math.PI / 2, false); // ふくらむ側
+  else ctx.ellipse(0, 0, tx, r, 0, Math.PI / 2, -Math.PI / 2, true);
+  ctx.fill(); ctx.restore();
+}
+
+// ---------- 天の川（ESO eso0932a：銀河座標の正距円筒。中心が銀河中心、銀経は左へ増える。
+//            図法は公式に書かれていないので、大小マゼラン雲・アンドロメダ銀河の位置で確かめた＝位置は目安） ----------
+const mw = { img: null, data: null, W: 0, H: 0, canvas: document.createElement('canvas'), prev: document.createElement('canvas'), fade: 0, job: null, N: 0, key: '', t: 0, view: -1 };
+function loadMilkyWay(url) {
+  const im = new Image();
+  im.onload = () => {
+    const c = document.createElement('canvas'); c.width = im.width; c.height = im.height;
+    const x = c.getContext('2d'); x.drawImage(im, 0, 0);
+    mw.data = x.getImageData(0, 0, im.width, im.height).data; mw.W = im.width; mw.H = im.height; mw.key = '';
+  };
+  im.src = url;
+}
+// 赤道座標（J2000）→ 銀河座標の回転（IAU 1958 の定義の値）
+const GAL = [[-0.0548755604, -0.8734370902, -0.4838350155], [0.4941094279, -0.4448296300, 0.7469822445], [-0.8676661490, -0.1980763734, 0.4559837762]];
+const ground = { canvas: document.createElement('canvas'), ver: -1 };
+function updateMilkyWay(now) {
+  const N = Math.min(skyDrag ? 180 : 420, Math.round(2 * R)), key = `${N}|${city.lat}|${city.lon}`;
+  if (key !== mw.key) {
+    mw.N = N; mw.canvas.width = N; mw.canvas.height = N; mw.prev.width = N; mw.prev.height = N; mw.fade = 0;
+    ground.canvas.width = N; ground.canvas.height = N; ground.ver = -1;
+    mw.key = key; mw.t = NaN; mw.job = null;
+  }
+  // 見る向きが変わったら描き直す（スワイプ中は小さな板で毎コマ）。空が1分半ぶん回ったときも
+  const viewChanged = mw.view !== VIEW.ver;
+  if (!mw.job && (mw.t !== mw.t || viewChanged || Math.abs(simT - mw.t) >= 90000)) {
+    const first = mw.t !== mw.t || viewChanged; mw.t = simT; mw.view = VIEW.ver;
+    mw.job = { out: mw.canvas.getContext('2d').createImageData(mw.N, mw.N), gout: ground.canvas.getContext('2d').createImageData(mw.N, mw.N), q: 0,
+      lst: (gmst(simT) + city.lon) * DEG, first, C: VIEW.c.slice(), U: VIEW.up.slice(), T: VIEW.rt.slice(), ver: VIEW.ver };
+  }
+  if (mw.job) {
+    const jb = mw.job, N2 = mw.N, od = jb.out.data, gd = jb.gout.data, src = mw.data, W = mw.W, Hh = mw.H, lst = jb.lst;
+    const sp = Math.sin(city.lat * DEG), cp = Math.cos(city.lat * DEG), C = jb.C, U = jb.U, T = jb.T;
+    const end = jb.first ? N2 * N2 : Math.min(N2 * N2, jb.q + 10000); // はじめ（と向きを変えたとき）は一度に。あとは1コマ1万画素ずつ
+    for (let q = jb.q; q < end; q++) {
+      const i = q % N2, j = (q / N2) | 0, dx = (i + 0.5) / N2 * 2 - 1, dy = (j + 0.5) / N2 * 2 - 1, rr = Math.hypot(dx, dy);
+      if (rr > 1) continue;
+      const th = rr * Math.PI / 2, st = Math.sin(th), ct = Math.cos(th), sx = rr ? dx / rr : 0, sy = rr ? -dy / rr : 0;
+      const e = ct * C[0] + st * (sx * T[0] + sy * U[0]), n = ct * C[1] + st * (sx * T[1] + sy * U[1]), u = ct * C[2] + st * (sx * T[2] + sy * U[2]);
+      const o4 = q * 4;
+      if (u < 0) { gd[o4] = 3; gd[o4 + 1] = 6; gd[o4 + 2] = 12; gd[o4 + 3] = Math.min(255, 200 + (-u) * 600); continue; } // 地平線より下＝地面
+      if (!src) continue;
+      const dec = Math.asin(Math.max(-1, Math.min(1, sp * u + cp * n))), H = Math.atan2(-e, cp * u - sp * n);
+      const ra = lst - H, cd = Math.cos(dec);
+      const X = cd * Math.cos(ra), Y = cd * Math.sin(ra), Z = Math.sin(dec);
+      const gx = GAL[0][0] * X + GAL[0][1] * Y + GAL[0][2] * Z, gy = GAL[1][0] * X + GAL[1][1] * Y + GAL[1][2] * Z, gz = GAL[2][0] * X + GAL[2][1] * Y + GAL[2][2] * Z;
+      let l = Math.atan2(gy, gx) / DEG; if (l > 180) l -= 360; const b = Math.asin(Math.max(-1, Math.min(1, gz))) / DEG;
+      const uu = Math.min(W - 1, Math.max(0, Math.floor((0.5 - l / 360) * W))), v = Math.min(Hh - 1, Math.max(0, Math.floor((0.5 - b / 180) * Hh)));
+      const s4 = (v * W + uu) * 4;
+      od[o4] = src[s4]; od[o4 + 1] = src[s4 + 1]; od[o4 + 2] = src[s4 + 2]; od[o4 + 3] = 255;
+    }
+    jb.q = end;
+    if (end >= N2 * N2) { // 出来上がり：天の川は前の絵から 0.35秒で溶け込ませる（向きを変えたときはすぐ入れ替える）
+      const pc = mw.prev.getContext('2d'); pc.clearRect(0, 0, N2, N2); if (!jb.first) pc.drawImage(mw.canvas, 0, 0);
+      mw.canvas.getContext('2d').putImageData(jb.out, 0, 0);
+      ground.canvas.getContext('2d').putImageData(jb.gout, 0, 0); ground.ver = jb.ver;
+      mw.fade = jb.first ? 0 : now; mw.job = null;
+    }
+  }
+  return !!mw.data;
+}
+
+// ふちの方角の文字と東西南北の線：その方角の地平線が、画面の中心から見てどちらにあるかで置く
+let rimVer = -1;
+function updateRim() {
+  if (rimVer === VIEW.ver) return; rimVer = VIEW.ver;
+  const z = isZenith(), card = [];
+  for (const [k, az] of [['n', 0], ['e', 90], ['s', 180], ['w', 270]]) {
+    const d = enu(az, 0), el = document.querySelector(`#rim .rim-dir[data-d="${k}"]`);
+    const dot = d[0] * VIEW.c[0] + d[1] * VIEW.c[1] + d[2] * VIEW.c[2];
+    if (dot < -0.02) { el.style.display = 'none'; continue; } // 見ている半分の外の方角は出さない
+    el.style.display = '';
+    const [px, py] = projV(d[0], d[1], d[2]), X = (px - cx) * 1000 / S, Y = (py - cy) * 1000 / S, r = Math.hypot(X, Y) || 1, a = Math.atan2(-Y, X);
+    // 円のふちの近くなら外側に、円の中（傾けて地平線が中に入ったとき）なら地平線のすぐ下に
+    const rl = r > 415 ? (narrowLayout() ? 402 : 474) : r + 30; // スマホは輪が画面の端に近いので、方角の字は輪の内側に
+    el.setAttribute('x', (500 + rl * Math.cos(a)).toFixed(1)); el.setAttribute('y', (500 - rl * Math.sin(a)).toFixed(1));
+    if (r > 415) card.push(`M${(500 + 430 * Math.cos(a)).toFixed(1)} ${(500 - 430 * Math.sin(a)).toFixed(1)}L${(500 + 462 * Math.cos(a)).toFixed(1)} ${(500 - 462 * Math.sin(a)).toFixed(1)}`);
+  }
+  document.querySelector('#rim .rim-card').setAttribute('d', card.join(' '));
+  document.querySelector('#rim .rim-tick').style.display = z ? '' : 'none'; // 方角の目盛りは真上を見ているときだけ
+  document.getElementById('viewReset').setAttribute('aria-disabled', z ? 'true' : 'false'); // 真上を見ているときは押せない見た目
+}
+
+function sunAlt(ms, c) { const s = sunRaDec(ms); return eqToHor(s.ra, s.dec, ms, c.lat, c.lon).alt; }
+function findCross(c, from, to, rising) { // 太陽の上の縁が地平線（-0.833°）を通る時刻（1分刻み）
+  let prev = sunAlt(from, c);
+  for (let t = from + 60000; t <= to; t += 60000) {
+    const a = sunAlt(t, c);
+    if (rising ? (prev < -0.833 && a >= -0.833) : (prev > -0.833 && a <= -0.833)) return t;
+    prev = a;
+  }
+  return rising ? to : from;
+}
+const DIR8 = ['北', '北東', '東', '南東', '南', '南西', '西', '北西'];
+const dir8 = az => DIR8[Math.round(az / 45) % 8];
+// 日付の書式は作るのが重いので、街の時間帯ごとに作り置き（毎コマ作っていた。2026-11-28）
+const DTF = {};
+const dtf = (tz, kind) => DTF[tz + kind] || (DTF[tz + kind] = new Intl.DateTimeFormat(kind === 'p' ? 'en-US' : 'ja-JP',
+  kind === 'hm' ? { timeZone: tz, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' } :
+  kind === 'hms' ? { timeZone: tz, hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' } :
+  kind === 'md' ? { timeZone: tz, month: 'numeric', day: 'numeric' } :
+  { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }));
+const fmtJST = (ms, sec) => dtf(city.tz, sec ? 'hms' : 'hm').format(new Date(ms));
+const fmtDateJST = ms => dtf(city.tz, 'md').format(new Date(ms)); // 例：11/19
+const fmtUTC = ms => new Date(ms).toISOString().slice(11, 16);
+// その時刻のその街の UTC からのずれ（分）。1月より進んでいれば夏時間
+function tzOffset(tz, ms) {
+  const p = Object.fromEntries(dtf(tz, 'p').formatToParts(new Date(ms)).map(x => [x.type, x.value]));
+  return Math.round((Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute) - Math.floor(ms / 60000) * 60000) / 60000);
+}
+const tzLabel = (c, ms) => c.tzd && tzOffset(c.tz, ms) > tzOffset(c.tz, Date.UTC(new Date(ms).getUTCFullYear(), 0, 15)) ? c.tzd : c.tzl;
+
+// ---------- 状態 ----------
+let meteors = [], stars = [], city = CITIES.fukuoka, F = enuFrame(city.lat, city.lon);
+let T0 = 0, T1 = 1, simT = Date.parse('2026-11-18T15:00:00Z'); // はじめは日本時間 0:00
+let speed = 120, playing = true, active = [], sparks = [], trains = [], radiantGlow = 0, lastShown = null;
+
+// 流星ごとに、いまの場所から見た形を前もって計算
+function prepare() {
+  F = enuFrame(city.lat, city.lon);
+  for (const m of meteors) {
+    const A = ecef(m.lat_beg, m.lon_beg, m.ht_beg_km), B = ecef(m.lat_end, m.lon_end, m.ht_end_km);
+    m.pts = [];
+    for (let i = 0; i < NPTS; i++) {
+      const f = i / (NPTS - 1);
+      m.pts.push(azAlt(F, [A[0] + (B[0] - A[0]) * f, A[1] + (B[1] - A[1]) * f, A[2] + (B[2] - A[2]) * f]));
+    }
+    m.visible = m.pts.some(p => p.alt > 0);
+    // 一番明るかった点（高さ Peak Ht）までの距離で、ここから見た明るさを出す
+    const span = m.ht_beg_km - m.ht_end_km;
+    const fp = span > 0.01 && m.peak_ht_km != null ? Math.min(1, Math.max(0, (m.ht_beg_km - m.peak_ht_km) / span)) : 0.5;
+    const ip = Math.round(fp * (NPTS - 1));
+    m.peakIdx = ip; m.peakF = fp;
+    m.distPeak = m.pts[ip].dist;
+    m.magHere = m.peak_absmag + 5 * Math.log10(m.distPeak / 100);
+    m.b = Math.max(0, Math.min(1, (4 - m.magHere) / 7)); // 0（+4等）〜1（−3等）
+    m.eye = m.visible && m.magHere <= EYE_LIMIT;          // ここから肉眼で見えそうか（目安）
+  }
+}
+
+// ---------- 魚眼 ----------
+const cornersEl = document.getElementById('corners'), domeEl = document.getElementById('dome'), boxEl = document.getElementById('domeBox'), sky = document.getElementById('sky'), ctx = sky.getContext('2d');
+let S = 300, DPR = Math.min(devicePixelRatio || 1, 3), /* スマホの多くは 3倍。2倍で止めるとにじむ（2026-11-22 オーナー「ファジー」） */ cx = 0, cy = 0, R = 0;
+// 光の輪（外周のぼかし）の外径。箱の大きさ S に対する直径の割合（輪は半径 0.44・ぼかしは約 0.467）
+const OUTER = 0.934;
+function layout() {
+  const r = domeEl.getBoundingClientRect();
+  if (narrowLayout()) {
+    // スマホ：ドームの直径（光の輪の外径）＝画面の幅 − 約10px（2026-11-28 オーナー）。画面の高さでは決めない（アドレスバーで変わらない）。
+    // タブレットや横向きのように高さが足りないときだけ抑える
+    const D = Math.floor(Math.min(innerWidth - 10, 560, Math.max(260, innerHeight - 200)));
+    S = Math.round(D / OUTER);
+    const inset = (S - D) / 2, statsH = document.getElementById('stats').offsetHeight + 8; // 統計（総数・内訳）の行の下に光の輪
+    domeEl.style.height = (statsH + D) + 'px';
+    boxEl.style.left = `calc(50% - ${S / 2}px)`; boxEl.style.top = (statsH - inset) + 'px';
+    // 四隅のボタン：左右は外の余白（16px）にそろえ、下はドームの外径の下端に
+    cornersEl.style.top = statsH + 'px'; cornersEl.style.height = D + 'px';
+  } else {
+    domeEl.style.height = ''; boxEl.style.left = ''; boxEl.style.top = '';
+    S = Math.max(160, Math.floor(Math.min(r.width, r.height)));
+  }
+  boxEl.style.width = S + 'px'; boxEl.style.height = S + 'px';
+  const resized = sky.width !== S * DPR;
+  if (resized) { sky.width = S * DPR; sky.height = S * DPR; } // 板を作り直すと中身が消えるので、大きさが変わったときだけ
+  cx = S / 2; cy = S / 2; R = S * 0.44;
+  centerDome();
+  if (!narrowLayout()) { // 広い画面：四隅のボタンは光の輪の外径の正方形の角に
+    const b = boxEl.getBoundingClientRect(), d = domeEl.getBoundingClientRect(), D = S * OUTER, ins = (S - D) / 2;
+    Object.assign(cornersEl.style, { left: (b.left - d.left + ins) + 'px', right: (d.right - b.right + ins) + 'px', top: (b.top - d.top + ins) + 'px', height: D + 'px' });
+  }
+  // 日付・時刻の弧：スマホは輪の内側（輪が画面の端に近いので外に出すと切れる）。左下（東と南のあいだ）に
+  document.getElementById('arcBL').setAttribute('d', narrowLayout() ? 'M 84.3 543.7 A 418 418 0 0 0 470.8 917.0' : 'M 22 500 A 478 478 0 0 0 500 978');
+  const rt = document.querySelector('#rim .rim-time');
+  if (narrowLayout()) { rt.removeAttribute('dominant-baseline'); rt.querySelector('textPath').setAttribute('startOffset', '3%'); }
+  else { rt.setAttribute('dominant-baseline', 'hanging'); rt.querySelector('textPath').setAttribute('startOffset', '16%'); }
+  rimVer = -1;
+  if (resized && meteors.length) drawSky(performance.now()); // 消えた板をすぐ描き直す（一瞬の黒を出さない）
+  // ふちの文字：viewBox（1000）を画面の大きさに直すと小さくなるので、画面の上での最小の大きさを守る
+  const k = 1000 / S, px = (min, base) => Math.max(base, min * k) + 'px';
+  document.querySelectorAll('#rim .rim-dir').forEach(t => { t.style.fontSize = px(14, 30); });
+  document.querySelector('#rim .rim-time').style.fontSize = px(13, 30);
+  document.querySelector('#rim .rim-time').style.letterSpacing = k > 2 ? '0.02em' : '';
+  const log = document.querySelector('#rim .rim-log');
+  log.style.fontSize = px(8.5, 15); log.style.letterSpacing = k > 2 ? '0.1em' : '';
+  log.querySelector('textPath').setAttribute('startOffset', k > 2 ? '7%' : '14%');
+  layoutTl();
+}
+// 投影の窓の位置は layout() で決める（スマホの 4：5 の中央寄せは 2026-11-28 にやめた：ドームを画面の幅いっぱいに）
+function centerDome() { boxEl.style.transform = ''; }
+const narrowLayout = () => matchMedia('(max-width: 899px), (max-aspect-ratio: 1/1)').matches;
+// 星・流星の大きさの倍率。スマホ（空の円が小さい）でも小さくなりすぎないように下限を置く
+const SC = () => Math.max(1.15, S / 700 + 0.4), WC = () => Math.max(1.05, S / 700 + 0.35);
+// 等距離射影：中心が天頂・ふちが地平線。北が上、東が左
+// 見る向き：投影の中心 c・画面の上 up・画面の右 rt（どれも 東・北・天頂 の向きのベクトル）。はじめは真上（北が上・東が左）
+// スワイプで空をつかんで動かすように中心を変える（2026-11-22 オーナー：流星の多い方角へ向けたい）
+const VIEW = { c: [0, 0, 1], up: [0, 1, 0], rt: [-1, 0, 0], ver: 0 };
+const isZenith = () => VIEW.c[2] > 0.99999;
+function setView(c, upHint) {
+  const n = Math.hypot(c[0], c[1], c[2]); c = c.map(v => v / n);
+  // 画面の上：前の上を新しい中心の接平面に移して使う（向きが急に回らないように）。地平線は少しずつ水平に戻す
+  let u = upHint.map((v, i) => v - (upHint[0] * c[0] + upHint[1] * c[1] + upHint[2] * c[2]) * c[i]);
+  const zt = [-c[2] * c[0], -c[2] * c[1], 1 - c[2] * c[2]], zn = Math.hypot(zt[0], zt[1], zt[2]);
+  // 真上から離れるほど、画面の上を天頂の向きにそろえる（地平線が下に水平に来る）。真上の近くは前の向きのまま
+  if (zn > 1e-4) { const w = Math.min(1, Math.max(0, (0.985 - c[2]) / 0.12)); u = u.map((v, i) => v * (1 - w) + zt[i] / zn * w); }
+  const un = Math.hypot(u[0], u[1], u[2]) || 1; u = u.map(v => v / un);
+  VIEW.c = c; VIEW.up = u; VIEW.rt = [c[1] * u[2] - c[2] * u[1], c[2] * u[0] - c[0] * u[2], c[0] * u[1] - c[1] * u[0]]; VIEW.ver++;
+}
+const enu = (az, alt) => { const a = az * DEG, h = alt * DEG; return [Math.cos(h) * Math.sin(a), Math.cos(h) * Math.cos(a), Math.sin(h)]; };
+// 等距離射影：中心からの角度に比例して中心から離す（中心から90°が円のふち）
+function projV(e, n, u) {
+  const C = VIEW.c, U = VIEW.up, T = VIEW.rt;
+  const ct = Math.max(-1, Math.min(1, e * C[0] + n * C[1] + u * C[2])), th = Math.acos(ct);
+  const sx = e * T[0] + n * T[1] + u * T[2], sy = e * U[0] + n * U[1] + u * U[2], sn = Math.hypot(sx, sy);
+  if (sn < 1e-9) return [cx, cy];
+  const r = R * th / (Math.PI / 2);
+  return [cx + r * sx / sn, cy - r * sy / sn];
+}
+function proj(az, alt) { const d = enu(az, alt); return projV(d[0], d[1], d[2]); }
+// 画面の点 → 空の向き（東・北・天頂）
+function unproj(x, y) {
+  const dx = (x - cx) / R, dy = (y - cy) / R, rr = Math.hypot(dx, dy);
+  if (rr < 1e-9) return VIEW.c.slice();
+  const th = Math.min(Math.PI, rr * Math.PI / 2), sx = dx / rr, sy = -dy / rr, C = VIEW.c, U = VIEW.up, T = VIEW.rt, st = Math.sin(th), ct = Math.cos(th);
+  return [0, 1, 2].map(i => ct * C[i] + st * (sx * T[i] + sy * U[i]));
+}
+
+function drawSky(now) {
+  updateRim();
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ctx.clearRect(0, 0, S, S);
+  ctx.save();
+  ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.clip();
+  // 空の地：真上は深い紺、ふちへ暗く落ちる。日の入り・日の出の近くはふちが少し明るむ
+  const sunA = sunAlt(simT, city);
+  const tw = Math.max(0, Math.min(1, (sunA + 18) / 18));
+  const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R);
+  const mo = moonNow(), ml = mo.light; // 月明かり（0〜1）：月が高く、よく満ちているほど空が明るい
+  g.addColorStop(0, `rgb(${6 + tw * 20 + ml * 14},${12 + tw * 30 + ml * 22},${28 + tw * 50 + ml * 34})`);
+  g.addColorStop(0.75, `rgb(${4 + tw * 25 + ml * 12},${8 + tw * 30 + ml * 18},${20 + tw * 45 + ml * 28})`);
+  g.addColorStop(1, `rgb(${2 + tw * 40 + ml * 10},${5 + tw * 34 + ml * 14},${12 + tw * 40 + ml * 22})`);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, S, S);
+  // 地上の光は描かない（本来の夜空。2026-11-22 オーナー）
+
+  // 天の川：ESO の全天パノラマ（銀河座標）を、その時刻・その場所の空に描き直したもの。月明かりと薄明でうすくなる
+  const starFade = Math.max(0, Math.min(1, (-sunA - 6) / 8));
+  const mwA = starFade * (1 - 0.8 * ml);
+  const mwOk = updateMilkyWay(now);
+  if (mwA > 0.02 && mwOk) {
+    // 溶け込みの割合は 0〜1 に収める（範囲の外だと透明度の指定が無視され、1コマだけ全力の明るさで光っていた）
+    const f = mw.fade ? Math.max(0, Math.min(1, (now - mw.fade) / 350)) : 1;
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    if (f < 1) { ctx.globalAlpha = 0.9 * mwA * (1 - f); ctx.drawImage(mw.prev, cx - R, cy - R, 2 * R, 2 * R); }
+    ctx.globalAlpha = 0.9 * mwA * f; ctx.drawImage(mw.canvas, cx - R, cy - R, 2 * R, 2 * R); ctx.restore();
+  }
+
+  // 星（時刻の恒星時で回る）。月が出ていると暗い星は見えにくい
+  const magCut = 6 - 2.2 * ml;
+  if (starFade > 0) drawStars(starFade, magCut);
+
+  drawConstellations(); // 星座線（左下のボタンでオンのときだけ。2026-11-28 段階4）
+
+  drawMoon(mo);
+
+  // 空の大きな線：天の赤道と黄道（大きな円は魚眼ではふちに向かって大きく曲がる）
+  drawSkyLine(t => ({ ra: t, dec: 0 }), 'rgba(143,216,255,0.26)', '天の赤道');
+  drawSkyLine(t => { const l = t * DEG, e = 23.44 * DEG; return { ra: (Math.atan2(Math.cos(e) * Math.sin(l), Math.cos(l)) / DEG + 360) % 360, dec: Math.asin(Math.sin(e) * Math.sin(l)) / DEG }; }, 'rgba(94,242,194,0.2)', '黄道');
+
+  // その夜の主な流星群の放射点：その群の流星がいくつか流れると、うっすら光る（演出）
+  const rh = eqToHor(RADIANT.ra, RADIANT.dec, simT, city.lat, city.lon);
+  if (rh.alt > 0 && radiantGlow > 0.02) {
+    const [x, y] = proj(rh.az, rh.alt), rr = R * 0.16;
+    const rg = ctx.createRadialGradient(x, y, 0, x, y, rr);
+    rg.addColorStop(0, `rgba(255,181,71,${0.42 * radiantGlow})`);
+    rg.addColorStop(0.35, `rgba(255,181,71,${0.12 * radiantGlow})`);
+    rg.addColorStop(1, 'rgba(255,181,71,0)');
+    ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(x, y, rr, 0, Math.PI * 2); ctx.fill();
+    if (radiantGlow > 0.35) {
+      ctx.font = `${Math.max(12, S * 0.022)}px "Zen Kaku Gothic New", sans-serif`;
+      ctx.fillStyle = `rgba(255,181,71,${Math.min(0.85, radiantGlow)})`; ctx.textAlign = 'center';
+      ctx.fillText(`${shortName(MAIN)}の放射点`, x, y + rr * 0.55);
+    }
+  }
+
+  // 流星
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.lineCap = 'round';
+  for (const tr of trains) drawTrain(tr, now);
+  for (const a of active) drawMeteor(a, now);
+  for (const p of sparks) {
+    const age = (now - p.t0) / 1000; if (age > p.life) continue;
+    const k = 1 - age / p.life;
+    const x = p.x + p.vx * age * (1 - age * 0.4), y = p.y + p.vy * age * (1 - age * 0.4) + 6 * age * age;
+    ctx.fillStyle = `rgba(${p.c[0]},${p.c[1]},${p.c[2]},${0.9 * k})`;
+    ctx.beginPath(); ctx.arc(x, y, p.r * (0.4 + 0.6 * k), 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.globalCompositeOperation = 'source-over';
+
+  // 地平線より下（傾けたとき円の中に入ってくる地面）
+  if (!isZenith() && ground.ver >= 0) ctx.drawImage(ground.canvas, cx - R, cy - R, 2 * R, 2 * R);
+  // 地平線のシルエット（演出。特定の場所の景色ではない）：建物の縦の辺は、魚眼では空の中心へ向かう線になる
+  drawSkyline();
+
+  // ふちの暗がり（周辺減光）
+  const v = ctx.createRadialGradient(cx, cy, R * 0.6, cx, cy, R);
+  v.addColorStop(0, 'rgba(2,6,15,0)'); v.addColorStop(1, 'rgba(2,6,15,0.5)');
+  ctx.fillStyle = v; ctx.fillRect(0, 0, S, S);
+  ctx.restore();
+}
+
+// 空の大きな線（赤経・赤緯の点の列）を、地平線より上だけ点線で
+// 星：読み込んだときに sin・cos を前もって計算しておき、毎コマは入れ物を作らずに計算する（後片付けで止まらないように）。
+// 明るさを16段に分け、段ごとにまとめて塗る
+let starTab = null;
+function prepStars() {
+  const n = stars.length; starTab = { n, ra: new Float32Array(n), sd: new Float32Array(n), cd: new Float32Array(n), m: new Float32Array(n) };
+  stars.forEach((st, i) => { starTab.ra[i] = st[0] * DEG; starTab.sd[i] = Math.sin(st[1] * DEG); starTab.cd[i] = Math.cos(st[1] * DEG); starTab.m[i] = st[2]; });
+}
+const STAR_LEVELS = 16, starFills = Array.from({ length: STAR_LEVELS }, (_, i) => `rgba(225,235,255,${((i + 0.5) / STAR_LEVELS).toFixed(3)})`);
+function drawStars(starFade, magCut) {
+  if (!starTab) return;
+  const lst = (gmst(simT) + city.lon) * DEG, sl = Math.sin(city.lat * DEG), cl = Math.cos(city.lat * DEG), scale = Math.min(SC(), 1);
+  const T = starTab, paths = [];
+  for (let k = 0; k < STAR_LEVELS; k++) paths.push(null);
+  for (let i = 0; i < T.n; i++) {
+    const m = T.m[i]; if (m > magCut) break; // 明るい順に並んでいる
+    const H = lst - T.ra[i], ch = Math.cos(H), sa = sl * T.sd[i] + cl * T.cd[i] * ch;
+    if (sa <= 0) continue;
+    const alt = Math.asin(sa) / DEG, ey = -T.cd[i] * Math.sin(H), nx = T.sd[i] * cl - T.cd[i] * ch * sl;
+    const C = VIEW.c; if (ey * C[0] + nx * C[1] + sa * C[2] < 0) continue; // 見ている半球の外
+    const [x, y] = projV(ey, nx, sa);
+    const low = Math.min(1, alt / 12), a = Math.max(0.1, Math.min(0.85, (6.2 - m) / 6)) * starFade * (0.45 + 0.55 * low);
+    const lv = Math.min(STAR_LEVELS - 1, Math.floor(a * STAR_LEVELS)), rad = Math.max(0.5, 1.6 - 0.26 * m) * scale; // 星は流星より目立たないように小さめに
+    let pth = paths[lv]; if (!pth) pth = paths[lv] = new Path2D();
+    pth.moveTo(x + rad, y); pth.arc(x, y, rad, 0, Math.PI * 2);
+  }
+  for (let k = 0; k < STAR_LEVELS; k++) if (paths[k]) { ctx.fillStyle = starFills[k]; ctx.fill(paths[k]); }
+}
+
+// 星座線：d3-celestial の線（BSD-3-Clause）を、ヒッパルコス星表の星の番号の組に直したもの（data/constellations.json。
+// scripts/gmn/build_constellations.py）。星の点と同じ投影で引く。線は1px・不透明度0.35、名前は小さく。
+// その夜の主な流星群の放射点がある星座（星座の境界で判定）だけ、金色の1.5pxの線と太字の名前で（2026-11-28 オーナーの改修案）
+let constOn = false, conData = null, conTab = null, conLoading = null;
+function prepConst(d) {
+  const pos = new Map();
+  for (const [k, v] of Object.entries(d.stars)) pos.set(+k, v);
+  for (const [k, v] of Object.entries(d.extra || {})) pos.set(+k, v);
+  const sc = ([ra, dec]) => [ra * DEG, Math.sin(dec * DEG), Math.cos(dec * DEG)];
+  conTab = d.cons.map(c => ({ id: c.id, ja: c.ja, lines: c.lines.map(l => l.map(h => sc(pos.get(h)))), label: sc(c.label) }));
+  conData = d;
+}
+function drawConstellations() {
+  if (!constOn || !conTab) return;
+  const lst = (gmst(simT) + city.lon) * DEG, sl = Math.sin(city.lat * DEG), cl = Math.cos(city.lat * DEG), C = VIEW.c;
+  const hl = night && conData.radiant_con ? conData.radiant_con[night.file] : null;
+  const hor = ([ra, sd, cd]) => { const H = lst - ra, ch = Math.cos(H); return [-cd * Math.sin(H), sd * cl - cd * ch * sl, sl * sd + cl * cd * ch]; };
+  const vis = v => v[2] > -0.03 && v[0] * C[0] + v[1] * C[1] + v[2] * C[2] > 0; // 地平線より上（少し下まで）・見ている半球
+  const norm = new Path2D(), gold = new Path2D(), labels = [];
+  for (const c of conTab) {
+    const pth = c.id === hl ? gold : norm;
+    for (const line of c.lines) {
+      let prev = null;
+      for (const st of line) {
+        const v = hor(st), ok = vis(v), p = ok ? projV(v[0], v[1], v[2]) : null;
+        if (p && prev) { pth.moveTo(prev[0], prev[1]); pth.lineTo(p[0], p[1]); }
+        prev = p;
+      }
+    }
+    const lv = hor(c.label);
+    if (lv[2] > 0.05 && vis(lv)) { const [x, y] = projV(lv[0], lv[1], lv[2]); if (Math.hypot(x - cx, y - cy) < R * 0.86) labels.push([x, y, c.ja, c.id === hl]); } // ふちに近い名前は切れるので出さない
+  }
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.strokeStyle = 'rgba(183,200,230,0.35)'; ctx.lineWidth = 1; ctx.stroke(norm);
+  ctx.strokeStyle = 'rgba(242,194,122,0.9)'; ctx.lineWidth = 1.5; ctx.stroke(gold);
+  const fs = Math.max(9, Math.min(12, S * 0.02));
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  for (const [x, y, t, h] of labels) {
+    ctx.font = `${h ? 700 : 400} ${h ? fs + 1.5 : fs}px "Zen Kaku Gothic New", sans-serif`;
+    ctx.fillStyle = h ? 'rgba(242,194,122,0.95)' : 'rgba(183,200,230,0.6)'; ctx.fillText(t, x, y);
+  }
+  ctx.restore();
+}
+// 天の赤道・黄道の線：点の計算は空が少し回ったとき（30秒ぶん）だけやり直す
+const skyLineCache = {};
+function drawSkyLine(fn, color, label) {
+  const key = `${city.lat}|${city.lon}|${S}|${VIEW.ver}`, c = skyLineCache[label];
+  if (!c || c.key !== key || Math.abs(simT - c.t) > 30000) {
+    const segs = []; let cur = null, best = null;
+    for (let t = 0; t <= 360; t += 1.5) {
+      const q = fn(t), h = eqToHor(q.ra, q.dec, simT, city.lat, city.lon);
+      if (h.alt <= 0) { cur = null; continue; }
+      const [x, y] = proj(h.az, h.alt);
+      if (!cur) segs.push(cur = []);
+      cur.push(x, y);
+      if (!best || h.alt > best.alt) best = { x, y, alt: h.alt };
+    }
+    skyLineCache[label] = { key, t: simT, segs, best };
+  }
+  const { segs, best } = skyLineCache[label];
+  ctx.save(); ctx.setLineDash([3, 5]); ctx.strokeStyle = color; ctx.lineWidth = 1; ctx.beginPath();
+  for (const sg of segs) { ctx.moveTo(sg[0], sg[1]); for (let i = 2; i < sg.length; i += 2) ctx.lineTo(sg[i], sg[i + 1]); }
+  ctx.stroke(); ctx.restore();
+  if (best) {
+    ctx.font = `${Math.max(11, S * 0.019)}px "Zen Kaku Gothic New", sans-serif`;
+    ctx.fillStyle = color.replace(/[\d.]+\)$/, '0.6)'); ctx.textAlign = 'center';
+    ctx.fillText(label, best.x, best.y + (label === '黄道' ? -6 : 14));
+  }
+}
+
+// 地平線のシルエット：建物と木の形を、方角ごとの高さ（度）で作る。場所ごとに少し変える（どれも作りもの）
+let skyline = null;
+function buildSkyline(seed) {
+  let x = seed >>> 0;
+  const rnd = () => ((x = (x * 1664525 + 1013904223) >>> 0) / 4294967296);
+  const parts = []; let az = 0;
+  while (az < 360) {
+    const city = Math.sin((az + seed % 90) * DEG * 2) > -0.2; // 街のかたまりと、木の多いところ
+    if (city && rnd() < 0.8) {
+      const tall = rnd() < 0.12, w = (tall ? 2.5 : 1.2) + rnd() * 4.5, h = tall ? 12 + rnd() * 10 : 2 + rnd() * rnd() * 11;
+      const lights = []; for (let i = 0; i < Math.floor(w * h * 0.25); i++) if (rnd() < 0.5) lights.push([az + 0.3 + rnd() * (w - 0.6), 0.4 + rnd() * (h - 0.8)]);
+      parts.push({ type: 'b', az0: az, az1: Math.min(360, az + w), h, lights }); az += w + rnd() * 0.6;
+    } else {
+      const w = 2 + rnd() * 6; parts.push({ type: 't', az0: az, az1: Math.min(360, az + w), h: 1.5 + rnd() * 3, seed: rnd() * 1000 }); az += w;
+    }
+  }
+  return parts;
+}
+function drawSkyline() {
+  if (!skyline) return;
+  ctx.save();
+  ctx.fillStyle = '#02050b'; ctx.strokeStyle = 'rgba(143,216,255,0.3)'; ctx.lineWidth = 0.9;
+  for (const p of skyline) {
+    ctx.beginPath();
+    const [x0, y0] = proj(p.az0, -2); ctx.moveTo(x0, y0);
+    if (p.type === 'b') {
+      // 縦の辺（方角が同じ＝中心へ向かう線）→ 上の辺（高さが同じ＝円の弧）
+      for (let a = p.az0; a <= p.az1 + 1e-6; a += 0.4) { const [x, y] = proj(Math.min(a, p.az1), p.h); ctx.lineTo(x, y); }
+    } else {
+      for (let a = p.az0; a <= p.az1 + 1e-6; a += 0.3) {
+        const hh = p.h * (0.55 + 0.45 * Math.abs(Math.sin((a + p.seed) * 1.9)) + 0.25 * Math.sin((a + p.seed) * 5.3));
+        const [x, y] = proj(Math.min(a, p.az1), Math.max(0.2, hh)); ctx.lineTo(x, y);
+      }
+    }
+    const [x1, y1] = proj(p.az1, -2); ctx.lineTo(x1, y1); ctx.closePath(); ctx.fill(); ctx.stroke();
+  }
+  // 窓の明かりは描かない（本来の夜空。2026-11-22 オーナー）
+  ctx.restore();
+}
+
+function pathPts(m, i0, i1) { // 地平線より上の点だけ
+  const out = [];
+  for (let i = Math.max(0, Math.floor(i0)); i <= Math.min(NPTS - 1, Math.ceil(i1)); i++) {
+    const p = m.pts[i]; out.push(p.alt > 0 ? proj(p.az, p.alt) : null);
+  }
+  return out;
+}
+function strokeFaded(pts, col, w, aHead, aTail) {
+  const n = pts.length;
+  for (let i = 1; i < n; i++) {
+    if (!pts[i - 1] || !pts[i]) continue;
+    const f = i / (n - 1), a = aTail + (aHead - aTail) * f;
+    ctx.strokeStyle = `rgba(${col[0]},${col[1]},${col[2]},${a})`;
+    ctx.lineWidth = w * (0.35 + 0.65 * f);
+    ctx.beginPath(); ctx.moveTo(pts[i - 1][0], pts[i - 1][1]); ctx.lineTo(pts[i][0], pts[i][1]); ctx.stroke();
+  }
+}
+const colOf = m => m.iau_code === MAIN ? COL.LEO : COL.OTHER; // その夜の主な流星群は琥珀（COL.LEO の色）
+const lighten = (c, k) => c.map(v => Math.round(v + (255 - v) * k));
+function drawGhost(a, now) { // 肉眼ではほぼ見えない流星：細い点線でうっすら
+  const m = a.m, D = Math.max(MIN_SHOW, m.duration_s || 0), age = (now - a.t0) / 1000, life = D + 0.6;
+  if (age > life) { a.done = true; return; }
+  const k = age <= D ? 1 : 1 - (age - D) / 0.6, head = Math.min(1, age / D) * (NPTS - 1);
+  const pts = pathPts(m, 0, head).filter(Boolean), col = colOf(m);
+  if (pts.length < 2) return;
+  ctx.save(); ctx.setLineDash([2, 4]); ctx.lineWidth = 0.8;
+  ctx.strokeStyle = `rgba(${col[0]},${col[1]},${col[2]},${0.35 * k})`;
+  ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke();
+  ctx.restore();
+}
+function drawMeteor(a, now) {
+  if (!a.m.eye) return drawGhost(a, now);
+  const m = a.m, D = Math.max(MIN_SHOW, m.duration_s || 0), age = (now - a.t0) / 1000;
+  const fade = 0.18 + 0.5 * m.b; // 消えたあとに残る短い光
+  if (age > D + fade) { a.done = true; return; }
+  const p = Math.min(1, age / D), head = p * (NPTS - 1);
+  // 光り方の山（光度曲線）：小さな点で現れ、GMN の「一番明るかった高さ」（Peak Ht）で最も大きく明るくなり、萎んで消える（2026-11-22 オーナーの参考動画）
+  const fp = Math.max(0.15, Math.min(0.9, m.peakF ?? 0.6));
+  const g = age > D ? 0 : p <= fp ? 0.12 + 0.88 * Math.pow(p / fp, 1.6) : 1 - 0.92 * Math.pow((p - fp) / (1 - fp), 0.9);
+  const k = age <= D ? 1 : 1 - (age - D) / fade;
+  const col = colOf(m), hot = lighten(col, 0.55);
+  const w = (0.7 + 3.4 * m.b) * WC();
+  const aMax = (0.25 + 0.75 * m.b) * k;
+  // 尾は短く細く、いまの明るさに合わせる
+  const lineOnly = m.magHere > 4; // 4等より暗い（数字が4より大きい）小さな流星は、光の玉なしで線だけ（2026-11-22 オーナー）
+  const tailLen = (lineOnly ? 0.3 : 0.12 + 0.25 * m.b) * (NPTS - 1);
+  const pts = pathPts(m, Math.max(0, head - tailLen), head);
+  const ta = age <= D ? aMax * (0.25 + 0.75 * g) : aMax * 0.5;
+  strokeFaded(pts, hot, w * (0.45 + 0.4 * g), ta, 0);
+  // 頭の光：いまの明るさで大きさと明るさが変わる（一定の大きさの点が動くのではない）
+  const hp = m.pts[Math.min(NPTS - 1, Math.round(head))];
+  if (hp.alt > 0 && age <= D && !lineOnly) {
+    const [x, y] = proj(hp.az, hp.alt), core = Math.max(0.8, w * (0.25 + 0.9 * g)), rr = core * (2.2 + 1.6 * m.b * g);
+    const hg = ctx.createRadialGradient(x, y, 0, x, y, rr);
+    hg.addColorStop(0, `rgba(255,252,240,${Math.min(1, aMax * (0.35 + 0.65 * g) * 1.1)})`);
+    hg.addColorStop(core / rr, `rgba(${hot[0]},${hot[1]},${hot[2]},${aMax * 0.55 * g})`);
+    hg.addColorStop(1, `rgba(${col[0]},${col[1]},${col[2]},0)`);
+    ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(x, y, rr, 0, Math.PI * 2); ctx.fill();
+    // とても明るい流星：一番明るいあたりで空全体がほんのり明るくなる（参考動画のように）
+    if (m.magHere < -1.5) {
+      const sk = Math.min(1, (-m.magHere - 1.5) / 3) * g * g * 0.12;
+      ctx.fillStyle = `rgba(200,225,255,${sk})`; ctx.fillRect(0, 0, S, S);
+    }
+  }
+  // 明るい流星：消える瞬間に火花の粒と短い尾（演出）
+  if (age > D && !a.burst && m.magHere < SPARK_MAG) {
+    a.burst = true;
+    const ep = m.pts[NPTS - 1];
+    if (ep.alt > 0) {
+      const [x, y] = proj(ep.az, ep.alt), n = 10 + Math.round(16 * m.b);
+      const pp = m.pts[NPTS - 4], [px, py] = pp.alt > 0 ? proj(pp.az, pp.alt) : [x, y];
+      const dx = x - px, dy = y - py, L = Math.hypot(dx, dy) || 1;
+      for (let i = 0; i < n; i++) {
+        const sp = (8 + Math.random() * 26) * WC(), th = Math.atan2(dy, dx) + (Math.random() - 0.5) * 1.6;
+        sparks.push({ x, y, vx: Math.cos(th) * sp + dx / L * 10, vy: Math.sin(th) * sp + dy / L * 10, t0: now, life: 0.5 + Math.random() * 0.8,
+          r: (0.6 + Math.random() * 1.2) * SC(), c: Math.random() < 0.5 ? [255, 236, 200] : lighten(col, 0.2) });
+      }
+      trains.push({ m, t0: now, life: 1.2 + 1.3 * m.b });
+    }
+  }
+}
+function drawTrain(tr, now) { // 消えたあとに残る短い尾（演出）
+  const age = (now - tr.t0) / 1000; if (age > tr.life) { tr.done = true; return; }
+  const k = 1 - age / tr.life, m = tr.m, col = colOf(m);
+  const pts = pathPts(m, (NPTS - 1) * 0.55, NPTS - 1);
+  strokeFaded(pts, col, (1.6 + 2 * m.b) * WC() * (1 + age * 0.3), 0.14 * k, 0.0);
+}
+
+// ---------- 夜のタイムライン ----------
+const tl = document.getElementById('tl'), tctx = tl.getContext('2d');
+let TW = 300, TH = 74;
+const PADL = 10, PADR = 10;
+function layoutTl() {
+  const r = tl.getBoundingClientRect();
+  TW = Math.max(200, r.width); TH = r.height;
+  tl.width = TW * DPR; tl.height = TH * DPR;
+}
+const tx = t => PADL + (TW - PADL - PADR) * (t - T0) / (T1 - T0);
+const xt = x => T0 + (T1 - T0) * Math.max(0, Math.min(1, (x - PADL) / (TW - PADL - PADR)));
+let radCurve = [];
+function prepTimeline() {
+  radCurve = [];
+  for (let t = T0; t <= T1; t += 5 * 60000) radCurve.push([t, eqToHor(RADIANT.ra, RADIANT.dec, t, city.lat, city.lon).alt]);
+}
+let tlCache = null;
+function tlLayers() {
+  if (!TW || !TH) return null;
+  const key = `${TW}|${TH}|${DPR}|${T0}|${T1}|${meteors.length}|${meteors[0] ? meteors[0]._t : 0}|${city.lat}|${city.lon}|${MAIN}`;
+  if (tlCache && tlCache.key === key) return tlCache;
+  const bot = TH - 16, mk = alphaK => {
+    const cv = document.createElement('canvas'); cv.width = TW * DPR; cv.height = TH * DPR;
+    const g = cv.getContext('2d'); g.setTransform(DPR, 0, 0, DPR, 0, 0); g.lineWidth = 1;
+    const groups = new Map(); // 色と濃さが同じ線はまとめて1回で引く
+    for (const m of meteors) {
+      const col = colOf(m), a = (alphaK * (m.eye ? 1 : 0.4)).toFixed(3), k = `${col.join(',')},${a}`;
+      if (!groups.has(k)) groups.set(k, []);
+      groups.get(k).push(m);
+    }
+    for (const [k, list] of groups) {
+      g.strokeStyle = `rgba(${k})`; g.beginPath();
+      for (const m of list) { const x = Math.round(tx(m._t)) + 0.5, len = m.visible ? 6 + 18 * m.b : 4; g.moveTo(x, bot - 1); g.lineTo(x, bot - 1 - len); }
+      g.stroke();
+    }
+    return cv;
+  };
+  tlCache = { key, past: mk(0.85), future: mk(0.35) };
+  return tlCache;
+}
+function drawTimeline() {
+  const c = tctx; c.setTransform(DPR, 0, 0, DPR, 0, 0); c.clearRect(0, 0, TW, TH);
+  const top = 8, bot = TH - 16, h = bot - top;
+  // 夜の帯
+  c.fillStyle = 'rgba(7,20,43,0.9)'; c.fillRect(PADL, top, TW - PADL - PADR, h);
+  // データのない時間（GMN の抽出は 08:00〜21:00 UTC）
+  c.fillStyle = 'rgba(2,6,15,0.75)';
+  if (DATA_FROM > T0) c.fillRect(tx(T0), top, tx(DATA_FROM) - tx(T0), h);
+  if (DATA_TO < T1) c.fillRect(tx(DATA_TO), top, tx(T1) - tx(DATA_TO), h);
+  c.strokeStyle = 'rgba(143,179,168,0.25)'; c.lineWidth = 1; c.strokeRect(PADL + 0.5, top + 0.5, TW - PADL - PADR - 1, h - 1);
+  // 時刻の目盛り（日本時間）
+  c.font = '9px "JetBrains Mono", monospace'; c.fillStyle = 'rgba(143,216,255,0.75)'; c.textAlign = 'center';
+  const h0 = Math.ceil(T0 / 3600000) * 3600000;
+  for (let t = h0; t <= T1; t += 3600000) {
+    const x = tx(t), hr = +fmtJST(t).slice(0, 2);
+    c.strokeStyle = 'rgba(143,179,168,0.18)'; c.beginPath(); c.moveTo(x + 0.5, top); c.lineTo(x + 0.5, bot); c.stroke();
+    if ((hr % 2 === 0 || TW > 700) && x > PADL + 70 && x < TW - PADR - 62) c.fillText(String(hr), x, TH - 4);
+  }
+  c.font = '9px "Zen Kaku Gothic New", sans-serif'; c.fillStyle = 'rgba(143,179,168,0.85)';
+  c.textAlign = 'left'; c.fillText('日の入り ' + fmtJST(T0), PADL, TH - 4);
+  c.textAlign = 'right'; c.fillText('日の出 ' + fmtJST(T1), TW - PADR, TH - 4);
+  // 流星（この空に見えたものだけ。高さは明るさ）：再生位置より前は濃く、あとはうすく。
+  // 流星が多い夜（ヨーロッパのペルセウス座は 1万6千個）でも軽いように、2枚の板に前もって描いて、毎コマは貼るだけ（2026-11-28）
+  const ly = tlLayers(); if (ly) {
+    const sx = Math.max(PADL, Math.min(TW, Math.round(tx(simT)) + 1));
+    c.drawImage(ly.future, sx * DPR, 0, (TW - sx) * DPR, TH * DPR, sx, 0, TW - sx, TH);
+    c.drawImage(ly.past, 0, 0, sx * DPR, TH * DPR, 0, 0, sx, TH);
+  }
+  // 主な流星群の放射点の高さ（0°〜90°）
+  c.strokeStyle = 'rgba(255,181,71,0.75)'; c.lineWidth = 1.2; c.beginPath();
+  radCurve.forEach(([t, alt], i) => { const y = bot - h * Math.max(0, alt) / 90; i ? c.lineTo(tx(t), y) : c.moveTo(tx(t), y); });
+  c.stroke();
+  const lab = radCurve.find(p => p[1] > 12); // 放射点が昇りはじめたところに名前
+  if (lab) {
+    c.font = '9px "Zen Kaku Gothic New", sans-serif'; c.fillStyle = 'rgba(255,181,71,0.9)'; c.textAlign = 'right';
+    c.fillText(`${shortName(MAIN)}の放射点の高さ →`, tx(lab[0]) - 4, bot - h * lab[1] / 90 - 3);
+  }
+  // 再生位置（オレンジの丸い印）
+  const px = tx(simT);
+  c.strokeStyle = 'rgba(255,181,71,0.6)'; c.lineWidth = 1; c.beginPath(); c.moveTo(px + 0.5, top); c.lineTo(px + 0.5, bot); c.stroke();
+  c.fillStyle = '#07142b'; c.strokeStyle = '#ffb547'; c.lineWidth = 1.8;
+  c.beginPath(); c.arc(px, top + 1, 5, 0, Math.PI * 2); c.fill(); c.stroke();
+  c.fillStyle = '#ffb547'; c.beginPath(); c.arc(px, top + 1, 2, 0, Math.PI * 2); c.fill();
+}
+// ドラッグで時刻を動かす
+let dragging = false;
+function seek(clientX) {
+  const r = tl.getBoundingClientRect();
+  simT = xt(clientX - r.left);
+  active = []; sparks = []; trains = []; radiantGlow = 0; lastIdx = idxAt(simT);
+  updateCount(); showLast(lastVisibleBefore(simT));
+}
+tl.addEventListener('pointerdown', e => { dragging = true; tl.setPointerCapture(e.pointerId); seek(e.clientX); });
+tl.addEventListener('pointermove', e => { if (dragging) seek(e.clientX); });
+tl.addEventListener('pointerup', () => { dragging = false; });
+tl.addEventListener('pointercancel', () => { dragging = false; });
+
+// ---------- 数・計器 ----------
+function idxAt(t) { let lo = 0, hi = meteors.length; while (lo < hi) { const mid = (lo + hi) >> 1; if (meteors[mid]._t <= t) lo = mid + 1; else hi = mid; } return lo; } // t までに始まった流星の数（二分探索）
+let lastIdx = 0;
+function lastVisibleBefore(t) { const i = idxAt(t) - 1; return i >= 0 ? meteors[i] : null; }
+// 数の累計（流星を並べた順に、日没からの 総数・主な群・散在・ほかの群の種類の数）。夜や場所を変えたときに作り直す
+let cum = null;
+function prepCount() {
+  const N = meteors.length, n = new Int32Array(N + 1), leo = new Int32Array(N + 1), sp = new Int32Array(N + 1), gs = new Int32Array(N + 1), seen = new Set();
+  for (let i = 0; i < N; i++) {
+    const m = meteors[i], on = m._t >= T0;
+    n[i + 1] = n[i] + (on ? 1 : 0); leo[i + 1] = leo[i] + (on && m.iau_code === MAIN ? 1 : 0); sp[i + 1] = sp[i] + (on && !m.iau_code ? 1 : 0);
+    if (on && m.iau_code && m.iau_code !== MAIN) seen.add(m.iau_code);
+    gs[i + 1] = seen.size;
+  }
+  cum = { n, leo, sp, gs, T0 };
+}
+function updateCount() {
+  if (!cum || cum.T0 !== T0 || cum.n.length !== meteors.length + 1) prepCount();
+  const i = idxAt(simT), n = cum.n[i], leo = cum.leo[i], sp = cum.sp[i], groups = { size: cum.gs[i] };
+  const other = n - leo - sp;
+  document.getElementById('count').textContent = n;
+  document.getElementById('cLeo').textContent = leo; document.getElementById('cSpo').textContent = sp; document.getElementById('cOth').textContent = other;
+  document.getElementById('cOthJa').innerHTML = groups.size ? `ほかの群<span class="grp">（${groups.size}群）</span>` : 'ほかの群';
+  // 横棒：総数に対する割合
+  for (const [id, v] of [['bLeo', leo], ['bOth', other], ['bSpo', sp]]) document.getElementById(id).style.width = (n ? 100 * v / n : 0).toFixed(1) + '%';
+}
+// 流星群の名前：英名と番号は IAU 流星データセンターの一覧（https://www.ta3.sk/IAUC22DB/MDC2022/Roje/roje_lista.php 2026-11-21 確認）。
+// 日本語名：国立天文台「流星群の和名一覧（略符順）」（https://www.nao.ac.jp/new-info/meteor/table-code.html 2026-11-05 更新・2026-11-21 確認。C43）。
+// 一覧にないもの（true の印）は、国立天文台「流星群の和名設定のルール」にならって英名を直した訳（公式の和名ではない）
+const SHOWER_NAMES = {
+  LEO: ['しし座流星群', 'Leonids', 13],
+  NTA: ['おうし座北流星群', 'Northern Taurids', 17],
+  STA: ['おうし座南流星群', 'Southern Taurids', 2],
+  AMO: ['いっかくじゅう座α流星群', 'alpha-Monocerotids', 246],
+  TAT: ['おうし座τ流星群', 'tau-Taurids', 634, true],
+  LTA: ['おうし座λ流星群', 'lambda-Taurids', 625, true],
+  ORS: ['オリオン座χ南流星群', 'Southern chi-Orionids', 257],
+  NOO: ['11月オリオン座流星群', 'November Orionids', 250],
+  PIH: ['うみへび座π流星群', 'pi-Hydrids', 101, true],
+  OER: ['エリダヌス座ο流星群', 'omicron-Eridanids', 338],
+  DAD: ['12月りゅう座α流星群', 'December alpha-Draconids', 334],
+  NZP: ['11月ペルセウス座ζ流星群', 'November zeta-Perseids', 486, true],
+  TOL: ['やまねこ座28流星群', '28-Lyncids', 593, true], // 和名一覧の 29-Piscids＝うお座29流星群 にならう
+  // 北アメリカ・ヨーロッパで出てくるもの（2026-11-22）。和名は国立天文台の一覧、ないもの（true）は和名の決め方にならった訳
+  SAU: ['ぎょしゃ座63流星群', '63-Aurigids', 575],
+  THA: ['11月ぎょしゃ座θ流星群', 'November theta-Aurigids', 390],
+  AND: ['アンドロメダ座流星群', 'Andromedids', 18],
+  DRV: ['12月おとめ座ρ流星群', 'December rho-Virginids', 502],
+  NAA: ['11月ぎょしゃ座α流星群', 'November alpha-Aurigids', 812],
+  RPU: ['とも座ρ流星群', 'rho-Puppids', 512],
+  ACA: ['おおいぬ座α流星群', 'alpha-Canis Majorids', 394],
+  NID: ['11月りゅう座ι流星群', 'November i-Draconids', 392, true],
+  CMI: ['12月こいぬ座流星群', 'December Canis Minorids', 253, true],
+  DEL: ['12月やまねこ座流星群', 'December Lyncids', 494, true],
+  MCB: ['おおいぬ座β流星群', 'beta-Canis Majorids', 559, true],
+  PLE: ['しし座φ流星群', 'phi-Leonids', 882, true],
+  // ほかの流星群の夜（2026-11-28 段階3）で出てくるもの。和名・英名・番号は国立天文台「流星群の和名一覧」（2026-11-05 更新・2026-11-28 確認）。
+  // 一覧にないもの（48）は名前を付けず「流星群 XXX」と出す（訳は付けない。2026-11-29 オーナー）
+  GEM: ['ふたご座流星群', 'Geminids', 4],
+  LYR: ['4月こと座流星群', 'April Lyrids', 6],
+  ORI: ['オリオン座流星群', 'Orionids', 8],
+  PER: ['ペルセウス座流星群', 'Perseids', 7],
+  QUA: ['しぶんぎ座流星群', 'Quadrantids', 10],
+  AHY: ['うみへび座α流星群', 'alpha-Hydrids', 331],
+  AIC: ['8月くじら座ι流星群', 'August iota-Cetids', 505],
+  ARC: ['4月はくちょう座ρ流星群', 'April rho-Cygnids', 348],
+  AUD: ['8月りゅう座流星群', 'August Draconids', 197],
+  AVB: ['おとめ座α流星群', 'alpha-Virginids', 21],
+  AXC: ['8月カシオペヤ座ξ流星群', 'August xi-Cassiopeiids', 465],
+  COM: ['かみのけ座流星群', 'Comae Berenicids', 20],
+  CTA: ['おうし座χ流星群', 'chi-Taurids', 388],
+  DAB: ['12月うしかい座α流星群', 'December alpha-Bootids', 497],
+  DOU: ['12月おおぐま座ω流星群', 'December omega-Ursae Majorids', 563],
+  DSV: ['12月おとめ座σ流星群', 'December sigma-Virginids', 428],
+  EGE: ['ふたご座ε流星群', 'epsilon-Geminids', 23],
+  EHY: ['うみへび座η流星群', 'eta-Hydrids', 529],
+  ERI: ['エリダヌス座η流星群', 'eta-Eridanids', 191],
+  ETA: ['みずがめ座η流星群', 'eta-Aquariids', 31],
+  FTC: ['カシオペヤ座43流星群', '43-Cassiopeiids', 546],
+  HYD: ['うみへび座σ流星群', 'sigma-Hydrids', 16],
+  JBC: ['1月コップ座β流星群', 'January beta-Craterids', 582],
+  JLL: ['1月しし座λ流星群', 'January lambda-Leonids', 644],
+  JPE: ['7月ペガスス座流星群', 'July Pegasids', 175],
+  KCG: ['はくちょう座κ流星群', 'kappa-Cygnids', 12],
+  KSE: ['へび座κ流星群', 'kappa-Serpentids', 27],
+  LMI: ['こじし座流星群', 'Leonis Minorids', 22],
+  MON: ['12月いっかくじゅう座流星群', 'December Monocerotids', 19],
+  NCC: ['かに座δ北流星群', 'Northern delta-Cancrids', 96],
+  NDA: ['みずがめ座δ北流星群', 'Northern delta-Aquariids', 26],
+  NPE: ['ペガスス座ν流星群', 'nu-Pegasids', 827],
+  NUE: ['エリダヌス座ν流星群', 'nu-Eridanids', 337],
+  NZC: ['6月わし座北流星群', 'Northern June Aquilids', 164],
+  OAG: ['10月ぎょしゃ座流星群', 'October Aurigids', 818],
+  OCU: ['10月おおぐま座流星群', 'October Ursae Majorids', 333],
+  OHD: ['うみへび座ω流星群', 'omega-Hydrids', 877],
+  OLE: ['しし座ο流星群', 'omicron-Leonids', 515],
+  PAU: ['みなみのうお座流星群', 'Piscis Austrinids', 183],
+  SCC: ['かに座δ南流星群', 'Southern delta-Cancrids', 97],
+  SDA: ['みずがめ座δ南流星群', 'Southern delta-Aquariids', 5],
+  SFD: ['りゅう座64流星群', '64-Draconids', 557],
+  TCA: ['かに座τ流星群', 'tau-Cancrids', 480],
+  TPY: ['らしんばん座θ流星群', 'theta-Pyxidids', 340],
+  TTB: ['うしかい座22流星群', '22-Bootids', 543],
+  XVI: ['12月おとめ座χ流星群', 'December chi-Virginids', 335],
+  ZCY: ['はくちょう座ζ流星群', 'zeta-Cygnids', 40],
+};
+// 来た方向：通り道（消えた点→光り始め）を空のかなたへ伸ばした向き。その場所の空での方角と高さ
+function cameFrom(m) {
+  const A = ecef(m.lat_beg, m.lon_beg, m.ht_beg_km), B = ecef(m.lat_end, m.lon_end, m.ht_end_km);
+  const d = [A[0] - B[0], A[1] - B[1], A[2] - B[2]];
+  const E = dot(d, F.e), N = dot(d, F.n), U = dot(d, F.u), r = Math.hypot(E, N, U);
+  return { az: (Math.atan2(E, N) / DEG + 360) % 360, alt: Math.asin(U / r) / DEG };
+}
+// 名前は1行に収める：長い名前は字を小さくする（カードの大きさは変えない）
+function fitName(html) {
+  const el = document.getElementById('iName');
+  el.style.fontSize = ''; el.innerHTML = html;
+  const base = parseFloat(getComputedStyle(el).fontSize);
+  let f = base;
+  while (el.scrollWidth > el.clientWidth + 0.5 && f > base * 0.6) { f -= 0.5; el.style.fontSize = f + 'px'; }
+}
+const DIR_EN = { 北: 'N', 北東: 'NE', 東: 'E', 南東: 'SE', 南: 'S', 南西: 'SW', 西: 'W', 北西: 'NW' };
+const ARROWS = ['→', '↗', '↑', '↖', '←', '↙', '↓', '↘'];
+// 計器は1行だけ（2026-11-22 オーナー）：再生（押すたびに速さ）・方向と速さの記号・流星の名前と空のどこ・MAG／VELO／ALTI
+function showLast(m) {
+  lastShown = m;
+  const emb = document.getElementById('iEmb');
+  if (!m) { document.getElementById('iName').textContent = '—'; document.getElementById('iDir').textContent = '時刻が進むと、流れた流星がここに出ます'; emb.innerHTML = embBase(); ['iMag', 'iVel', 'iAlt'].forEach(id => { document.getElementById(id).textContent = '—'; }); return; }
+  const code = m.iau_code, sn = code && SHOWER_NAMES[code];
+  const name = code ? (sn ? sn[0] : `流星群 ${code}`) : '散在流星';
+  fitName(`${name}${sn && sn[3] ? '<sup title="公式の和名がないので、英名を直した訳">＊</sup>' : ''}${m.peak_absmag < FIREBALL_ABS ? '<span class="fire" title="100 km の距離で −4等より明るい（IAU の定義）">火球</span>' : ''}`);
+  // 空のどこ（一番明るかったところ）と、空の上での動く向き
+  const pk = m.pts[m.peakIdx], b = m.pts[0], e = m.pts[NPTS - 1];
+  const P = (q) => { const r = 27 * (90 - Math.max(0, q.alt)) / 90, a = q.az * DEG; return [30 - r * Math.sin(a), 30 - r * Math.cos(a)]; };
+  let dirTxt;
+  if (!m.visible) dirTxt = `地平線の下（${city.ja}からは見えない）`;
+  else {
+    const [bx, by] = P(b), [ex, ey] = P(e), ang = Math.atan2(-(ey - by), ex - bx) / DEG;
+    const arrow = ARROWS[((Math.round(ang / 45) % 8) + 8) % 8], d = dir8(pk.az);
+    dirTxt = `${arrow} ${d}（${DIR_EN[d]}）・仰角${Math.round(Math.max(0, pk.alt))}°` + (m.eye ? '' : '\n肉眼ではほぼ見えない'); // 2行目に分ける（途中で折れないように）
+  }
+  document.getElementById('iDir').textContent = dirTxt;
+  // 記号：向きは空の上で流れた向き、長さと描く速さは流星の速さ（速いほど長く、一瞬で）。位置は記号なので中心に
+  const col = m.iau_code === MAIN ? 'var(--amber)' : 'var(--sky)';
+  if (m.visible) {
+    const [bx, by] = P(b), [ex, ey] = P(e), dl = Math.hypot(ex - bx, ey - by) || 1, ux = (ex - bx) / dl, uy = (ey - by) / dl;
+    const L = 14 + 30 * Math.max(0, Math.min(1, (m.v_init_kms - 11) / 62)), x0 = 30 - ux * L / 2, y0 = 30 - uy * L / 2, x1 = 30 + ux * L / 2, y1 = 30 + uy * L / 2;
+    const dur = Math.max(0.25, Math.min(1.4, 1.7 - m.v_init_kms / 55)).toFixed(2), gid = 'g' + m._t;
+    emb.innerHTML = embBase() + `<defs><linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="${x0.toFixed(1)}" y1="${y0.toFixed(1)}" x2="${x1.toFixed(1)}" y2="${y1.toFixed(1)}"><stop offset="0" stop-color="${m.iau_code === MAIN ? '#ffb547' : '#8fd8ff'}" stop-opacity="0"/><stop offset="1" stop-color="${m.iau_code === MAIN ? '#ffb547' : '#8fd8ff'}"/></linearGradient></defs>` +
+      `<path class="emb-path" d="M ${x0.toFixed(1)} ${y0.toFixed(1)} L ${x1.toFixed(1)} ${y1.toFixed(1)}" pathLength="100" style="stroke:url(#${gid});animation-duration:${dur}s"/>` +
+      `<circle class="emb-head" cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="2.4" style="fill:${col};animation-delay:${dur}s"/>`;
+  } else emb.innerHTML = embBase();
+  const mg = m.magHere;
+  const magEl = document.getElementById('iMag');
+  magEl.innerHTML = m.visible ? `${mg < 0 ? '−' : '+'}${Math.abs(mg).toFixed(1)}<small>等</small>` : '—';
+  magEl.title = m.visible ? `${magLike(mg)}の明るさ（ここから見た等級）` : '';
+  document.getElementById('iVel').innerHTML = `${m.v_init_kms.toFixed(1)}<small>km/s</small>`;
+  document.getElementById('iAlt').innerHTML = `${Math.round(m.ht_beg_km)}→${Math.round(m.ht_end_km)}<small>km</small>`;
+}
+const embBase = () => '<circle class="emb-ring" cx="30" cy="30" r="27"/><line class="emb-n" x1="30" y1="1" x2="30" y2="6"/>';
+
+// ---------- スワイプで見る向きを変える（空をつかんで引っぱる） ----------
+let skyDrag = false, dragPt = null;
+sky.addEventListener('pointerdown', e => { skyDrag = true; sky.setPointerCapture(e.pointerId); const r = sky.getBoundingClientRect(); dragPt = [e.clientX - r.left, e.clientY - r.top]; });
+sky.addEventListener('pointermove', e => {
+  if (!skyDrag) return;
+  const r = sky.getBoundingClientRect(), p = [e.clientX - r.left, e.clientY - r.top];
+  const dx = p[0] - dragPt[0], dy = p[1] - dragPt[1]; if (!dx && !dy) return; dragPt = p;
+  // 指の動きと反対側の空を中心へ（つかんで引っぱる）
+  const c = unproj(cx - dx, cy - dy);
+  const MIN_ALT = 40 * DEG; // 中心は高さ40°まで（見上げる画面らしさを残す。2026-11-22 オーナー）
+  if (c[2] < Math.sin(MIN_ALT)) { const h = Math.hypot(c[0], c[1]) || 1, k = Math.cos(MIN_ALT) / h; c[0] *= k; c[1] *= k; c[2] = Math.sin(MIN_ALT); }
+  setView(c, VIEW.up);
+});
+const endDrag = () => { if (skyDrag) { skyDrag = false; mw.key = ''; } }; // 指を離したら天の川を細かく描き直す
+sky.addEventListener('pointerup', endDrag); sky.addEventListener('pointercancel', endDrag);
+// 星座線のボタン：はじめはオフ。オンにしたとき、はじめてデータを読む（約14KB）
+const constBtn = document.getElementById('constBtn');
+constBtn.addEventListener('click', async () => {
+  if (!constOn && !conTab) {
+    constBtn.setAttribute('aria-busy', 'true');
+    try { conLoading = conLoading || fetch('data/constellations.json').then(r => r.json()); prepConst(await conLoading); }
+    catch (e) { conLoading = null; constBtn.removeAttribute('aria-busy'); return; }
+    constBtn.removeAttribute('aria-busy');
+  }
+  constOn = !constOn; constBtn.setAttribute('aria-pressed', String(constOn));
+});
+document.getElementById('viewReset').addEventListener('click', () => { if (isZenith()) return; setView([0, 0, 1], [0, 1, 0]); VIEW.up = [0, 1, 0]; VIEW.rt = [-1, 0, 0]; VIEW.ver++; mw.key = ''; });
+
+// ---------- 時間を進める ----------
+const rimTime = document.getElementById('rimTime');
+let lastFrame = performance.now();
+function tick(now) {
+  const dt = Math.min(0.25, (now - lastFrame) / 1000); lastFrame = now;
+  if (playing && meteors.length) {
+    const prev = simT;
+    simT = Math.min(T1, simT + dt * speed * 1000);
+    // この間に始まった流星を光らせる
+    let spawned = null;
+    while (lastIdx < meteors.length && meteors[lastIdx]._t <= simT) {
+      const m = meteors[lastIdx++];
+      if (m._t <= prev) continue;
+      if (m.visible) active.push({ m, t0: now });
+      spawned = m; // カードは、このコマで最後に始まった流星だけ（多い夜に何度も書き直さない）
+    }
+    if (spawned) { showLast(spawned); updateCount(); }
+    if (simT >= T1) setPlaying(false);
+  }
+  // 放射点の光：直前の空の時間 20分に流れた主な流星群の数
+  let recent = 0;
+  for (let i = lastIdx - 1; i >= 0 && meteors[i]._t > simT - 20 * 60000; i--) if (meteors[i].visible && meteors[i].iau_code === MAIN) recent++;
+  radiantGlow += (Math.min(1, recent / 4) - radiantGlow) * Math.min(1, dt * 1.5);
+  active = active.filter(a => !a.done); trains = trains.filter(t => !t.done);
+  sparks = sparks.filter(p => (now - p.t0) / 1000 < p.life);
+  drawSky(now);
+  drawTimeline();
+  rimTime.innerHTML = `${fmtDateJST(simT)} ${fmtJST(simT)} ${tzLabel(city, simT)} <tspan class="u">UTC ${fmtUTC(simT)}</tspan>`; // いつの流星か分かるように日付も（2026-11-22 オーナー）
+  requestAnimationFrame(tick);
+}
+
+// ---------- 操作 ----------
+const playBtn = document.getElementById('playBtn');
+const SPEEDS = [1, 60, 120, 600, 0]; // 0＝停止
+function setSpeed(v) {
+  if (v > 0 && simT >= T1) { simT = T0; active = []; lastIdx = idxAt(simT); updateCount(); }
+  playing = v > 0; if (v > 0) speed = v;
+  playBtn.classList.toggle('on', playing);
+  document.getElementById('playIcon').textContent = playing ? '▶' : '❚❚';
+  document.getElementById('playSpeed').textContent = playing ? (v === 1 ? '実時間' : `×${v}`) : '停止';
+  playBtn.setAttribute('aria-label', `${playing ? (v === 1 ? '実時間' : v + '倍') : '停止中'}。押すと速さが変わる`);
+  document.getElementById('rimLive').textContent = playing ? '観測中' : '一時停止';
+}
+const setPlaying = v => setSpeed(v ? speed : 0);
+playBtn.addEventListener('click', () => setSpeed(SPEEDS[(SPEEDS.indexOf(playing ? speed : 0) + 1) % SPEEDS.length]));
+// ---------- 夜（流星群の日）と場所 ----------
+const fileData = {};
+async function loadFile(file) { // 夜のファイルは開いたものだけ読む（いちばん大きいヨーロッパのペルセウス座は gzip で約700KB）
+  if (!fileData[file]) fileData[file] = fetch('data/' + file, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(file); return r.json(); });
+  return fileData[file];
+}
+const nightsOf = rk => (NIGHTS && NIGHTS.regions[rk]) || [];
+const fmtNight = n => n.replace(/-/g, '/'); // 夜の始まりの日（例：2026/11/18）
+function isActive(code, d = new Date()) { // 今日がその群の出現期間か（年をまたぐしぶんぎ座も）
+  const r = ACTIVE[code]; if (!r) return false;
+  const md = `${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  return r[0] <= r[1] ? md >= r[0] && md <= r[1] : md >= r[0] || md <= r[1];
+}
+// おまかせ：その地域の夜（どれも、その群の流星が MIN_SHOWER 個以上＝曇りの夜は入っていない）から。今日が出現期間の群があれば、その夜を優先
+function chooseAuto(rk, exclude) {
+  const list = nightsOf(rk), act = list.filter(n => isActive(n.shower));
+  let pool = (act.length ? act : list).filter(n => n !== exclude);
+  if (!pool.length) pool = list.filter(n => n !== exclude);
+  if (!pool.length) pool = list;
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+let curRegion = null, hashT = false, sceneBusy = false;
+// 場所（街）と夜を決めて描き直す。nt を省くと：同じ地域なら今の夜、ほかの地域なら同じ流星群の夜（なければおまかせ）
+async function setCity(key, nt) {
+  const nc = CITIES[key], rk = nc.region, first = curRegion === null;
+  if (!nt) {
+    nt = rk === curRegion && night ? night : (night && nightsOf(rk).find(n => n.shower === night.shower));
+    if (!nt) { nt = chooseAuto(rk); mode = 'auto'; }
+  }
+  const frac = first ? 0 : (simT - T0) / (T1 - T0);
+  const fileChanged = !night || nt.file !== night.file;
+  if (fileChanged) {
+    const d = await loadFile(nt.file);
+    meteors = d.meteors.map(m => ({ ...m, _t: Date.parse(m.utc) })).sort((a, b) => a._t - b._t);
+    DATA_FROM = Date.parse(d.meta.filter.utc_from); DATA_TO = Date.parse(d.meta.filter.utc_to);
+    MAIN = d.meta.shower; if (d.meta.radiant) RADIANT = { ra: d.meta.radiant.ra, dec: d.meta.radiant.dec };
+    document.getElementById('srcFiles').innerHTML = '使ったファイル：' + d.meta.files.map(u => `<a href="${u}" target="_blank" rel="noopener">${u.split('/').pop()}</a>`).join('、');
+    document.getElementById('srcGen').textContent = (d.meta.files_generated_utc || []).map(x => String(x).slice(0, 16)).join('・') + ' UTC';
+    document.getElementById('srcRadiant').textContent = d.meta.radiant ? `${SHOWER_NAMES[MAIN] ? SHOWER_NAMES[MAIN][0] : MAIN}：赤経 ${d.meta.radiant.ra}°・赤緯 ${d.meta.radiant.dec >= 0 ? '+' : ''}${d.meta.radiant.dec}°（${d.meta.radiant.n}個の中央値）` : '—';
+    document.getElementById('lMain').textContent = shortName(MAIN);
+    document.getElementById('tl').setAttribute('aria-label', `日没から夜明けまでのタイムライン。縦線が流星、細い曲線が${shortName(MAIN)}の放射点の高さ。ドラッグで時刻を動かせる`);
+  }
+  const changed = rk !== curRegion || fileChanged; curRegion = rk; night = nt;
+  city = nc;
+  skyline = buildSkyline(city.seed * 7919);
+  renderPlaceChips();
+  document.getElementById('placeLabel').textContent = `${REGIONS[rk].ja} · ${city.ja}`;
+  document.getElementById('roTotal').title = `${REGIONS[rk].area}で GMN のカメラが記録した流星（日没から いまの時刻まで）`;
+  // その街の、夜の始まりの日の日の入り（現地の正午から探す）と、次の日の出
+  const [Y, M, D] = nt.night.split('-').map(Number);
+  const noon = Date.UTC(Y, M - 1, D, 12) - city.lon / 15 * 3600000;
+  T0 = findCross(city, noon, noon + 12 * 3600000, false);
+  T1 = findCross(city, T0 + 6 * 3600000, T0 + 20 * 3600000, true);
+  // はじめて開いたとき：日本は日本時間0時、ほかは夜の半ばすぎ（#t= があればその時刻）。地域や夜を変えたら、夜のなかの同じくらいの時刻に
+  if (first) { if (!hashT) simT = rk === 'japan' ? Date.UTC(Y, M - 1, D, 15) : T0 + 0.45 * (T1 - T0); }
+  else if (changed) simT = T0 + frac * (T1 - T0);
+  simT = Math.max(T0, Math.min(T1, simT));
+  rimVer = -1; mw.key = '';
+  prepare(); prepTimeline(); cum = null; tlCache = null;
+  active = []; sparks = []; trains = []; lastIdx = idxAt(simT);
+  updateCount(); showLast(lastVisibleBefore(simT));
+  showMode(); renderNightList(); syncURL();
+}
+// カードの群名の上：おまかせ再生（ミント）か、選んだ日（淡い琥珀）か
+function showMode() {
+  const el = document.getElementById('iMode');
+  el.textContent = `${mode === 'auto' ? 'おまかせ再生' : '選んだ日'} · ${fmtNight(night.night)}`;
+  el.classList.toggle('pick', mode === 'pick');
+}
+// URL に夜と場所を載せる（共有したときに同じ夜が出るように）。おまかせで決まった夜は auto=1 をつける（開き直しても選び直さない）
+function syncURL() {
+  const key = Object.keys(CITIES).find(k => CITIES[k] === city), q = new URLSearchParams();
+  q.set('date', night.night); q.set('city', key); if (mode === 'auto') q.set('auto', '1');
+  try { history.replaceState(null, '', location.pathname + '?' + q.toString()); } catch (e) { /* file:// など */ }
+}
+async function goScene(key, nt) {
+  if (sceneBusy) return; sceneBusy = true;
+  try { await setCity(key, nt); } finally { sceneBusy = false; }
+}
+
+// ---------- 下から出るシート（場所・日付） ----------
+function openSheet(sheet, opener, focusSel) {
+  sheet.hidden = false; sheet.classList.add('opening'); opener.setAttribute('aria-expanded', 'true');
+  requestAnimationFrame(() => requestAnimationFrame(() => sheet.classList.remove('opening')));
+  const on = sheet.querySelector(focusSel) || sheet.querySelector('.sheet button'); if (on) on.focus();
+}
+function closeSheet(sheet, opener) {
+  if (sheet.hidden || sheet.classList.contains('closing')) return;
+  opener.setAttribute('aria-expanded', 'false');
+  const done = () => { sheet.hidden = true; sheet.classList.remove('closing'); };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) done(); else { sheet.classList.add('closing'); setTimeout(done, 230); }
+  opener.focus();
+}
+function sheetKeys(sheet, close) {
+  sheet.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+    if (e.key !== 'Tab') return; // シートの中でフォーカスを回す
+    const f = [...sheet.querySelectorAll('.sheet button')]; const i = f.indexOf(document.activeElement);
+    if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+  });
+}
+
+// 場所の選択：チップを押すと下からシート。地域・街のチップを押すとすぐに切り替わり、「この場所で見る」で閉じる（見本と同じ）。
+// 地域を変えたら街はその地域の先頭に。地域が変わるのは本人が選んだときだけ（位置情報などで自動に変えない）
+const placeBtn = document.getElementById('placeBtn'), placeSheet = document.getElementById('placeSheet');
+function renderPlaceChips() {
+  const rk = city.region, key = Object.keys(CITIES).find(k => CITIES[k] === city);
+  const chip = (v, label, on, kind) => `<button type="button" class="chip" data-${kind}="${v}" aria-pressed="${on}">${label}</button>`;
+  document.getElementById('chipsRegion').innerHTML = Object.entries(REGIONS).map(([k, R]) => chip(k, R.ja, k === rk, 'region')).join('');
+  document.getElementById('chipsCity').innerHTML = REGIONS[rk].cities.map(k => chip(k, CITIES[k].ja, k === key, 'city')).join('');
+}
+placeSheet.addEventListener('click', e => {
+  const r = e.target.closest('[data-region]'), c = e.target.closest('[data-city]');
+  // チップは並べ直すので、押したチップにフォーカスを戻す（キーボードで続けて選べるように）
+  if (r) { const k = r.dataset.region; if (k !== city.region) goScene(REGIONS[k].cities[0]).then(() => { const b = placeSheet.querySelector(`[data-region="${k}"]`); if (b) b.focus(); }); }
+  else if (c && CITIES[c.dataset.city] !== city) goScene(c.dataset.city).then(() => { const b = placeSheet.querySelector(`[data-city="${c.dataset.city}"]`); if (b) b.focus(); });
+});
+const closePlace = () => closeSheet(placeSheet, placeBtn);
+placeBtn.addEventListener('click', () => { renderPlaceChips(); openSheet(placeSheet, placeBtn, '#chipsRegion [aria-pressed="true"]'); });
+document.getElementById('placeGo').addEventListener('click', closePlace);
+document.getElementById('placeBack').addEventListener('click', closePlace);
+sheetKeys(placeSheet, closePlace);
+
+// 日付の選択：先頭に「おまかせ（ランダム）」、その下に用意した流星群の夜（群名・日付・流星の数）。選ぶと閉じる（見本と同じ）
+const calBtn = document.getElementById('calBtn'), dateSheet = document.getElementById('dateSheet');
+function renderNightList() {
+  const rk = city.region;
+  document.getElementById('dateSub').textContent = `選ばなければ、用意した夜からおまかせで再生します。どれも${REGIONS[rk].area}で GMN が実際に多く記録した夜です`;
+  document.getElementById('nightAuto').setAttribute('aria-pressed', mode === 'auto');
+  document.getElementById('nightList').innerHTML = nightsOf(rk).map(n => {
+    const on = mode === 'pick' && n === night;
+    return `<button type="button" class="night-row" data-night="${n.night}" aria-pressed="${on}"><i class="dot leo" aria-hidden="true"></i><span class="nr-name">${SHOWER_NAMES[n.shower] ? SHOWER_NAMES[n.shower][0] : n.shower}</span><span class="nr-date mono">${fmtNight(n.night)}</span><span class="nr-n mono" aria-label="${n.count}個">${n.count.toLocaleString('ja-JP')}</span></button>`;
+  }).join('');
+}
+const closeDate = () => closeSheet(dateSheet, calBtn);
+calBtn.addEventListener('click', () => { renderNightList(); openSheet(dateSheet, calBtn, mode === 'auto' ? '#nightAuto' : '.night-row[aria-pressed="true"]'); });
+document.getElementById('dateBack').addEventListener('click', closeDate);
+sheetKeys(dateSheet, closeDate);
+dateSheet.addEventListener('click', e => {
+  const key = Object.keys(CITIES).find(k => CITIES[k] === city);
+  if (e.target.closest('#nightAuto')) { mode = 'auto'; closeDate(); goScene(key, chooseAuto(city.region, night)); return; }
+  const r = e.target.closest('[data-night]');
+  if (r) { const nt = nightsOf(city.region).find(n => n.night === r.dataset.night); mode = 'pick'; closeDate(); if (nt === night) { showMode(); renderNightList(); syncURL(); } else goScene(key, nt); }
+});
+
+const src = document.getElementById('sources');
+document.getElementById('srcBtn').addEventListener('click', () => { src.hidden = false; });
+document.getElementById('srcClose').addEventListener('click', () => { src.hidden = true; });
+// 投影窓の大きさは、画面そのものの大きさが変わったとき（回転・アドレスバーの出入り）だけ計算し直す。
+// 計器の中身が変わって高さが少し動いても、円の大きさは変えない（位置だけ合わせ直す）
+let lastVW = 0, lastVH = 0;
+function onResize() {
+  if (innerWidth !== lastVW || innerHeight !== lastVH || !S) { lastVW = innerWidth; lastVH = innerHeight; layout(); }
+  else { centerDome(); layoutTl(); }
+}
+addEventListener('resize', onResize);
+new ResizeObserver(onResize).observe(domeEl);
+
+// ---------- 読み込み ----------
+(async () => {
+  try {
+    const [st, nj] = await Promise.all([fetch(STARS_URL).then(r => r.json()), fetch('data/nights.json', { cache: 'no-cache' }).then(r => r.json())]);
+    stars = st.stars; prepStars(); NIGHTS = nj;
+    loadMilkyWay('data/milkyway-eso0932a-2048.jpg');
+    document.getElementById('srcStars').textContent = stars.length;
+  } catch (e) {
+    const el = document.getElementById('msg'); el.innerHTML = 'データを読み込めませんでした。<br><span class="mono">python3 -m http.server -d web</span> などで開いてください。'; el.classList.add('on');
+    return;
+  }
+  layout();
+  // URL：?date=2026-11-18&city=fukuoka（&auto=1 はおまかせで決まった夜）。前の形の #city=…&t=…&speed=… も開ける
+  const qs = new URLSearchParams(location.search), qh = new URLSearchParams(location.hash.slice(1));
+  const qv = k => qs.get(k) || qh.get(k);
+  if (qv('t') && !isNaN(Date.parse(qv('t')))) { simT = Date.parse(qv('t')); hashT = true; }
+  let key = CITIES[qv('city')] ? qv('city') : null, date = qv('date'), nt = null;
+  if (date && !key) { const rk = Object.keys(REGIONS).find(r => nightsOf(r).some(n => n.night === date)); if (rk) key = REGIONS[rk].cities[0]; }
+  key = key || 'fukuoka'; // はじめは福岡（GMN の流星が近く、いちばんよく見える。2026-11-22 オーナー）
+  const list = nightsOf(CITIES[key].region);
+  if (date) nt = list.find(n => n.night === date);
+  if (!nt && hashT) nt = list.find(n => { const d0 = Date.parse(n.night + 'T00:00:00Z'); return simT >= d0 && simT < d0 + 2 * 86400000; }); // 前の形の共有リンク（時刻だけ）
+  if (nt) mode = date && qv('auto') === '1' ? 'auto' : 'pick';
+  else { nt = chooseAuto(CITIES[key].region); mode = 'auto'; hashT = false; } // URL に日付がないとき：おまかせ
+  await setCity(key, nt);
+  setSpeed(SPEEDS.includes(+qv('speed')) && +qv('speed') > 0 ? +qv('speed') : 120); // 日の入り・日の出が決まってから（先に呼ぶと時刻が戻る）
+  requestAnimationFrame(tick);
+})();
+})();
+</script>
+</body>
+</html>

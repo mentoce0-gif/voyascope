@@ -21,11 +21,21 @@
     "as_of": "2026-10-01",
     "note": "NASA の発表は 2026年11月18日 2時16分07秒（米国太平洋標準時）"
   },
+  "status": {
+    "value": "done",
+    "source": "https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/",
+    "as_of": "2026-11-19",
+    "note": "NASA リリースに「On Nov. 18, 2026, Voyager 1 reached one light-day from Earth.」"
+  },
   "links": [
     {
       "label": "NASA「Where Are Voyager 1 and Voyager 2 Now?」",
       "url": "https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/"
+    },
+    {
+      "label": "NASA のリリース「Voyager 1 Makes History Reaching One Light-Day From Earth」",
+      "url": "https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/"
     }
   ],
-  "updated_at": "2026-10-01"
+  "updated_at": "2026-12-11"
 }

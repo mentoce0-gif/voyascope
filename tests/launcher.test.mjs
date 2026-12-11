@@ -18,6 +18,14 @@ test("ランチャー：指の向きから近い項目。近すぎる・離れ�
   assert.equal(pickIndex(-100, 30, a), 0); // 少し左下でも OBS
 });
 
+test("ランチャー：角度を決めた項目（SCOPE の真下 270°）も指の向きで選べる", () => {
+  const a = [180, 150, 120, 90, 270];
+  assert.equal(pickIndex(0, 100, a), 4); // 真下
+  assert.equal(pickIndex(-20, 100, a), 4); // 少し左下
+  assert.equal(pickIndex(20, 100, a), 4); // 少し右下
+  assert.equal(pickIndex(-100, 0, a), 0); // 左はいままでどおり
+});
+
 const items = [
   { id: "a", name: "MMX", title: "MMX の打ち上げ", when: { at: "2026-10-19T19:41:03Z" }, status: "done", href: "missions/mmx/" },
   { id: "b", name: "ボイジャー1号", title: "ボイジャー1号が地球から1光日に", when: { at: "2026-11-18T10:16:07Z" }, status: "scheduled", href: "missions/voyager-1/" },
@@ -38,4 +46,12 @@ test("帯：月だけの予定・中止・期間の外は出さない。当日�
   assert.equal(l[0].text, "きょう：ボイジャー1号が地球から1光日に");
   assert.equal(tipLines(items, Date.parse("2027-06-01T00:00:00+09:00")).length, 0);
   assert.equal(FALLBACK.href, "missions/");
+});
+
+test("帯：済んだ出来事の名前が文の形なら「〇〇（N日前）」（「…1光日にから3日」にしない）", async () => {
+  const { pastText } = await import("../web/js/tips.js");
+  assert.equal(pastText("ボイジャー1号が地球から1光日に", 3), "ボイジャー1号が地球から1光日に（3日前）");
+  assert.equal(pastText("ベピコロンボが水星を回る軌道に入る", 1), "ベピコロンボが水星を回る軌道に入る（1日前）");
+  assert.equal(pastText("MMX の打ち上げ", 30), "MMX の打ち上げから30日");
+  assert.equal(pastText("ISS 太陽電池8基目の取り付けを完了", 2), "ISS 太陽電池8基目の取り付けを完了から2日");
 });

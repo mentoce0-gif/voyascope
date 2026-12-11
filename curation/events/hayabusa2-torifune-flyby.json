@@ -1,0 +1,40 @@
+{
+  "id": "hayabusa2-torifune-flyby",
+  "kind": "flyby",
+  "regions": [
+    "japan"
+  ],
+  "title": {
+    "ja": "はやぶさ2 が小惑星トリフネをフライバイ",
+    "en": "Hayabusa2 flies by Torifune"
+  },
+  "summary": {
+    "value": "表面から約400mのところを通り、観測に成功した",
+    "source": "https://www.hayabusa2.jaxa.jp/topics/20260705_flyby/",
+    "as_of": "2026-11-30",
+    "note": "距離は今後の詳しい解析で変わることがある（JAXA）"
+  },
+  "when": {
+    "value": {
+      "date": "2026-07-05"
+    },
+    "source": "https://www.jaxa.jp/press/2026/06/20260609-1_j.html",
+    "as_of": "2026-11-30"
+  },
+  "status": {
+    "value": "done",
+    "source": "https://www.hayabusa2.jaxa.jp/topics/20260705_flyby/",
+    "as_of": "2026-11-30"
+  },
+  "links": [
+    {
+      "label": "JAXA プレスリリース（2026年6月9日・これまでの実績と今後の予定）",
+      "url": "https://www.jaxa.jp/press/2026/06/20260609-1_j.html"
+    },
+    {
+      "label": "はやぶさ2 トピックス：トリフネのフライバイ探査に成功（2026年8月7日）",
+      "url": "https://www.hayabusa2.jaxa.jp/topics/20260705_flyby/"
+    }
+  ],
+  "updated_at": "2026-11-30"
+}

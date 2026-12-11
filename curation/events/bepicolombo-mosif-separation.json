@@ -1,0 +1,35 @@
+{
+  "id": "bepicolombo-mosif-separation",
+  "kind": "separation",
+  "regions": [
+    "world"
+  ],
+  "title": {
+    "ja": "「みお」の日よけ（MOSIF）の切り離し",
+    "en": "MPO jettisons Mio's sunshield (MOSIF)"
+  },
+  "summary": {
+    "value": "「みお」と分かれたあと、ESA の MPO が、みおを守ってきた日よけ（MOSIF）を切り離す。MPO はそのあと3か月かけて、水星に近い観測の軌道へ下りる",
+    "source": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/bepicolombo-orbiters-to-separate-on-9-10-december",
+    "as_of": "2026-12-09"
+  },
+  "when": {
+    "value": {
+      "date": "2026-12-16"
+    },
+    "source": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury",
+    "as_of": "2026-12-09",
+    "note": "ESA の原文「an operation scheduled for 16 December」。時刻は出ていない"
+  },
+  "links": [
+    {
+      "label": "ESA 2機が分かれるお知らせ（2026年12月4日・英語）",
+      "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/bepicolombo-orbiters-to-separate-on-9-10-december"
+    },
+    {
+      "label": "ESA ベピコロンボ到着の最新情報（英語）",
+      "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury"
+    }
+  ],
+  "updated_at": "2026-12-09"
+}
