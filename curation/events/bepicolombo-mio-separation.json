@@ -10,28 +10,37 @@
     "en": "MPO and Mio separate"
   },
   "summary": {
-    "value": "水星を回る軌道に入ったあと、2機が分かれる。観測の本番は2027年4月から",
-    "source": "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/Latest_updates_BepiColombo_s_arrival_at_Mercury",
-    "as_of": "2026-12-06"
+    "value": "水星を回る軌道で、「みお」が MPO から分かれた。みおからの電波を受け取れたことを確かめた。みおの状態は、これから数日かけて確かめる",
+    "source": "https://www.isas.jaxa.jp/topics/004720.html",
+    "as_of": "2026-12-10"
   },
   "when": {
     "value": {
-      "from": "2026-12-09",
-      "to": "2026-12-10"
+      "at": "2026-12-09T22:47:00Z"
     },
-    "source": "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/Latest_updates_BepiColombo_s_arrival_at_Mercury",
-    "as_of": "2026-12-06",
-    "note": "ESA の発表は「9–10 December 2026」（11/23 の更新でも変わらず）"
+    "source": "https://www.isas.jaxa.jp/topics/004720.html",
+    "as_of": "2026-12-10",
+    "note": "原文「本日12月10日7時47分（日本時間）」。ESA の書き方では 9日 23:47 CET"
+  },
+  "status": {
+    "value": "done",
+    "source": "https://www.isas.jaxa.jp/topics/004720.html",
+    "as_of": "2026-12-10",
+    "note": "原文「MPO から分離され、…「みお」からの電波の受信が確認されました」"
   },
   "links": [
     {
-      "label": "ESA ベピコロンボ到着の最新情報（英語）",
-      "url": "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/Latest_updates_BepiColombo_s_arrival_at_Mercury"
+      "label": "JAXA 宇宙科学研究所「分離成功」（2026年12月10日）",
+      "url": "https://www.isas.jaxa.jp/topics/004720.html"
     },
     {
-      "label": "JAXA 国際水星探査計画 BepiColombo／みお",
-      "url": "https://www.jaxa.jp/projects/sas/bepi/index_j.html"
+      "label": "JAXA「みお」分離運用ライブ中継（YouTube）",
+      "url": "https://www.youtube.com/live/G1wnFE07OrM"
+    },
+    {
+      "label": "ESA ベピコロンボ到着の最新情報（英語）",
+      "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury"
     }
   ],
-  "updated_at": "2026-12-06"
+  "updated_at": "2026-12-10"
 }
