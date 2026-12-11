@@ -31,7 +31,6 @@ import { pendingGreetings, greetingHtml, loadSeen, saveSeen } from "./greetings.
 import { activeMeteors, meteorHtml, meteorStoryHtml, radiantDirection, createStream } from "./meteors.js";
 import { showsCraft, showsEvent, showsLaunch, loadView, saveView, isViewMode } from "./view.js";
 import { tipLines, FALLBACK as TIPS_FALLBACK } from "./tips.js";
-import { createLauncher } from "./launcher.js";
 import { createNavSheet } from "./navsheet.js";
 
 const COLORS = {
@@ -1257,7 +1256,7 @@ function startApp({ craft, prefectures, events, launchesData, later }) {
       far = await loadFar();
     } catch (e) {
       console.error(e);
-      const label = opener === farBtn ? farLabel : opener === farChip ? farChip.querySelector(".vs-long") : opener.id === "scope-fab" ? null : farNav;
+      const label = opener === farBtn ? farLabel : opener === farChip ? farChip.querySelector(".vs-long") : opener.id === "menu-open" ? null : farNav;
       if (label) {
         label.textContent = "読み込めませんでした";
         setTimeout(() => (label.textContent = "遠くを見る"), 4000);
@@ -1359,58 +1358,37 @@ function startApp({ craft, prefectures, events, launchesData, later }) {
     })
     .catch((e) => console.warn("SpaceTips の帯を出せませんでした", e));
 
-  // SCOPE：押したまま指をすべらせて選ぶ・押して離せば開いたまま（スマホ。PC は上の部屋の帯に SpaceTips）
-  const scopeFab = $("#scope-fab");
-  createLauncher({
-    fab: scopeFab,
-    items: [
-      { label: "OBS", sub: "地球を見る", action: () => {} },
-      // 流星を眺める（試験版）：SCOPE の真下に（2026-11-21 オーナー）
-      { label: "METEOR", sub: "流星", angle: 270, r: 0.72, action: () => location.assign("meteors/") },
-      { label: "TIPS", sub: "SpaceTips", accent: true, action: () => location.assign("missions/") },
-      { label: "FAR", sub: "遠くを見る", action: () => openFar("pushed", scopeFab) },
-      { label: "MMX", sub: "いまどこ", hidden: () => !mmxEv, action: () => location.assign("mmx/now/") },
-    ],
-  });
-  for (const type of ["pointerenter", "focus", "touchstart"]) scopeFab.addEventListener(type, () => loadFar().catch(() => {}), { passive: true, once: true });
-
   // ---------- このアプリについて ----------
   const about = $("#about");
   about.addEventListener("click", (e) => {
     if (e.target === about || e.target.closest("[data-close]")) about.close();
   });
   $("#about-open").addEventListener("click", () => about.showModal());
-  // ≡：行き先シート（試作・2026-12-11。案は ?nav=tiles|tabs|top4。js/navsheet.js）
-  const navParams = new URLSearchParams(location.search);
-  const navDemo = navParams.get("navdemo") === "more";
-  const demo = (n) => Array.from({ length: n }, (_, i) => ({ id: `demo-${Math.random().toString(36).slice(2, 7)}`, label: `（例）|新しい|行き先`, sub: "見本", icon: "demo", demo: true, action: () => {} }));
+  // ≡：行き先シート（2026-12-11 オーナー：① グループ別タイル。SCOPE の代わり。js/navsheet.js）
+  //   行き先を足すときは、合うグループの items に足す。1グループ4つを超えたら「ほか○件」に畳む
   const navSheet = createNavSheet({
     dialog: $("#navsheet"),
-    variant: ["tiles", "tabs", "top4"].includes(navParams.get("nav")) ? navParams.get("nav") : "tiles",
-    top: ["earth", "tonight", "far", "tips"],
     onAbout: () => about.showModal(),
     groups: [
       { id: "earth", code: "ORBIT", title: "地球のまわり", items: [
-        { id: "earth", label: "地球を|見る", sub: "いまの位置", icon: "earth", action: () => setView("all") },
+        { id: "earth", label: "地球を|見る", sub: "いまの位置", icon: "earth", action: () => {} }, // 閉じるだけ（表示の絞り込みはそのまま）
         { id: "tonight", label: "今夜・|頭の上", sub: "見える通過", icon: "tonight", action: () => openListTab("tonight") },
         { id: "launch", label: "打ち上げ|予定", sub: "射場と日付", icon: "launch", action: () => setView("launches") },
-        ...(navDemo ? demo(2) : []),
       ] },
       { id: "far", code: "DEEP SPACE", title: "遠くの旅", items: [
         { id: "far", label: "遠くを|見る", sub: "光で届く時間", icon: "far", action: () => openFar("pushed", $("#menu-open")) },
         { id: "mmx", label: "MMX |いまどこ", sub: "火星への航路", icon: "mmx", hidden: () => !mmxEv, external: true, action: () => location.assign("mmx/now/") },
         { id: "artemis2", label: "アルテミス|2号", sub: "月をめぐる旅", icon: "moon", external: true, action: () => location.assign("tour/artemis2/") },
-        ...(navDemo ? demo(3) : []),
       ] },
       { id: "read", code: "READ & WATCH", title: "読む・眺める", items: [
         { id: "tips", label: "SpaceTips", sub: "一言でわかる", icon: "tips", accent: true, external: true, action: () => location.assign("missions/") },
         { id: "meteor", label: "流星を|眺める", sub: "試験版", icon: "meteor", external: true, action: () => location.assign("meteors/") },
-        ...(navDemo ? demo(2) : []),
       ] },
     ],
   });
   $("#menu-open").addEventListener("click", () => navSheet.open());
-  $("#menu-open").setAttribute("aria-label", "メニュー（行き先・このアプリについて）");
+  // 遠くを見る部屋の部品は、≡に触れたときから裏で読み始める（SCOPE と同じ）
+  for (const type of ["pointerenter", "focus", "touchstart"]) $("#menu-open").addEventListener(type, () => loadFar().catch(() => {}), { passive: true, once: true });
   // ---------- いってらっしゃい・おかえり（更新のあと最初に開いたときに1回だけ） ----------
   const greetDlg = $("#greeting");
   greetDlg.addEventListener("click", (e) => {
@@ -1560,11 +1538,6 @@ function startApp({ craft, prefectures, events, launchesData, later }) {
 // ---------- 起動 ----------
 // ツアー（web/tour/artemis2/）から戻ってきたか。そのときは「観測を開始」を待たずに始めて、遠くを見る部屋を開く
 const FROM_TOUR = new URLSearchParams(location.search).get("from") === "artemis2";
-// 案B（試作・2026-12-11）：同じタブで一度「観測を開始」したあと、下層のページからトップへ戻ったときは、押し直さずに地球の画面へ
-//   印はタブを閉じると消える sessionStorage。はじめて開いたとき・新しいタブでは、いままでどおり起動画面から
-const RETURNING = (() => {
-  try { return sessionStorage.getItem("voyascope:entered") === "1"; } catch { return false; }
-})();
 async function boot() {
   bootWatch.started = true;
   const stopNoise = startNoise($("#noise"));
@@ -1595,11 +1568,11 @@ async function boot() {
   }
   // 重いデータ（地名・ミニ地図の陸地）は、ここから裏で読む。ボタンを押すまでの時間を使う
   data.later = loadLater();
-  $("#start-label").textContent = RETURNING && !FROM_TOUR ? "地球へ戻っています…" : "観測を開始";
+  $("#start-label").textContent = "観測を開始";
   bootWatch.ready = true;
   startBtn.disabled = false;
   startBtn.focus();
-  if (FROM_TOUR || RETURNING) setTimeout(() => startBtn.click(), 0);
+  if (FROM_TOUR) setTimeout(() => startBtn.click(), 0);
   // ツアーから戻るとき：部屋が開くまで（長くても8秒）起動画面を残す
   const roomReady = FROM_TOUR
     ? new Promise((r) => {
@@ -1628,7 +1601,6 @@ async function boot() {
       $("#start-label").textContent = "起動できませんでした";
       return;
     }
-    try { sessionStorage.setItem("voyascope:entered", "1"); } catch {}
     const bootEl = $("#boot");
     roomReady.then(() => {
       bootEl.classList.add("leaving");
