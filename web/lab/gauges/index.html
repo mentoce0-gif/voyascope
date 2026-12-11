@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>計器（試作）— VOYASCOPE</title>
+  <!-- 試作の部屋 04：計器（高度・速さ）。2026-11-21 オーナー：「それぞれの衛星、速度表記出せる？」。
+       大きな数字・1分あたりの変化・1周ぶんの折れ線。すべて公開の軌道データ（CelesTrak）からの SGP4 の計算。実測（テレメトリ）は使わない -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#050e1f">
+  <base href="../../">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
+  <link rel="stylesheet" href="lab/lab.css">
+  <link rel="stylesheet" href="lab/gauges/gauges.css">
+  <script type="module" src="lab/gauges/lab.js"></script>
+</head>
+<body>
+  <main class="lab gz">
+    <p class="lab-eyebrow mono">VOYASCOPE LAB · 04</p>
+    <h1>計器（高度・速さ）</h1>
+    <p class="k small">カードに大きな計器を置く案です。数字はどれも公開の軌道データからの計算（推定）で、実際に測った値ではありません。折れ線は、いまを真ん中にした1周ぶん（半周前〜半周後）。</p>
+    <p class="gz-clock mono" id="clock">--</p>
+    <div class="gz-list" id="list"><p class="k small">計算しています…</p></div>
+    <p class="k small" style="margin-top:24px">※非公式ファンメイド作品です。宇宙機関・運用者とは関係ありません。 · <a href="lab/">試作の部屋へ戻る</a></p>
+  </main>
+</body>
+</html>

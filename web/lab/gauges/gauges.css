@@ -1,0 +1,24 @@
+/* 試作の部屋 04：計器。色は navy / amber / mint、数字は JetBrains Mono */
+.gz { max-width: 640px; }
+.gz-clock { color: #ffb547; font-size: 0.85rem; margin: 8px 0 16px; }
+.gz-list { display: grid; gap: 12px; }
+.gz-card { border: 1px solid rgba(94, 242, 194, 0.35); border-radius: 12px; padding: 12px 14px 10px; background: #07142b; }
+.gz-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+.gz-name { font-weight: 700; color: var(--c, #5ef2c2); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gz-sub { font-size: 0.72rem; color: #8fb3a8; white-space: nowrap; }
+.gz-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.gz-cell { min-width: 0; }
+.gz-top { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+.gz-label { font-size: 0.8rem; color: #5ef2c2; }
+.gz-delta { font-size: 0.68rem; color: #8fb3a8; white-space: nowrap; }
+.gz-delta.up { color: #ffb547; }
+.gz-value { font-size: clamp(1.25rem, 5.4vw, 1.6rem); font-weight: 700; color: #eef3f6; margin: 2px 0 4px; white-space: nowrap; }
+.gz-value .u { font-size: 0.6em; color: #8fb3a8; margin-left: 4px; font-weight: 400; }
+.gz-spark { display: block; width: 100%; height: 40px; }
+.gz-spark .line { fill: none; stroke: #8fb3a8; stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+.gz-spark .past { stroke: #5ef2c2; }
+.gz-spark .dot { fill: #ffb547; }
+.gz-spark .mid { stroke: rgba(255, 181, 71, 0.35); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.gz-range { display: flex; justify-content: space-between; font-size: 0.66rem; color: #8fb3a8; }
+.gz-foot { margin: 6px 0 0; font-size: 0.7rem; color: #8fb3a8; }
+@media (max-width: 380px) { .gz-row { grid-template-columns: 1fr; gap: 8px; } }
