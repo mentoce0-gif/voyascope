@@ -31,7 +31,7 @@ import { pendingGreetings, greetingHtml, loadSeen, saveSeen } from "./greetings.
 import { activeMeteors, meteorHtml, meteorStoryHtml, radiantDirection, createStream } from "./meteors.js";
 import { showsCraft, showsEvent, showsLaunch, loadView, saveView, isViewMode } from "./view.js";
 import { tipLines, FALLBACK as TIPS_FALLBACK } from "./tips.js";
-import { createLauncher } from "./launcher.js";
+import { createNavSheet } from "./navsheet.js";
 
 const COLORS = {
   navy: "#07142b",
@@ -1256,7 +1256,7 @@ function startApp({ craft, prefectures, events, launchesData, later }) {
       far = await loadFar();
     } catch (e) {
       console.error(e);
-      const label = opener === farBtn ? farLabel : opener === farChip ? farChip.querySelector(".vs-long") : opener.id === "scope-fab" ? null : farNav;
+      const label = opener === farBtn ? farLabel : opener === farChip ? farChip.querySelector(".vs-long") : opener.id === "menu-open" ? null : farNav;
       if (label) {
         label.textContent = "読み込めませんでした";
         setTimeout(() => (label.textContent = "遠くを見る"), 4000);
@@ -1358,28 +1358,37 @@ function startApp({ craft, prefectures, events, launchesData, later }) {
     })
     .catch((e) => console.warn("SpaceTips の帯を出せませんでした", e));
 
-  // SCOPE：押したまま指をすべらせて選ぶ・押して離せば開いたまま（スマホ。PC は上の部屋の帯に SpaceTips）
-  const scopeFab = $("#scope-fab");
-  createLauncher({
-    fab: scopeFab,
-    items: [
-      { label: "OBS", sub: "地球を見る", action: () => {} },
-      // 流星を眺める（試験版）：SCOPE の真下に（2026-11-21 オーナー）
-      { label: "METEOR", sub: "流星", angle: 270, r: 0.72, action: () => location.assign("meteors/") },
-      { label: "TIPS", sub: "SpaceTips", accent: true, action: () => location.assign("missions/") },
-      { label: "FAR", sub: "遠くを見る", action: () => openFar("pushed", scopeFab) },
-      { label: "MMX", sub: "いまどこ", hidden: () => !mmxEv, action: () => location.assign("mmx/now/") },
-    ],
-  });
-  for (const type of ["pointerenter", "focus", "touchstart"]) scopeFab.addEventListener(type, () => loadFar().catch(() => {}), { passive: true, once: true });
-
   // ---------- このアプリについて ----------
   const about = $("#about");
   about.addEventListener("click", (e) => {
     if (e.target === about || e.target.closest("[data-close]")) about.close();
   });
   $("#about-open").addEventListener("click", () => about.showModal());
-  $("#menu-open").addEventListener("click", () => about.showModal());
+  // ≡：行き先シート（2026-12-11 オーナー：① グループ別タイル。SCOPE の代わり。js/navsheet.js）
+  //   行き先を足すときは、合うグループの items に足す。1グループ4つを超えたら「ほか○件」に畳む
+  const navSheet = createNavSheet({
+    dialog: $("#navsheet"),
+    onAbout: () => about.showModal(),
+    groups: [
+      { id: "earth", code: "ORBIT", title: "地球のまわり", items: [
+        { id: "earth", label: "地球を|見る", sub: "いまの位置", icon: "earth", action: () => {} }, // 閉じるだけ（表示の絞り込みはそのまま）
+        { id: "tonight", label: "今夜・|頭の上", sub: "見える通過", icon: "tonight", action: () => openListTab("tonight") },
+        { id: "launch", label: "打ち上げ|予定", sub: "射場と日付", icon: "launch", action: () => setView("launches") },
+      ] },
+      { id: "far", code: "DEEP SPACE", title: "遠くの旅", items: [
+        { id: "far", label: "遠くを|見る", sub: "光で届く時間", icon: "far", action: () => openFar("pushed", $("#menu-open")) },
+        { id: "mmx", label: "MMX |いまどこ", sub: "火星への航路", icon: "mmx", hidden: () => !mmxEv, external: true, action: () => location.assign("mmx/now/") },
+        { id: "artemis2", label: "アルテミス|2号", sub: "月をめぐる旅", icon: "moon", external: true, action: () => location.assign("tour/artemis2/") },
+      ] },
+      { id: "read", code: "READ & WATCH", title: "読む・眺める", items: [
+        { id: "tips", label: "SpaceTips", sub: "一言でわかる", icon: "tips", accent: true, external: true, action: () => location.assign("missions/") },
+        { id: "meteor", label: "流星を|眺める", sub: "試験版", icon: "meteor", external: true, action: () => location.assign("meteors/") },
+      ] },
+    ],
+  });
+  $("#menu-open").addEventListener("click", () => navSheet.open());
+  // 遠くを見る部屋の部品は、≡に触れたときから裏で読み始める（SCOPE と同じ）
+  for (const type of ["pointerenter", "focus", "touchstart"]) $("#menu-open").addEventListener(type, () => loadFar().catch(() => {}), { passive: true, once: true });
   // ---------- いってらっしゃい・おかえり（更新のあと最初に開いたときに1回だけ） ----------
   const greetDlg = $("#greeting");
   greetDlg.addEventListener("click", (e) => {
