@@ -186,6 +186,20 @@ const shareRow = (name, path) => {
 // 「リンクをコピー」：押したときだけ動く。コピーできないブラウザでは、URL をそのまま見せる
 const COPY_JS = `document.addEventListener("click",function(e){var b=e.target.closest("[data-copy]");if(!b)return;var u=b.dataset.copy;var ok=function(){b.textContent="コピーしました";setTimeout(function(){b.textContent="リンクをコピー"},2000)};var ng=function(){b.textContent=u};try{navigator.clipboard.writeText(u).then(ok,ng)}catch(_){ng()}});`;
 
+// パンくず（BreadcrumbList。2026-12-01 オーナー：Search Console の「パンくずリスト」で観測できるので入れる）
+// trail は [名前, URL] の並び。最後（そのページ自身）は URL なしでよい
+const ldBreadcrumb = (trail) => ({
+  "@type": "BreadcrumbList",
+  itemListElement: trail.map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, ...(item ? { item } : {}) })),
+});
+const CRUMB_TOP = ["VOYASCOPE", `${SITE}/`];
+const CRUMB_TIPS = ["SpaceTips", `${SITE}/missions/`];
+// ページの JSON-LD に、パンくずを並べる（@graph）
+const withCrumbs = (node, trail) => {
+  const { "@context": _, ...rest } = node;
+  return { "@context": "https://schema.org", "@graph": [rest, ldBreadcrumb(trail)] };
+};
+
 const ldPage = (name, description, url, dateModified, sameAs = [], alternateName = []) => ({
   "@context": "https://schema.org",
   "@type": "WebPage",
@@ -358,6 +372,11 @@ ${tl.join("\n")}
 ${scale.join("\n")}
     </ul>${dist && dist.km > 0 ? `\n    <span class="src">光の速さ（秒速 299,792.458 km、定義の値）と、月・太陽の位置の計算から。${esc(REF_LABEL)}</span>` : ""}`));
 
+  // ページの更新日：カードと、ひもづく出来事のカードの updated_at の新しいほう（sitemap・JSON-LD・画面の表示でそろえる。2026-12-01）
+  const lastmod = [c.updated_at, ...(c.events ?? []).map((id) => EVENTS.get(id)?.updated_at)].filter(Boolean).sort().pop();
+  const checked = lastmod === c.updated_at
+    ? `VOYASCOPE のカードの最終確認：${esc(c.updated_at)}`
+    : `このページの最終更新：${esc(lastmod)}（カードの最終確認：${esc(c.updated_at)}）`;
   const body = `
   <p class="kicker">SpaceTips｜一言でわかる</p>
   <h1>${esc(c.name.ja)}</h1>
@@ -368,12 +387,10 @@ ${parts.join("\n")}
   <ul>
 ${c.official_links.map((l) => `    <li><a href="${esc(l.url)}" rel="noopener">${esc(l.label)}</a></li>`).join("\n")}
   </ul>
-  <p class="src">VOYASCOPE のカードの最終確認：${esc(c.updated_at)}</p>
+  <p class="src">${checked}</p>
   <script type="application/json" id="vis-data">${JSON.stringify(V).replace(/</g, "\\u003c")}</script>
   <script type="module" src="../visual.js"></script>
   <script>${COPY_JS}</script>`;
-  // sitemap の更新日：カードと、ひもづく出来事のカードの updated_at の新しいほう
-  const lastmod = [c.updated_at, ...(c.events ?? []).map((id) => EVENTS.get(id)?.updated_at)].filter(Boolean).sort().pop();
   return {
     path,
     lastmod,
@@ -386,7 +403,7 @@ ${c.official_links.map((l) => `    <li><a href="${esc(l.url)}" rel="noopener">${
       title: `${c.name.ja}とは？ いまどこ・何が起きた — VOYASCOPE`,
       description: `${c.name.ja}（${c.name.en}）：${c.mission.value}`,
       body,
-      jsonld: ldPage(c.name.ja, c.mission.value, `${SITE}/${path}`, c.updated_at, c.official_links.map((l) => l.url), aliases(c.name)),
+      jsonld: withCrumbs(ldPage(c.name.ja, c.mission.value, `${SITE}/${path}`, lastmod, c.official_links.map((l) => l.url), aliases(c.name)), [CRUMB_TOP, CRUMB_TIPS, [c.name.ja]]),
     }),
   };
 }
@@ -425,7 +442,7 @@ ${MISSION.links.map((l) => `    <li><a href="${esc(l.href)}" rel="noopener">${es
       title: "アルテミス2号とは？ 目的・乗員・結果 — VOYASCOPE",
       description: `アルテミス2号（Artemis II）：${one}`,
       body,
-      jsonld: ldPage("アルテミス2号", one, `${SITE}/${path}`, "2026-10-12", MISSION.links.map((l) => l.href), ["Artemis II"]),
+      jsonld: withCrumbs(ldPage("アルテミス2号", one, `${SITE}/${path}`, "2026-10-12", MISSION.links.map((l) => l.href), ["Artemis II"]), [CRUMB_TOP, CRUMB_TIPS, ["アルテミス2号"]]),
     }),
   };
 }
@@ -462,21 +479,22 @@ const index = {
     title: "SpaceTips（一言でわかる） — VOYASCOPE",
     description: "VOYASCOPE が載せている探査機・人工衛星・ミッションを、一言と要点で。すべて出典つき。",
     body: indexBody,
-    jsonld: {
+    jsonld: withCrumbs({
       "@context": "https://schema.org",
       "@type": "CollectionPage",
       name: "SpaceTips（一言でわかる） — VOYASCOPE",
       url: `${SITE}/missions/`,
       inLanguage: "ja",
       isPartOf: { "@type": "WebSite", name: "VOYASCOPE", url: `${SITE}/` },
-    },
+    }, [CRUMB_TOP, ["SpaceTips"]]),
   }),
 };
 
 const pages = [index, artemis, ...probes, ...craft];
+// 流星を眺める（meteors/）は 2026-12-01 に noindex を外したので入れる（オーナー）
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${[{ path: "" }, { path: "tour/artemis2/" }, { path: "mmx/now/" }, ...pages]
+${[{ path: "" }, { path: "tour/artemis2/" }, { path: "mmx/now/" }, { path: "meteors/" }, ...pages]
   .map((p) => `  <url><loc>${SITE}/${p.path}</loc>${p.lastmod ? `<lastmod>${p.lastmod}</lastmod>` : ""}</url>`)
   .join("\n")}
 </urlset>
