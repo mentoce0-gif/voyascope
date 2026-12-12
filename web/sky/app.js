@@ -99,9 +99,17 @@ const cached = (name, now, fn) => {
 const meteorTonight = (now = new Date()) => cached("night", now, () => meteorTonightRaw(now));
 function meteorTonightRaw(now) {
   if (!meteorEvent) return null;
-  // 夜のあいだに開いても、今夜（日の入りのあと〜明け方）をまるごと出す
-  const dark = lookAt(observer(), sunEci(now), now).el <= SUN_BELOW;
-  const night = meteorNight(meteorEvent.radiant.value, observer(), dark ? new Date(now.getTime() - 12 * 3600e3) : now);
+  // 夜のあいだに開いても、今夜（日の入りのあと〜明け方）をまるごと出す。
+  // 暗いあいだは、空が明るかった時刻（今夜の始まりの前）まで30分ずつさかのぼって、そこから数える
+  // （前は一律に12時間前からだったので、夕方〜20時ごろに開くと、前の日の明け方を「今夜」として出していた）
+  const isDark = (t) => lookAt(observer(), sunEci(new Date(t)), new Date(t)).el <= SUN_BELOW;
+  let from = now;
+  if (isDark(now.getTime())) {
+    let t = now.getTime();
+    while (isDark(t) && now.getTime() - t < 20 * 3600e3) t -= 1800e3;
+    from = new Date(t + 2 * 3600e3); // meteorNight は渡した時刻の2時間前から見る
+  }
+  const night = meteorNight(meteorEvent.radiant.value, observer(), from);
   if (!night) return null;
   const { samples } = night;
   const rise = samples[0].rad.el > 0 ? null : samples.find((x) => x.rad.el > 0)?.date ?? null;
