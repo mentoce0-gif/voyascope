@@ -1538,6 +1538,11 @@ function startApp({ craft, prefectures, events, launchesData, later }) {
 // ---------- 起動 ----------
 // ツアー（web/tour/artemis2/）から戻ってきたか。そのときは「観測を開始」を待たずに始めて、遠くを見る部屋を開く
 const FROM_TOUR = new URLSearchParams(location.search).get("from") === "artemis2";
+// 同じタブで一度「観測を開始」したあと、下層のページからトップへ戻ったときは、押し直さずに地球の画面へ（2026-12-12 オーナー：案B）
+//   印はタブを閉じると消える sessionStorage。はじめて開いたとき・新しいタブでは、いままでどおり起動画面から（見た目は変えない）
+const RETURNING = (() => {
+  try { return sessionStorage.getItem("voyascope:entered") === "1"; } catch { return false; }
+})();
 async function boot() {
   bootWatch.started = true;
   const stopNoise = startNoise($("#noise"));
@@ -1568,11 +1573,11 @@ async function boot() {
   }
   // 重いデータ（地名・ミニ地図の陸地）は、ここから裏で読む。ボタンを押すまでの時間を使う
   data.later = loadLater();
-  $("#start-label").textContent = "観測を開始";
+  $("#start-label").textContent = RETURNING && !FROM_TOUR ? "地球へ戻っています…" : "観測を開始";
   bootWatch.ready = true;
   startBtn.disabled = false;
   startBtn.focus();
-  if (FROM_TOUR) setTimeout(() => startBtn.click(), 0);
+  if (FROM_TOUR || RETURNING) setTimeout(() => startBtn.click(), 0);
   // ツアーから戻るとき：部屋が開くまで（長くても8秒）起動画面を残す
   const roomReady = FROM_TOUR
     ? new Promise((r) => {
@@ -1601,6 +1606,7 @@ async function boot() {
       $("#start-label").textContent = "起動できませんでした";
       return;
     }
+    try { sessionStorage.setItem("voyascope:entered", "1"); } catch {}
     const bootEl = $("#boot");
     roomReady.then(() => {
       bootEl.classList.add("leaving");
