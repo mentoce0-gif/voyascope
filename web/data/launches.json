@@ -2,18 +2,18 @@
   "$comment": "Launch Library 2（The Space Devs）の打ち上げ予定から scripts/fetch-launches.mjs が作る。手で編集しない。宇宙機関の公式の発表ではない（画面では「参考」の印を付ける）",
   "source": "https://thespacedevs.com/llapi",
   "source_label": "Launch Library 2（The Space Devs）",
-  "fetched_at": "2026-12-11T15:06:34.341Z",
+  "fetched_at": "2026-12-12T09:34:52.496Z",
   "days_ahead": 45,
   "launches": [
     {
       "id": "548df42c-ae26-4cc9-921a-f0042941911a",
-      "net": "2026-12-12T12:45:00.000Z",
+      "net": "2026-12-13T12:15:00.000Z",
       "precision": "hour",
-      "window_end": "2026-12-12T14:35:00.000Z",
+      "window_end": "2026-12-13T14:35:00.000Z",
       "status": "go",
       "status_label": "Go",
       "status_ja": "日時が確かめられている",
-      "updated": "2026-12-10T21:44:11Z",
+      "updated": "2026-12-11T20:05:33Z",
       "rocket": {
         "name": "Electron",
         "full_name": "Electron"
@@ -52,7 +52,7 @@
       "status": "go",
       "status_label": "Go",
       "status_ja": "日時が確かめられている",
-      "updated": "2026-12-11T07:47:19Z",
+      "updated": "2026-12-11T23:41:20Z",
       "rocket": {
         "name": "Falcon 9",
         "full_name": "Falcon 9 Block 5"
@@ -166,10 +166,10 @@
       "net": "2026-12-17T02:21:00.000Z",
       "precision": "min",
       "window_end": "2026-12-17T06:21:00.000Z",
-      "status": "tbc",
-      "status_label": "TBC",
-      "status_ja": "日付はほぼ決まり、公式の確認を待っている",
-      "updated": "2026-12-10T22:32:10Z",
+      "status": "go",
+      "status_label": "Go",
+      "status_ja": "日時が確かめられている",
+      "updated": "2026-12-12T05:23:28Z",
       "rocket": {
         "name": "Falcon 9",
         "full_name": "Falcon 9 Block 5"
@@ -179,7 +179,7 @@
         "ja": "スペースX"
       },
       "mission": {
-        "name": "USSF-xxx (\"R-8\")",
+        "name": "USSF-491",
         "placeholder": false,
         "type": "Government/Top Secret",
         "type_ja": "政府（内容は非公開）",
