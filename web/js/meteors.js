@@ -45,13 +45,19 @@ export function moonLit(date) {
   return (1 - cos) / 2;
 }
 
-// 選んだ時刻からの「今夜」（空が暗いあいだ）を10分ごとに見る。昼なら次の夜
+// 選んだ時刻からの「今夜」（空が暗いあいだ）を10分ごとに見る。昼なら次の夜。
+// 夜の途中なら、暗くなった時刻までさかのぼって、今夜をまるごと見る（2026-12-13：前は「2時間前」から数えていたので、
+// 夜遅くに開くと開いた時刻の2時間前を「暗くなる」と書き、明け方すぎや宵の口には前の夜の終わりだけを出していた）
+const STEP = 600e3;
 export function meteorNight(radiant, observer, now) {
+  const isDark = (date) => lookAt(observer, sunEci(date), date).el <= SUN_BELOW;
+  let from = now.getTime();
+  if (isDark(now)) for (let k = 0; k < 18 * 6 && isDark(new Date(from - STEP)); k++) from -= STEP;
   const samples = [];
   let started = false;
-  for (let t = now.getTime() - 2 * HOUR; t < now.getTime() + 30 * HOUR; t += 600e3) {
+  for (let t = from; t < now.getTime() + 30 * HOUR; t += STEP) {
     const date = new Date(t);
-    const dark = lookAt(observer, sunEci(date), date).el <= SUN_BELOW;
+    const dark = isDark(date);
     if (!dark) {
       if (started) break;
       continue;

@@ -197,6 +197,66 @@
    },
    "status": "done",
    "href": "missions/iss/"
+  },
+  {
+   "id": "draconids-2026",
+   "kind": "meteor",
+   "name": "流星群",
+   "title": "10月りゅう座流星群（ジャコビニ流星群）の見ごろ",
+   "when": {
+    "date": "2026-10-08"
+   },
+   "status": "scheduled",
+   "show": {
+    "start": "2026-10-05T15:00:00.000Z",
+    "end": "2026-10-09T15:00:00.000Z"
+   },
+   "href": "sky/?s=meteor&m=draconids-2026"
+  },
+  {
+   "id": "geminids-2026",
+   "kind": "meteor",
+   "name": "流星群",
+   "title": "ふたご座流星群の極大",
+   "when": {
+    "date": "2026-12-14"
+   },
+   "status": "scheduled",
+   "show": {
+    "start": "2026-12-03T15:00:00.000Z",
+    "end": "2026-12-15T15:00:00.000Z"
+   },
+   "href": "sky/?s=meteor&m=geminids-2026"
+  },
+  {
+   "id": "leonids-2026",
+   "kind": "meteor",
+   "name": "流星群",
+   "title": "しし座流星群の極大",
+   "when": {
+    "date": "2026-11-18"
+   },
+   "status": "scheduled",
+   "show": {
+    "start": "2026-11-05T15:00:00.000Z",
+    "end": "2026-11-19T15:00:00.000Z"
+   },
+   "href": "sky/?s=meteor&m=leonids-2026"
+  },
+  {
+   "id": "orionids-2026",
+   "kind": "meteor",
+   "name": "流星群",
+   "title": "オリオン座流星群の極大",
+   "when": {
+    "date": "2026-10-22"
+   },
+   "status": "scheduled",
+   "show": {
+    "start": "2026-10-01T15:00:00.000Z",
+    "end": "2026-10-23T15:00:00.000Z"
+   },
+   "href": "sky/?s=meteor&m=orionids-2026"
   }
  ]
 }

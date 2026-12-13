@@ -27,6 +27,25 @@ test("今夜：空が暗いあいだだけを見る。昼に開くと、その�
   assert.ok(n.best.rad.el > 50);
 });
 
+test("今夜：夜の途中に開いても、暗くなった時刻から明け方までをまるごと見る。明け方すぎに開くと次の夜", () => {
+  const gem = { ra: 113, dec: 32.4 };
+  const jst = (d) => new Date(d.getTime() + 9 * 3600e3).toISOString().slice(0, 16).replace("T", " ");
+  const at = (s) => meteorNight(gem, tokyo, new Date(s));
+  // 12/14 の昼に開いたときの夜を基準に
+  const base = at("2026-12-14T12:00:00+09:00");
+  assert.ok(jst(base.dark.start) >= "2026-12-14 16:40" && jst(base.dark.start) <= "2026-12-14 17:30", jst(base.dark.start));
+  assert.ok(jst(base.dark.end) >= "2026-12-15 05:40" && jst(base.dark.end) <= "2026-12-15 06:30", jst(base.dark.end));
+  // 宵の口・夜遅く・明け方の前に開いても、同じ夜（10分の刻みのずれだけ）。前は前の夜の終わりや「開いた2時間前」から数えていた
+  for (const s of ["2026-12-14T17:30:00+09:00", "2026-12-14T19:30:00+09:00", "2026-12-14T22:30:00+09:00", "2026-12-15T05:30:00+09:00"]) {
+    const n = at(s);
+    assert.ok(Math.abs(n.dark.start - base.dark.start) <= 600e3, `${s}: start ${jst(n.dark.start)}`);
+    assert.ok(Math.abs(n.dark.end - base.dark.end) <= 600e3, `${s}: end ${jst(n.dark.end)}`);
+  }
+  // 明け方すぎ（昼）に開くと、次の夜
+  const next = at("2026-12-15T07:00:00+09:00");
+  assert.ok(jst(next.dark.start) >= "2026-12-15 16:40" && jst(next.dark.start) <= "2026-12-15 17:30", jst(next.dark.start));
+});
+
 const ev = (over = {}) => ({
   id: "test-meteor",
   kind: "meteor",
@@ -34,6 +53,14 @@ const ev = (over = {}) => ({
   when: { value: { date: "2026-10-08" }, source: src },
   radiant: { value: { ra: 262, dec: 54 }, source: src },
   ...over,
+});
+
+test("文面：夜遅くに開いても、今夜のはじめから書く（開いた時刻の2時間前を「暗くなる」としない）", () => {
+  const gem = ev({ when: { value: { date: "2026-12-14" }, source: src }, radiant: { value: { ra: 113, dec: 32.4 }, source: src } });
+  const html = meteorHtml(gem, tokyo, "東京", new Date("2026-12-14T22:30:00+09:00"));
+  // 暗くなる 17時ごろは、ふたご座の放射点はまだ地平線の下。18時ごろ北東からのぼる
+  assert.match(html, /放射点は <strong>1[78]:\d0<\/strong> ごろ<strong>北東<\/strong>の空からのぼります/);
+  assert.doesNotMatch(html, /暗くなる <strong>20:30<\/strong>/);
 });
 
 test("出す期間：極大の前の日から、一覧から消えるまで。放射点がないもの・中止は出さない", () => {

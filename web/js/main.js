@@ -30,7 +30,7 @@ import {
 import { pendingGreetings, greetingHtml, loadSeen, saveSeen } from "./greetings.js";
 import { activeMeteors, meteorHtml, meteorStoryHtml, radiantDirection, createStream } from "./meteors.js";
 import { showsCraft, showsEvent, showsLaunch, loadView, saveView, isViewMode } from "./view.js";
-import { tipLines, FALLBACK as TIPS_FALLBACK } from "./tips.js";
+import { tipLines, tipGo, FALLBACK as TIPS_FALLBACK } from "./tips.js";
 import { createNavSheet } from "./navsheet.js";
 
 const COLORS = {
@@ -1327,6 +1327,7 @@ function startApp({ craft, prefectures, events, launchesData, later }) {
 
   // ---------- SpaceTips の帯と SCOPE のランチャー（M13、2026-10-30 オーナー：A＋C 案） ----------
   // 帯：最近の出来事・近い予定を6秒ごとに入れかえる。押すとその機体の「一言でわかる」ページ（5つの問い）。
+  //   流星群は出現期間のあいだだけ出し、押すと空を見る（SKY OBSERVER・試験版）（2026-12-13 オーナー）。
   //   日数は見ている人の「いま」（タイムラインの時刻ではない）で数える。data/tips.json が読めないときは帯を出さない
   const tipsBar = $("#tips-bar"), tipsDots = $("#tips-dots");
   fetch("data/tips.json")
@@ -1337,10 +1338,11 @@ function startApp({ craft, prefectures, events, launchesData, later }) {
       let i = 0;
       const show = (k, swap = true) => {
         const t = lines[k];
+        const go = tipGo(t);
         $("#tips-line").textContent = t.text;
-        $("#tips-sub").textContent = t.name === TIPS_FALLBACK.name ? "SpaceTips・一言でわかる一覧" : `${t.name}・5つの問いで見る`;
+        $("#tips-sub").textContent = go.sub;
         tipsBar.href = t.href;
-        tipsBar.setAttribute("aria-label", `SpaceTips：${t.text}（${t.name}の5つの問いを開く）`);
+        tipsBar.setAttribute("aria-label", `SpaceTips：${t.text}（${go.aria}）`);
         tipsDots.innerHTML = lines.length > 1 ? lines.map((_, j) => `<i class="${j === k ? "on" : ""}"></i>`).join("") : "";
         if (swap) {
           tipsBar.classList.remove("swap");
