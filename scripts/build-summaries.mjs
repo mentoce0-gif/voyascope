@@ -12,6 +12,7 @@ import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync } from 
 import { join } from "node:path";
 import { MISSION, RESULTS } from "../web/tour/artemis2/mission.js";
 import { probeDistance, bodyDistanceKm, lightSeconds, lightTimeJa, kmJa } from "../web/js/far/distance.js";
+import { meteorWindow } from "../web/js/meteors.js";
 
 // 楕円の軌道（近地点・遠地点）。altitude_km があるときは使わない
 const ellipse = (st) =>
@@ -501,13 +502,21 @@ ${[{ path: "" }, { path: "tour/artemis2/" }, { path: "mmx/now/" }, { path: "mete
 `;
 
 // SpaceTips の帯（地球の画面の下。web/js/tips.js が日付から「〇〇から N日」「あと N日」にする）の材料：
-// ページのある機体の出来事（カードの events）だけ
+// ページのある機体の出来事（カードの events）と、流星群（下）
 const tips = [...read("probes"), ...read("spacecraft").filter((c) => shownCraft.has(c.id))].flatMap((c) =>
   (c.events ?? [])
     .map((id) => EVENTS.get(id))
     .filter(Boolean)
     .map((e) => ({ id: e.id, card: c.id, name: c.name.ja, title: e.title.ja, when: e.when.value, status: e.status?.value ?? "scheduled", href: `missions/${c.id}/` })),
 );
+// 流星群（2026-12-13 オーナー）：地球の画面の流星群と同じ期間（show。出現期間のはじめ〜極大の次の日の終わり）だけ出し、
+// 押すと空を見る（SKY OBSERVER・試験版）を流星群で開く。文は流星群の名前と「極大」と日付だけ
+for (const e of [...EVENTS.values()].filter((e) => e.kind === "meteor" && e.radiant?.value).sort((a, b) => a.id.localeCompare(b.id))) {
+  const w = meteorWindow(e);
+  if (!w) continue;
+  const show = { start: new Date(w.start).toISOString(), end: new Date(w.end).toISOString() };
+  tips.push({ id: e.id, kind: "meteor", name: "流星群", title: `${e.title.ja}の${e.when_label ?? "極大"}`, when: e.when.value, status: e.status?.value ?? "scheduled", show, href: `sky/?s=meteor&m=${e.id}` });
+}
 const tipsJson = JSON.stringify({ items: tips }, null, 1) + "\n";
 
 const outputs = [...pages.map((p) => [join(ROOT, "web", p.path, "index.html"), p.html]), [join(ROOT, "web", "sitemap.xml"), sitemap], [join(ROOT, "web", "data", "tips.json"), tipsJson]];

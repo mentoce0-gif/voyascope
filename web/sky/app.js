@@ -2,7 +2,7 @@
 // 素案（オーナーと ChatGPT の v0.4）の画面の流れを引きつぎ、計算はアプリと同じ部品（passes.js・meteors.js）につないだ
 // 位置は県（県庁あたり）だけ。GPS は使わない。記録・写真はこの端末の中だけ（送らない）
 import { satrecFromOrbit } from "../js/orbit.js";
-import { findVisiblePasses, observerOf, skyAt, dir8, sunEci, SUN_BELOW } from "../js/passes.js";
+import { findVisiblePasses, observerOf, skyAt, dir8, SUN_BELOW } from "../js/passes.js";
 import { radiantSky, meteorNight, moonEci, moonLit, activeMeteors } from "../js/meteors.js";
 import { whenWord, clockWord, loadPrefecture, savePrefecture } from "../js/tonight.js";
 import { esc } from "../js/format.js";
@@ -40,9 +40,11 @@ const [prefData, orbit, eventsData] = await Promise.all(
 const prefectures = prefData.prefectures;
 const satrec = satrecFromOrbit(orbit);
 const events = eventsData.events ?? [];
-// いま出現期間の流星群。なければ次の流星群
+// いま出現期間の流星群。なければ次の流星群。出現期間が重なるときは ?m=<出来事の id> の流星群（SpaceTips の帯から）
+const activeNow = activeMeteors(events, new Date());
 const meteorEvent =
-  activeMeteors(events, new Date())[0] ??
+  activeNow.find((e) => e.id === new URLSearchParams(location.search).get("m")) ??
+  activeNow[0] ??
   events.filter((e) => e.kind === "meteor" && e.radiant?.value && Date.parse(e.when?.value?.date ?? 0) > Date.now()).sort((a, b) => Date.parse(a.when.value.date) - Date.parse(b.when.value.date))[0] ??
   null;
 
@@ -99,9 +101,8 @@ const cached = (name, now, fn) => {
 const meteorTonight = (now = new Date()) => cached("night", now, () => meteorTonightRaw(now));
 function meteorTonightRaw(now) {
   if (!meteorEvent) return null;
-  // 夜のあいだに開いても、今夜（日の入りのあと〜明け方）をまるごと出す
-  const dark = lookAt(observer(), sunEci(now), now).el <= SUN_BELOW;
-  const night = meteorNight(meteorEvent.radiant.value, observer(), dark ? new Date(now.getTime() - 12 * 3600e3) : now);
+  // 夜のあいだに開いても、今夜（日の入りのあと〜明け方）をまるごと出す（meteorNight が暗くなった時刻までさかのぼる）
+  const night = meteorNight(meteorEvent.radiant.value, observer(), now);
   if (!night) return null;
   const { samples } = night;
   const rise = samples[0].rad.el > 0 ? null : samples.find((x) => x.rad.el > 0)?.date ?? null;
