@@ -35,10 +35,10 @@ REGIONS = {
     "namerica": {"h": (21, 39), "lat": (25.0, 55.0), "lon": (-125.0, -60.0)},
 }
 # 有名な流星群：調べる範囲の目安の日（夜の始まりの日）。前後2晩を調べ、実際の記録でいちばん多い夜を選ぶ。
-# この日は調べる範囲を決めるためだけに使い、画面には出さない
+# この日は調べる範囲を決めるためだけに使い、画面には出さない。リストにすると年ごとに1夜ずつ（ふたご座は 2025年のヨーロッパを残したい＝2026-12-16 オーナー）
 SHOWERS = {
     "QUA": "2026-01-03", "LYR": "2026-04-22", "ETA": "2026-05-06", "PER": "2026-08-12",
-    "DRA": "2026-10-08", "ORI": "2026-10-21", "LEO": "2026-11-17", "GEM": "2025-12-13",
+    "DRA": "2026-10-08", "ORI": "2026-10-21", "LEO": "2026-11-17", "GEM": ["2025-12-13", "2026-12-13"],
 }
 SPAN = 2           # 目安の日の前後何晩を調べるか
 MIN_SHOWER = 150   # その流星群の流星がこれより少ない夜は載せない（2026-11-28 オーナー）
@@ -229,21 +229,22 @@ def auto(src):
              "regions": {}}
     for region in REGIONS:
         nights = []
-        for code, d in SHOWERS.items():
-            d0 = dt.date.fromisoformat(d)
-            best = None
-            for k in range(-SPAN, SPAN + 1):
-                n = d0 + dt.timedelta(k)
-                rows = night_rows(src, region, n)[0]
-                c = sum(1 for r in rows if r["iau_code"] == code)
-                print(f"  {region} {code} {n}: {len(rows)} 件（{code} {c}）")
-                if best is None or c > best[1]:
-                    best = (n, c)
-            if best[1] < MIN_SHOWER:
-                print(f"→ {region} {code}：載せない（いちばん多い夜でも {best[1]} 個）")
-                continue
-            meta, file = write_night(src, region, best[0], code)
-            nights.append({"night": best[0].isoformat(), "shower": code, "count": meta["count"], "count_shower": meta["count_shower"], "file": file})
+        for code, ds in SHOWERS.items():
+            for d in ([ds] if isinstance(ds, str) else ds):
+                d0 = dt.date.fromisoformat(d)
+                best = None
+                for k in range(-SPAN, SPAN + 1):
+                    n = d0 + dt.timedelta(k)
+                    rows = night_rows(src, region, n)[0]
+                    c = sum(1 for r in rows if r["iau_code"] == code)
+                    print(f"  {region} {code} {n}: {len(rows)} 件（{code} {c}）")
+                    if best is None or c > best[1]:
+                        best = (n, c)
+                if best[1] < MIN_SHOWER:
+                    print(f"→ {region} {code}：載せない（いちばん多い夜でも {best[1]} 個）")
+                    continue
+                meta, file = write_night(src, region, best[0], code)
+                nights.append({"night": best[0].isoformat(), "shower": code, "count": meta["count"], "count_shower": meta["count_shower"], "file": file})
         index["regions"][region] = sorted(nights, key=lambda x: x["night"])
     out = os.path.join(OUT_DIR, "nights.json")
     with open(out, "w", encoding="utf-8") as f:

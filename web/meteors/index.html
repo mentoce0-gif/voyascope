@@ -1572,12 +1572,17 @@ function chooseAuto(rk, exclude) {
   if (!pool.length) pool = list;
   return pool[Math.floor(Math.random() * pool.length)];
 }
+// ほかの地域の、同じ流星群の夜（年ごとに1夜ずつあるので、日付のいちばん近い夜。2026-12-16）
+function sameShower(rk, nt) {
+  const t = Date.parse(nt.night);
+  return nightsOf(rk).filter(n => n.shower === nt.shower).sort((a, b) => Math.abs(Date.parse(a.night) - t) - Math.abs(Date.parse(b.night) - t))[0];
+}
 let curRegion = null, hashT = false, sceneBusy = false;
 // 場所（街）と夜を決めて描き直す。nt を省くと：同じ地域なら今の夜、ほかの地域なら同じ流星群の夜（なければおまかせ）
 async function setCity(key, nt) {
   const nc = CITIES[key], rk = nc.region, first = curRegion === null;
   if (!nt) {
-    nt = rk === curRegion && night ? night : (night && nightsOf(rk).find(n => n.shower === night.shower));
+    nt = rk === curRegion && night ? night : (night && sameShower(rk, night));
     if (!nt) { nt = chooseAuto(rk); mode = 'auto'; }
   }
   const frac = first ? 0 : (simT - T0) / (T1 - T0);
