@@ -1579,12 +1579,16 @@ function sameShower(rk, nt) {
 }
 let curRegion = null, hashT = false, sceneBusy = false;
 // 場所（街）と夜を決めて描き直す。nt を省くと：同じ地域なら今の夜、ほかの地域なら同じ流星群の夜（なければおまかせ）
-async function setCity(key, nt) {
-  const nc = CITIES[key], rk = nc.region, first = curRegion === null;
+// keepCity：URL で街を決めたときは、その夜の街（nights.json の city）に移さない
+async function setCity(key, nt, keepCity) {
+  let nc = CITIES[key];
+  const rk = nc.region, first = curRegion === null;
   if (!nt) {
     nt = rk === curRegion && night ? night : (night && sameShower(rk, night));
     if (!nt) { nt = chooseAuto(rk); mode = 'auto'; }
   }
+  // 地域のはじめの街ではほとんど見えない夜（雲で記録が片寄った夜など）は、よく見える街で開く。夜が変わったときだけ（2026-12-16 オーナー）
+  if (!keepCity && nt !== night && nt.city && CITIES[nt.city] && CITIES[nt.city].region === rk) nc = CITIES[nt.city];
   const frac = first ? 0 : (simT - T0) / (T1 - T0);
   const fileChanged = !night || nt.file !== night.file;
   if (fileChanged) {
@@ -1738,7 +1742,7 @@ new ResizeObserver(onResize).observe(domeEl);
   if (!nt && hashT) nt = list.find(n => { const d0 = Date.parse(n.night + 'T00:00:00Z'); return simT >= d0 && simT < d0 + 2 * 86400000; }); // 前の形の共有リンク（時刻だけ）
   if (nt) mode = date && qv('auto') === '1' ? 'auto' : 'pick';
   else { nt = chooseAuto(CITIES[key].region); mode = 'auto'; hashT = false; } // URL に日付がないとき：おまかせ
-  await setCity(key, nt);
+  await setCity(key, nt, !!CITIES[qv('city')]);
   setSpeed(SPEEDS.includes(+qv('speed')) && +qv('speed') > 0 ? +qv('speed') : 120); // 日の入り・日の出が決まってから（先に呼ぶと時刻が戻る）
   requestAnimationFrame(tick);
 })();

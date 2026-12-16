@@ -47,7 +47,8 @@
     "shower": "QUA",
     "count": 4056,
     "count_shower": 3280,
-    "file": "meteors_20260103_europe.json"
+    "file": "meteors_20260103_europe.json",
+    "city": "london"
    },
    {
     "night": "2026-04-22",
@@ -91,14 +92,16 @@
     "shower": "GEM",
     "count": 5128,
     "count_shower": 4088,
-    "file": "meteors_20251213_namerica.json"
+    "file": "meteors_20251213_namerica.json",
+    "city": "denver"
    },
    {
     "night": "2026-01-02",
     "shower": "QUA",
     "count": 320,
     "count_shower": 195,
-    "file": "meteors_20260102_namerica.json"
+    "file": "meteors_20260102_namerica.json",
+    "city": "denver"
    },
    {
     "night": "2026-04-21",
@@ -133,7 +136,8 @@
     "shower": "GEM",
     "count": 7007,
     "count_shower": 5513,
-    "file": "meteors_20261213_namerica.json"
+    "file": "meteors_20261213_namerica.json",
+    "city": "denver"
    }
   ]
  }
