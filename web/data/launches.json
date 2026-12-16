@@ -2,48 +2,9 @@
   "$comment": "Launch Library 2（The Space Devs）の打ち上げ予定から scripts/fetch-launches.mjs が作る。手で編集しない。宇宙機関の公式の発表ではない（画面では「参考」の印を付ける）",
   "source": "https://thespacedevs.com/llapi",
   "source_label": "Launch Library 2（The Space Devs）",
-  "fetched_at": "2026-12-15T13:57:03.941Z",
+  "fetched_at": "2026-12-16T08:33:48.358Z",
   "days_ahead": 45,
   "launches": [
-    {
-      "id": "987c220c-0e1f-41ed-95b4-5980efa8e907",
-      "net": "2026-12-16T03:15:00.000Z",
-      "precision": "hour",
-      "window_end": "2026-12-16T04:26:00.000Z",
-      "status": "go",
-      "status_label": "Go",
-      "status_ja": "日時が確かめられている",
-      "updated": "2026-12-14T02:51:17Z",
-      "rocket": {
-        "name": "Kinetica 1",
-        "full_name": "Kinetica 1"
-      },
-      "provider": {
-        "name": "CAS Space",
-        "ja": null
-      },
-      "mission": {
-        "name": "積み荷は非公表",
-        "placeholder": true,
-        "type": null,
-        "type_ja": null,
-        "orbit": null,
-        "orbit_ja": null
-      },
-      "site": {
-        "location_id": 185,
-        "name": "Haiyang Oriental Spaceport",
-        "ja": null,
-        "short": null,
-        "pad": "Yellow Sea (launch location 6)",
-        "country": "CHN",
-        "country_ja": "中国",
-        "position": {
-          "lat": 35.15,
-          "lng": 120.766667
-        }
-      }
-    },
     {
       "id": "05ffd064-8ad7-417e-a36c-905f046c602f",
       "net": "2026-12-17T02:21:00.000Z",
@@ -244,10 +205,10 @@
       "net": "2026-12-20T21:00:00.000Z",
       "precision": "min",
       "window_end": "2026-12-20T22:15:00.000Z",
-      "status": "tbc",
-      "status_label": "TBC",
-      "status_ja": "日付はほぼ決まり、公式の確認を待っている",
-      "updated": "2026-12-14T19:23:08Z",
+      "status": "go",
+      "status_label": "Go",
+      "status_ja": "日時が確かめられている",
+      "updated": "2026-12-15T18:57:17Z",
       "rocket": {
         "name": "Starship",
         "full_name": "Starship V3"
@@ -318,6 +279,45 @@
       }
     },
     {
+      "id": "599ba2df-7483-4b2f-a083-2b5ddc06e069",
+      "net": "2026-12-21T01:45:00.000Z",
+      "precision": "min",
+      "window_end": null,
+      "status": "tbc",
+      "status_label": "TBC",
+      "status_ja": "日付はほぼ決まり、公式の確認を待っている",
+      "updated": "2026-12-16T00:55:49Z",
+      "rocket": {
+        "name": "Electron",
+        "full_name": "Electron"
+      },
+      "provider": {
+        "name": "Rocket Lab",
+        "ja": "ロケットラボ"
+      },
+      "mission": {
+        "name": "LOXSAT 1",
+        "placeholder": false,
+        "type": "Technology",
+        "type_ja": "技術の試験",
+        "orbit": "Low Earth Orbit",
+        "orbit_ja": "低軌道"
+      },
+      "site": {
+        "location_id": 10,
+        "name": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
+        "ja": "マヒア半島の発射場",
+        "short": "マヒア",
+        "pad": "Unknown Pad",
+        "country": "NZL",
+        "country_ja": "ニュージーランド",
+        "position": {
+          "lat": -39.260881,
+          "lng": 177.865826
+        }
+      }
+    },
+    {
       "id": "935c53f8-218c-425f-9644-6d083e9aa2fc",
       "net": "2026-12-22T20:16:00.000Z",
       "precision": "min",
@@ -364,7 +364,7 @@
       "status": "go",
       "status_label": "Go",
       "status_ja": "日時が確かめられている",
-      "updated": "2026-12-15T13:39:12Z",
+      "updated": "2026-12-15T14:23:58Z",
       "rocket": {
         "name": "Vega-C",
         "full_name": "Vega-C"
@@ -378,8 +378,8 @@
         "placeholder": false,
         "type": "Earth Science",
         "type_ja": "地球観測",
-        "orbit": "Sun-Synchronous Orbit",
-        "orbit_ja": "太陽同期軌道"
+        "orbit": "Low Earth Orbit",
+        "orbit_ja": "低軌道"
       },
       "site": {
         "location_id": 13,
