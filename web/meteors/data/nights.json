@@ -2,7 +2,7 @@
  "note": "GMN が実際に多く記録した夜（流星群ごと・地域ごと）。極大の予報ではない。fetch_and_filter.py --auto で作る",
  "min_shower": 150,
  "span": 2,
- "generated_at_utc": "2026-11-28T17:31:11Z",
+ "generated_at_utc": "2026-12-16T00:00:00Z",
  "regions": {
   "japan": [
    {
@@ -76,6 +76,13 @@
     "count": 2034,
     "count_shower": 689,
     "file": "meteors_20261118_europe.json"
+   },
+   {
+    "night": "2026-12-12",
+    "shower": "GEM",
+    "count": 8884,
+    "count_shower": 5978,
+    "file": "meteors_20261212_europe.json"
    }
   ],
   "namerica": [
@@ -120,6 +127,13 @@
     "count": 1644,
     "count_shower": 540,
     "file": "meteors_20261118_namerica.json"
+   },
+   {
+    "night": "2026-12-13",
+    "shower": "GEM",
+    "count": 7007,
+    "count_shower": 5513,
+    "file": "meteors_20261213_namerica.json"
    }
   ]
  }
