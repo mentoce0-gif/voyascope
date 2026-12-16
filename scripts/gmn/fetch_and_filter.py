@@ -16,11 +16,13 @@
 使い方：
     python3 -I scripts/gmn/fetch_and_filter.py --auto [--local DIR]                 # 夜を選んで抜き出し、nights.json を作る
     python3 -I scripts/gmn/fetch_and_filter.py --region japan --night 2026-11-18 --shower LEO [--local DIR]
+    python3 -I scripts/gmn/fetch_and_filter.py --cities                              # nights.json の「その夜に開く街」だけ書き直す（取りに行かない）
 標準ライブラリだけで動く。
 """
 import argparse
 import datetime as dt
 import json
+import math
 import os
 import re
 import statistics
@@ -43,6 +45,40 @@ SHOWERS = {
 SPAN = 2           # 目安の日の前後何晩を調べるか
 MIN_SHOWER = 150   # その流星群の流星がこれより少ない夜は載せない（2026-11-28 オーナー）
 OUT_DIR = os.path.join(os.path.dirname(__file__), "..", "..", "web", "meteors", "data")
+# 画面の街（web/meteors/index.html の CITIES と同じ。並びの先頭が地域のはじめの街）。
+# 地域のはじめの街のまわり（CITY_KM 以内）で流星がほとんど見えない夜は（いちばん多い街の CITY_RATIO 未満）、
+# nights.json に "city" を書き、その夜はその街で開く（2026-12-16 オーナー：2026年の北アメリカのふたご座は西だけ晴れ→デンバー）
+CITIES = {
+    "japan":    [("fukuoka", 33.59, 130.40), ("tokyo", 35.68, 139.77), ("osaka", 34.69, 135.50)],
+    "namerica": [("toronto", 43.65, -79.38), ("newyork", 40.71, -74.01), ("denver", 39.74, -104.99)],
+    "europe":   [("zagreb", 45.81, 15.98), ("london", 51.51, -0.13), ("paris", 48.86, 2.35)],
+}
+CITY_KM = 500
+CITY_RATIO = 0.2
+
+
+def _km(lat1, lon1, lat2, lon2):
+    a1, o1, a2, o2 = (math.radians(x) for x in (lat1, lon1, lat2, lon2))
+    c = math.sin(a1) * math.sin(a2) + math.cos(a1) * math.cos(a2) * math.cos(o1 - o2)
+    return 6371.0 * math.acos(max(-1.0, min(1.0, c)))
+
+
+def best_city(region, meteors):
+    """地域のはじめの街で流星がほとんど見えない夜なら、いちばん多く見える街のキー。ふつうは None"""
+    cnt = [(sum(1 for m in meteors if _km(m["lat_beg"], m["lon_beg"], la, lo) < CITY_KM), k) for k, la, lo in CITIES[region]]
+    top = max(cnt)
+    return top[1] if cnt[0][0] < CITY_RATIO * top[0] else None
+
+
+def set_cities(index):
+    for region, nights in index["regions"].items():
+        for n in nights:
+            with open(os.path.join(OUT_DIR, n["file"]), encoding="utf-8") as f:
+                c = best_city(region, json.load(f)["meteors"])
+            n.pop("city", None)
+            if c:
+                n["city"] = c
+                print(f"  {region} {n['night']} {n['shower']}：{c} で開く")
 
 # 列の定義 PDF の名前（ヘッダー1行目と2行目をつなげたもの）→ 出力のキー
 WANTED = {
@@ -246,6 +282,7 @@ def auto(src):
                 meta, file = write_night(src, region, best[0], code)
                 nights.append({"night": best[0].isoformat(), "shower": code, "count": meta["count"], "count_shower": meta["count_shower"], "file": file})
         index["regions"][region] = sorted(nights, key=lambda x: x["night"])
+    set_cities(index)
     out = os.path.join(OUT_DIR, "nights.json")
     with open(out, "w", encoding="utf-8") as f:
         json.dump(index, f, ensure_ascii=False, indent=1)
@@ -259,8 +296,17 @@ def main():
     ap.add_argument("--region", choices=sorted(REGIONS))
     ap.add_argument("--night", help="夜の始まりの日 YYYY-MM-DD")
     ap.add_argument("--shower", help="その夜の主な流星群のコード（放射点の計算に使う）")
+    ap.add_argument("--cities", action="store_true", help="nights.json の「その夜に開く街」だけ書き直す（取りに行かない）")
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
+    if a.cities:
+        out = os.path.join(OUT_DIR, "nights.json")
+        with open(out, encoding="utf-8") as f:
+            index = json.load(f)
+        set_cities(index)
+        with open(out, "w", encoding="utf-8") as f:
+            json.dump(index, f, ensure_ascii=False, indent=1)
+        return
     src = Source(a.local)
     if a.auto:
         auto(src)
