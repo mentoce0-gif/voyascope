@@ -2,7 +2,7 @@
   "$comment": "Launch Library 2（The Space Devs）の打ち上げ予定から scripts/fetch-launches.mjs が作る。手で編集しない。宇宙機関の公式の発表ではない（画面では「参考」の印を付ける）",
   "source": "https://thespacedevs.com/llapi",
   "source_label": "Launch Library 2（The Space Devs）",
-  "fetched_at": "2026-12-17T13:04:45.163Z",
+  "fetched_at": "2026-12-17T22:05:15.020Z",
   "days_ahead": 45,
   "launches": [
     {
@@ -13,7 +13,7 @@
       "status": "go",
       "status_label": "Go",
       "status_ja": "日時が確かめられている",
-      "updated": "2026-12-15T00:36:06Z",
+      "updated": "2026-12-17T18:24:25Z",
       "rocket": {
         "name": "Ariane 62",
         "full_name": "Ariane 62"
@@ -202,13 +202,13 @@
     },
     {
       "id": "b6d8c3ba-e676-4366-b3fe-5769486a91ce",
-      "net": "2026-12-20T23:00:00.000Z",
+      "net": "2026-12-21T00:40:00.000Z",
       "precision": "hour",
-      "window_end": "2026-12-21T02:00:00.000Z",
-      "status": "tbc",
-      "status_label": "TBC",
-      "status_ja": "日付はほぼ決まり、公式の確認を待っている",
-      "updated": "2026-12-09T16:04:13Z",
+      "window_end": "2026-12-21T01:00:00.000Z",
+      "status": "go",
+      "status_label": "Go",
+      "status_ja": "日時が確かめられている",
+      "updated": "2026-12-17T18:46:28Z",
       "rocket": {
         "name": "Long March 8A",
         "full_name": "Long March 8A"
@@ -275,6 +275,45 @@
         "position": {
           "lat": -39.260881,
           "lng": 177.865826
+        }
+      }
+    },
+    {
+      "id": "ee7f3050-0123-4b3b-a7c7-514a9745f8fb",
+      "net": "2026-12-21T18:35:00.000Z",
+      "precision": "hour",
+      "window_end": "2026-12-21T18:50:00.000Z",
+      "status": "go",
+      "status_label": "Go",
+      "status_ja": "日時が確かめられている",
+      "updated": "2026-12-17T19:06:39Z",
+      "rocket": {
+        "name": "Kuaizhou 11",
+        "full_name": "Kuaizhou 11"
+      },
+      "provider": {
+        "name": "ExPace",
+        "ja": null
+      },
+      "mission": {
+        "name": "積み荷は非公表",
+        "placeholder": true,
+        "type": null,
+        "type_ja": null,
+        "orbit": null,
+        "orbit_ja": null
+      },
+      "site": {
+        "location_id": 17,
+        "name": "Jiuquan Satellite Launch Center, People's Republic of China",
+        "ja": "酒泉衛星発射センター",
+        "short": "酒泉",
+        "pad": "Launch Area 95A",
+        "country": "CHN",
+        "country_ja": "中国",
+        "position": {
+          "lat": 40.969117,
+          "lng": 100.343333
         }
       }
     },
@@ -357,80 +396,80 @@
       }
     },
     {
-      "id": "21561fba-dc41-41b3-9d18-e13339fc3396",
-      "net": "2027-01-10T23:00:00.000Z",
-      "precision": "min",
-      "window_end": "2027-01-11T01:00:00.000Z",
+      "id": "113d7d42-1e9d-4431-87a7-ccdf61580f4e",
+      "net": "2026-12-24T14:25:00.000Z",
+      "precision": "hour",
+      "window_end": "2026-12-24T14:46:00.000Z",
       "status": "go",
       "status_label": "Go",
       "status_ja": "日時が確かめられている",
-      "updated": "2026-12-07T16:58:06Z",
+      "updated": "2026-12-17T19:06:47Z",
       "rocket": {
-        "name": "H3-30",
-        "full_name": "H3-30"
+        "name": "Long March 2C",
+        "full_name": "Long March 2C"
       },
       "provider": {
-        "name": "Mitsubishi Heavy Industries",
-        "ja": "三菱重工業"
+        "name": "China Aerospace Science and Technology Corporation",
+        "ja": "中国航天科技集団（CASC）"
       },
       "mission": {
-        "name": "IGS Optical Time Diversification 1",
-        "placeholder": false,
-        "type": "Government/Top Secret",
-        "type_ja": "政府（内容は非公開）",
-        "orbit": "Low Earth Orbit",
-        "orbit_ja": "低軌道"
+        "name": "積み荷は非公表",
+        "placeholder": true,
+        "type": null,
+        "type_ja": null,
+        "orbit": null,
+        "orbit_ja": null
       },
       "site": {
-        "location_id": 26,
-        "name": "Tanegashima Space Center, Japan",
-        "ja": "種子島宇宙センター",
-        "short": "種子島",
-        "pad": "Yoshinobu Launch Complex LP-2",
-        "country": "JPN",
-        "country_ja": "日本",
+        "location_id": 16,
+        "name": "Xichang Satellite Launch Center, People's Republic of China",
+        "ja": "西昌衛星発射センター",
+        "short": "西昌",
+        "pad": "Launch Complex 3 (LC-3/LA-1)",
+        "country": "CHN",
+        "country_ja": "中国",
         "position": {
-          "lat": 30.400938,
-          "lng": 130.97564
+          "lat": 28.247059,
+          "lng": 102.029008
         }
       }
     },
     {
-      "id": "7149bbf6-bf27-4115-bb19-8c7c7b93fad9",
-      "net": "2027-01-22T06:00:00.000Z",
-      "precision": "min",
-      "window_end": "2027-01-22T06:20:00.000Z",
-      "status": "go",
-      "status_label": "Go",
-      "status_ja": "日時が確かめられている",
-      "updated": "2026-11-24T11:40:25Z",
+      "id": "517a5db1-26e7-499c-9b1b-67a81d88e7bd",
+      "net": "2026-12-26T10:00:00.000Z",
+      "precision": "hour",
+      "window_end": "2026-12-26T13:00:00.000Z",
+      "status": "tbc",
+      "status_label": "TBC",
+      "status_ja": "日付はほぼ決まり、公式の確認を待っている",
+      "updated": "2026-12-17T19:06:55Z",
       "rocket": {
-        "name": "KAIROS",
-        "full_name": "Kii-based Advanced & Instant ROcket System"
+        "name": "Long March 4B",
+        "full_name": "Long March 4B"
       },
       "provider": {
-        "name": "Space One",
-        "ja": null
+        "name": "China Aerospace Science and Technology Corporation",
+        "ja": "中国航天科技集団（CASC）"
       },
       "mission": {
-        "name": "JSDF SDA Demonstration satellite",
-        "placeholder": false,
-        "type": "Space Situational Awareness",
+        "name": "積み荷は非公表",
+        "placeholder": true,
+        "type": null,
         "type_ja": null,
-        "orbit": "Sun-Synchronous Orbit",
-        "orbit_ja": "太陽同期軌道"
+        "orbit": null,
+        "orbit_ja": null
       },
       "site": {
-        "location_id": 166,
-        "name": "Spaceport Kii, Japan",
-        "ja": "スペースポート紀伊",
-        "short": "串本",
-        "pad": "Space One Launch Pad",
-        "country": "JPN",
-        "country_ja": "日本",
+        "location_id": 17,
+        "name": "Jiuquan Satellite Launch Center, People's Republic of China",
+        "ja": "酒泉衛星発射センター",
+        "short": "酒泉",
+        "pad": "Launch Area 94 (SLS-2 / 603)",
+        "country": "CHN",
+        "country_ja": "中国",
         "position": {
-          "lat": 33.544224,
-          "lng": 135.889502
+          "lat": 40.960482,
+          "lng": 100.298059
         }
       }
     }
