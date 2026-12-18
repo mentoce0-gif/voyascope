@@ -2,48 +2,9 @@
   "$comment": "Launch Library 2（The Space Devs）の打ち上げ予定から scripts/fetch-launches.mjs が作る。手で編集しない。宇宙機関の公式の発表ではない（画面では「参考」の印を付ける）",
   "source": "https://thespacedevs.com/llapi",
   "source_label": "Launch Library 2（The Space Devs）",
-  "fetched_at": "2026-12-17T22:05:15.020Z",
+  "fetched_at": "2026-12-18T05:23:21.686Z",
   "days_ahead": 45,
   "launches": [
-    {
-      "id": "22e117bf-041c-49d5-9d09-7b180036e143",
-      "net": "2026-12-18T00:36:00.000Z",
-      "precision": "min",
-      "window_end": null,
-      "status": "go",
-      "status_label": "Go",
-      "status_ja": "日時が確かめられている",
-      "updated": "2026-12-17T18:24:25Z",
-      "rocket": {
-        "name": "Ariane 62",
-        "full_name": "Ariane 62"
-      },
-      "provider": {
-        "name": "Arianespace",
-        "ja": "アリアンスペース"
-      },
-      "mission": {
-        "name": "Metop-SG B1",
-        "placeholder": false,
-        "type": "Earth Science",
-        "type_ja": "地球観測",
-        "orbit": "Sun-Synchronous Orbit",
-        "orbit_ja": "太陽同期軌道"
-      },
-      "site": {
-        "location_id": 13,
-        "name": "Guiana Space Centre, French Guiana",
-        "ja": "ギアナ宇宙センター",
-        "short": "ギアナ",
-        "pad": "Ariane Launch Area 4",
-        "country": "GUF",
-        "country_ja": "フランス領ギアナ",
-        "position": {
-          "lat": 5.256319,
-          "lng": -52.786838
-        }
-      }
-    },
     {
       "id": "71b49ac5-941f-4804-9943-e9346877914a",
       "net": "2026-12-18T17:10:00.000Z",
@@ -80,6 +41,45 @@
         "position": {
           "lat": 38.8583,
           "lng": 111.5802
+        }
+      }
+    },
+    {
+      "id": "22e117bf-041c-49d5-9d09-7b180036e143",
+      "net": "2026-12-19T00:37:05.000Z",
+      "precision": "sec",
+      "window_end": null,
+      "status": "tbc",
+      "status_label": "TBC",
+      "status_ja": "日付はほぼ決まり、公式の確認を待っている",
+      "updated": "2026-12-18T00:55:06Z",
+      "rocket": {
+        "name": "Ariane 62",
+        "full_name": "Ariane 62"
+      },
+      "provider": {
+        "name": "Arianespace",
+        "ja": "アリアンスペース"
+      },
+      "mission": {
+        "name": "Metop-SG B1",
+        "placeholder": false,
+        "type": "Earth Science",
+        "type_ja": "地球観測",
+        "orbit": "Sun-Synchronous Orbit",
+        "orbit_ja": "太陽同期軌道"
+      },
+      "site": {
+        "location_id": 13,
+        "name": "Guiana Space Centre, French Guiana",
+        "ja": "ギアナ宇宙センター",
+        "short": "ギアナ",
+        "pad": "Ariane Launch Area 4",
+        "country": "GUF",
+        "country_ja": "フランス領ギアナ",
+        "position": {
+          "lat": 5.256319,
+          "lng": -52.786838
         }
       }
     },
@@ -124,13 +124,13 @@
     },
     {
       "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
-      "net": "2026-12-19T16:35:00.000Z",
+      "net": "2026-12-20T20:45:00.000Z",
       "precision": "min",
-      "window_end": "2026-12-19T20:35:00.000Z",
+      "window_end": "2026-12-21T00:45:00.000Z",
       "status": "go",
       "status_label": "Go",
       "status_ja": "日時が確かめられている",
-      "updated": "2026-12-16T16:35:21Z",
+      "updated": "2026-12-18T01:12:25Z",
       "rocket": {
         "name": "Falcon 9",
         "full_name": "Falcon 9 Block 5"
@@ -240,45 +240,6 @@
       }
     },
     {
-      "id": "599ba2df-7483-4b2f-a083-2b5ddc06e069",
-      "net": "2026-12-21T01:45:00.000Z",
-      "precision": "min",
-      "window_end": null,
-      "status": "tbc",
-      "status_label": "TBC",
-      "status_ja": "日付はほぼ決まり、公式の確認を待っている",
-      "updated": "2026-12-16T00:55:49Z",
-      "rocket": {
-        "name": "Electron",
-        "full_name": "Electron"
-      },
-      "provider": {
-        "name": "Rocket Lab",
-        "ja": "ロケットラボ"
-      },
-      "mission": {
-        "name": "LOXSAT 1",
-        "placeholder": false,
-        "type": "Technology",
-        "type_ja": "技術の試験",
-        "orbit": "Low Earth Orbit",
-        "orbit_ja": "低軌道"
-      },
-      "site": {
-        "location_id": 10,
-        "name": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
-        "ja": "マヒア半島の発射場",
-        "short": "マヒア",
-        "pad": "Unknown Pad",
-        "country": "NZL",
-        "country_ja": "ニュージーランド",
-        "position": {
-          "lat": -39.260881,
-          "lng": 177.865826
-        }
-      }
-    },
-    {
       "id": "ee7f3050-0123-4b3b-a7c7-514a9745f8fb",
       "net": "2026-12-21T18:35:00.000Z",
       "precision": "hour",
@@ -314,6 +275,45 @@
         "position": {
           "lat": 40.969117,
           "lng": 100.343333
+        }
+      }
+    },
+    {
+      "id": "599ba2df-7483-4b2f-a083-2b5ddc06e069",
+      "net": "2026-12-22T01:45:00.000Z",
+      "precision": "min",
+      "window_end": null,
+      "status": "go",
+      "status_label": "Go",
+      "status_ja": "日時が確かめられている",
+      "updated": "2026-12-18T01:51:21Z",
+      "rocket": {
+        "name": "Electron",
+        "full_name": "Electron"
+      },
+      "provider": {
+        "name": "Rocket Lab",
+        "ja": "ロケットラボ"
+      },
+      "mission": {
+        "name": "LOXSAT 1",
+        "placeholder": false,
+        "type": "Technology",
+        "type_ja": "技術の試験",
+        "orbit": "Low Earth Orbit",
+        "orbit_ja": "低軌道"
+      },
+      "site": {
+        "location_id": 10,
+        "name": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
+        "ja": "マヒア半島の発射場",
+        "short": "マヒア",
+        "pad": "Unknown Pad",
+        "country": "NZL",
+        "country_ja": "ニュージーランド",
+        "position": {
+          "lat": -39.260881,
+          "lng": 177.865826
         }
       }
     },
