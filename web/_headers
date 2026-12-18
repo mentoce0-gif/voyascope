@@ -19,3 +19,7 @@
   Cache-Control: public, max-age=86400
 /apple-touch-icon.png
   Cache-Control: public, max-age=86400
+
+# GMN 局の立ち上げガイド（2026-12-18）：TBD が埋まるまで検索に出さない（ページの meta robots と二重に）
+/gmn-guide/*
+  X-Robots-Tag: noindex

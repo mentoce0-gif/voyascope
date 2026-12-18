@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- TBD が埋まるまで検索に出さない。ほかのページからリンクしない・sitemap に入れない（2026-12-18 オーナー）。web/_headers でも X-Robots-Tag: noindex -->
+  <meta name="robots" content="noindex">
+  <title>流星カメラで、世界の観測網に入ろう — VOYASCOPE</title>
+  <meta name="description" content="学校の天文部・高専・大学の天文サークル向け。流星カメラ（GMN の局）を立ち上げて、世界の流星の観測網に加わるためのガイド（非公式ファンメイド作品）。">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <style>
+:root { color-scheme: dark; --navy: #07142b; --navy2: #0c1f3f; --amber: #ffb547; --mint: #5ef2c2; --text: #eef6f3; --dim: #9fb3c8; --red: #ff8a8a; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--navy); color: var(--text); font: 16px/1.8 "Zen Kaku Gothic New", system-ui, sans-serif; }
+main { max-width: 720px; margin: 0 auto; padding: 32px 16px 64px; }
+a { color: var(--mint); }
+.brand { font: 700 13px/1 "JetBrains Mono", ui-monospace, monospace; letter-spacing: 0.3em; color: var(--text); text-decoration: none; }
+.kicker { color: var(--amber); font: 12px "JetBrains Mono", ui-monospace, monospace; letter-spacing: 0.2em; margin: 40px 0 4px; }
+h1 { font-size: clamp(1.7rem, 6vw, 2.4rem); line-height: 1.35; margin: 0; }
+.one { font-size: clamp(1.1rem, 4.2vw, 1.35rem); font-weight: 700; line-height: 1.6; margin: 20px 0 8px; padding: 14px 18px; border-left: 3px solid var(--amber); background: var(--navy2); border-radius: 0 12px 12px 0; }
+h2 { font-size: 1.15rem; margin: 44px 0 10px; color: var(--mint); display: flex; gap: 10px; align-items: baseline; }
+h2 .qn { font: 700 12px "JetBrains Mono", ui-monospace, monospace; letter-spacing: 0.1em; color: var(--navy); background: var(--mint); border-radius: 4px; padding: 2px 6px; flex: none; }
+h3 { font-size: 1rem; margin: 20px 0 4px; }
+p { margin: 0 0 12px; }
+ul, ol { margin: 0 0 12px; padding-left: 1.3em; }
+li { margin: 4px 0; }
+.sub, .src { color: var(--dim); font-size: 14px; }
+.src { display: block; margin-top: 4px; }
+figure { margin: 16px 0; }
+figure a { display: block; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,.15); }
+figure img { display: block; width: 100%; height: auto; }
+figcaption { color: var(--dim); font-size: 14px; margin-top: 6px; }
+.go { display: inline-block; margin: 4px 0 8px; padding: 12px 22px; border-radius: 999px; background: var(--amber); color: #000; font-weight: 700; text-decoration: none; }
+.box { background: var(--navy2); border-radius: 12px; padding: 14px 16px; margin: 12px 0; }
+/* TBD（作者があとで埋める・確かめる所）：色に加えて「TBD」の文字と点線の枠で示す */
+.tbd { border: 1px dashed var(--amber); border-radius: 8px; padding: 2px 8px; }
+.tbd::before { content: "TBD"; font: 700 11px "JetBrains Mono", ui-monospace, monospace; color: var(--navy); background: var(--amber); border-radius: 3px; padding: 0 4px; margin-right: 6px; }
+div.tbd, p.tbd { padding: 10px 14px; margin: 12px 0; }
+.steps { list-style: none; padding: 0; counter-reset: s; }
+.steps li { counter-increment: s; position: relative; padding: 10px 0 10px 48px; border-bottom: 1px solid rgba(255,255,255,.1); }
+.steps li::before { content: counter(s); position: absolute; left: 0; top: 10px; width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--mint); color: var(--mint); font: 700 15px/28px "JetBrains Mono", ui-monospace, monospace; text-align: center; }
+.steps b { display: block; }
+dl.need { display: grid; grid-template-columns: 8.5em 1fr; gap: 8px 14px; margin: 0 0 12px; }
+dl.need dt { color: var(--dim); }
+dl.need dd { margin: 0; }
+.badge { display: inline-block; margin: 0 6px 6px 0; padding: 2px 10px; border: 1px solid var(--amber); border-radius: 999px; color: var(--amber); font-size: 14px; font-weight: 700; }
+form { display: grid; gap: 14px; }
+label { display: block; font-weight: 700; font-size: 15px; }
+label .req { color: var(--amber); font-weight: 400; font-size: 13px; margin-left: 6px; }
+input, select, textarea { display: block; width: 100%; margin-top: 4px; padding: 10px 12px; font: inherit; color: var(--text); background: #050e1f; border: 1px solid rgba(255,255,255,.3); border-radius: 8px; }
+textarea { min-height: 9em; resize: vertical; }
+input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; }
+.check input { width: 22px; height: 22px; margin: 3px 0 0; flex: none; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+button[type=submit] { justify-self: start; padding: 12px 28px; border: 0; border-radius: 999px; background: var(--amber); color: #000; font: 700 16px "Zen Kaku Gothic New", system-ui, sans-serif; cursor: pointer; min-height: 44px; }
+button[disabled] { background: #45536a; color: #c9d3df; cursor: not-allowed; }
+.status { padding: 10px 14px; border-radius: 8px; background: #050e1f; border: 1px solid rgba(255,255,255,.2); }
+.status.ok { border-color: var(--mint); }
+.status.ng { border-color: var(--red); }
+.note { font-size: 14px; color: var(--dim); }
+footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.15); color: var(--dim); font-size: 13px; }
+footer ul { padding-left: 1.2em; }
+@media (max-width: 520px) { dl.need { grid-template-columns: 1fr; gap: 0 0; } dl.need dd { margin-bottom: 10px; } }
+  </style>
+</head>
+<body>
+<main>
+  <a class="brand" href="../">VOYASCOPE</a>
+  <p class="kicker">METEOR CAMERA GUIDE · 学校向け</p>
+  <h1>流星カメラで、<br>世界の観測網に入ろう</h1>
+  <p class="one">あなたの学校のカメラが撮った流星も、世界の観測網の記録に加わります。</p>
+  <p>夜空にカメラを向けておくと、流星が流れるたびに自動で記録されます。その記録は、世界中のカメラの記録と合わせて、流星がどこから来たのかを調べることに使われます。VOYASCOPE の「流星を眺める」は、その公開データを使って、ある夜の空を描き直しています。</p>
+  <figure>
+    <a href="../meteors/"><img src="meteors-screen.webp" width="960" height="600" alt="VOYASCOPE「流星を眺める」の画面。2025年12月14日の夜、福岡から見上げた空に、ふたご座流星群の流星が流れている。この夜の流星は832個と表示されている"></a>
+    <figcaption>「流星を眺める」：観測網のカメラが記録した流星を、見上げた空に描き直したもの（画像を押すと開きます）</figcaption>
+  </figure>
+
+  <h2><span class="qn">01</span>GMN（グローバル・メテオ・ネットワーク）とは</h2>
+  <p class="tbd">名前とロゴの使い方は、GMN に確認中です。決まるまで、この節の書き方は仮のものです。</p>
+  <p>GMN（Global Meteor Network）は、世界のアマチュアとプロの天文家がつくる流星の観測網です。夜空に向けた暗い所に強いビデオカメラで流星を撮り、協力し合う局どうしで流星の通った道（軌道）を求めます。カメラは小さなコンピュータ Raspberry Pi につながり、撮影と流星の見つけ出しはオープンソースのソフトが行います。<span class="src">出典：<a href="https://globalmeteornetwork.org/wiki/index.php?title=Main_Page" rel="noopener">GMN wiki</a>・<a href="https://globalmeteornetwork.org/" rel="noopener">GMN「What is the GMN?」</a></span></p>
+  <ul>
+    <li><b>流星の軌道</b>：2つ以上の局のカメラが同じ空を見ていると、流星の軌道が計算でき、その粒が太陽系のどこから来たのかが分かります。<span class="src">出典：<a href="https://globalmeteornetwork.org/about/" rel="noopener">GMN「About」</a></span></li>
+    <li><b>隕石の回収</b>：とても明るい流星（火球）では、条件がそろえば、地上に落ちた石（隕石）を見つけられることがあります。<span class="src">出典：<a href="https://globalmeteornetwork.org/" rel="noopener">GMN</a>・<a href="https://globalmeteornetwork.org/scientific-mission/" rel="noopener">GMN「Scientific mission」</a></span></li>
+    <li><span class="tbd">人工衛星の再突入の記録：GMN の公式の情報で確かめてから書きます（出典を入れる）</span></li>
+    <li><b>データは公開</b>：観測した流星の軌道は公開され、6時間ごとに更新されています（CC BY 4.0）。<span class="src">出典：<a href="https://globalmeteornetwork.org/data/" rel="noopener">GMN「Radiants and data」</a></span></li>
+  </ul>
+  <div class="box">
+    <p><b>学校向けの公式のプログラムもあります。</b>GMN には学校向けの「GMN Outreach Project」があり、世界の学校がいっしょに取り組む回（資金があれば学校にカメラを無償で提供。毎年9月に始まる）と、自分のペースで参加するやり方が案内されています。まずはこちらも見てください。<span class="src">出典：<a href="https://globalmeteornetwork.org/outreach/" rel="noopener">The GMN Outreach Project</a>（英語）</span></p>
+  </div>
+
+  <h2><span class="qn">02</span>日本の空は、まだほとんど見られていない</h2>
+  <p>VOYASCOPE が GMN の公開データ（2026年6〜11月の軌道）を数えたところ、日本のまわりで記録された流星の多くは朝鮮半島の上空のもので、東経130.5度より東の上空で高さ100 kmを通った流星は、全体の約7%（12,620個のうち916個）でした。日本列島の上空は、ほぼ全体が空白です。<b>日本海側も、中部の内陸も、まだほとんど見られていません。</b><span class="src">出典：<a href="https://globalmeteornetwork.org/data/" rel="noopener">GMN の月ごとの軌道データ</a>（CC BY 4.0）を VOYASCOPE が集計。光り始めと消えた点を結んだ線の上で、高さ100 kmの点の位置を数えました。局の場所は使っていません。天気や季節で数は変わります</span></p>
+  <p>軌道を出すには、<b>同じ空を2つ以上の局が見ている</b>必要があります。まわりに局がない所では、1台だけでは軌道になりにくいので、近くの学校どうしで組むと力を発揮します。</p>
+  <p class="tbd">どこが空白かの最終的な確認は、GMN の返事待ちです。局どうしの距離の目安も、GMN の資料で確かめてから書きます。</p>
+
+  <h2><span class="qn">03</span>必要なもの</h2>
+  <dl class="need">
+    <dt>カメラ</dt><dd>暗い所に強い監視用のビデオカメラ（IMX291 系）。雨に強いケースに入れて空に向けます</dd>
+    <dt>コンピュータ</dt><dd>Raspberry Pi（GMN は Pi 4 か Pi 5 を強くすすめています）と、GMN の録画のソフト RMS</dd>
+    <dt>電源とケーブル</dt><dd>PoE（LAN のケーブル1本で電気も送る）でカメラと Raspberry Pi をつなぎます</dd>
+    <dt>固定具</dt><dd>カメラを屋外にしっかり固定する金具など。夜のあいだ向きが変わらないことが大切です</dd>
+    <dt>ネット</dt><dd>毎朝、記録を GMN のサーバに送るためと、ソフトを自動で更新するためにつなぎます。<b>学校のネットワークで外へ送ってよいか、先に情報担当の先生に確かめてください</b></dd>
+  </dl>
+  <p class="src">出典：<a href="https://globalmeteornetwork.org/wiki/index.php?title=Main_Page" rel="noopener">GMN wiki「What do I need?」ほか</a>。カメラの型は、作者の局の例です</p>
+  <p>費用の目安：部品で約200ユーロ <span class="tbd">日本円でいくらぐらいか（作者が確認して入れる）</span></p>
+
+  <h2><span class="qn">04</span>立ち上げの流れ</h2>
+  <p>くわしい手順は、作者の note の記事にまとめています。全体の流れは <a href="https://note.com/menchos_atlier/n/nddea2279edea" rel="noopener">1本目の記事</a> から。</p>
+  <ol class="steps">
+    <li><b>部品を集める</b>カメラ・Raspberry Pi・PoE の機器・ケーブル・固定具をそろえる。<span class="tbd">ハード構築編の記事へのリンク</span></li>
+    <li><b>OS を書き込んで、はじめて起動する</b>GMN の用意したイメージを microSD に書き込み、Raspberry Pi を起動して設定する。<span class="tbd">GMN 実装編の記事へのリンク</span></li>
+    <li><b>カメラを固定する</b>空がよく開けた所に、向きが動かないように取り付ける。<span class="tbd">ハード構築編の記事へのリンク</span></li>
+    <li><b>撮影を始める</b>日の入りから日の出まで、自動で撮影と流星の見つけ出しが動く。<span class="tbd">GMN 実装編の記事へのリンク</span></li>
+    <li><b>校正する</b>写った星の位置から、カメラの向きと写り方を正しく合わせる。<span class="tbd">GMN 実装編の記事へのリンク</span></li>
+  </ol>
+
+  <h2><span class="qn">05</span>つまずきやすいところ</h2>
+  <ul>
+    <li><b>英語でのやり取り</b>：GMN の資料や相談の場（メーリングリスト）は、おもに英語です</li>
+    <li><b>校正のずれ</b>：カメラの向きの合わせ方がずれていると、流星の位置が正しく出ません</li>
+    <li><b>カメラの固定</b>：風や温度で少しずつ向きが変わることがあります</li>
+    <li><b>毎日の見守り</b>：GMN も、毎日ようすを確かめることをすすめています（鳥の巣やケーブルの抜け・かじられなど）。<span class="src">出典：<a href="https://globalmeteornetwork.org/wiki/index.php?title=Main_Page" rel="noopener">GMN wiki「Operate and maintain your GMN station」</a></span></li>
+  </ul>
+  <div class="tbd">
+    <h3>体験談</h3>
+    <p>作者の短い体験談が入ります。</p>
+  </div>
+
+  <h2><span class="qn">06</span>お手伝いします</h2>
+  <p><span class="badge">試行中</span><span class="badge">先着1校</span><span class="badge">無償</span></p>
+  <ul>
+    <li>はじめの設定と、校正のお手伝い</li>
+    <li>動き出したあとの、離れた所からの見守り（学校のネットワークの決まりの範囲で）</li>
+  </ul>
+  <p class="note">VOYASCOPE の作者が、個人の活動として行います。GMN の公式の窓口ではありません。</p>
+
+  <h2 id="contact"><span class="qn">07</span>相談する</h2>
+  <p><b>生徒の方は、部活の顧問の先生からご連絡ください。</b></p>
+  <form id="contactForm" action="/api/contact" method="post" novalidate>
+    <div><label for="f-org">学校名・団体名<span class="req">必須</span></label><input id="f-org" name="org" required maxlength="100" autocomplete="organization"></div>
+    <div><label for="f-name">担当者のお名前<span class="req">必須</span></label><input id="f-name" name="name" required maxlength="60" autocomplete="name"></div>
+    <div><label for="f-role">立場<span class="req">必須</span></label>
+      <select id="f-role" name="role" required>
+        <option value="">選んでください</option>
+        <option value="teacher">顧問の先生・教員</option>
+        <option value="staff">施設・学校の職員</option>
+        <option value="individual">個人</option>
+        <option value="other">その他</option>
+      </select></div>
+    <div><label for="f-pref">都道府県<span class="req">必須</span></label><select id="f-pref" name="pref" required><option value="">選んでください</option></select></div>
+    <div><label for="f-email">メールアドレス<span class="req">必須</span></label><input id="f-email" name="email" type="email" required maxlength="254" autocomplete="email"></div>
+    <div><label for="f-message">相談の内容<span class="req">必須・2000字まで</span></label><textarea id="f-message" name="message" required maxlength="2000"></textarea></div>
+    <div class="hp" aria-hidden="true"><label for="f-website">この欄は空のままにしてください</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
+    <div class="box">
+      <h3 style="margin-top:0">送られた情報の扱い</h3>
+      <p class="tbd">次の文は案です。作者が確認して決めます。</p>
+      <ul>
+        <li>目的：このご相談への返信と、流星カメラの立ち上げのお手伝いのためだけに使います</li>
+        <li>保存：フォームの内容は、メールで作者に届くだけで、このサイトには保存しません</li>
+        <li>第三者に渡しません（法令にもとづく場合をのぞく）</li>
+        <li>機械による送信を防ぐため、Cloudflare Turnstile を使っています</li>
+      </ul>
+    </div>
+    <label class="check"><input type="checkbox" id="f-agree" name="agree" value="yes" required><span>上の「送られた情報の扱い」を読みました。生徒の場合は、顧問の先生が送っています</span></label>
+    <div id="tsBox"></div>
+    <button type="submit" id="sendBtn" disabled>送る</button>
+    <p id="formStatus" class="status" role="status" aria-live="polite">フォームを準備しています…</p>
+  </form>
+
+  <footer>
+    <p><a href="../meteors/">流星を眺める</a> · <a href="../">VOYASCOPE を開く</a></p>
+    <ul>
+      <li>VOYASCOPE は非公式のファンメイド作品です。このページは GMN（Global Meteor Network）の公式のページではありません。</li>
+      <li>GMN のデータ：<a href="https://globalmeteornetwork.org/data/" rel="noopener">Global Meteor Network</a>（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja" rel="noopener">CC BY 4.0</a>・加工）</li>
+    </ul>
+  </footer>
+</main>
+<script>
+(() => {
+  const PREFS = ["北海道","青森県","岩手県","宮城県","秋田県","山形県","福島県","茨城県","栃木県","群馬県","埼玉県","千葉県","東京都","神奈川県","新潟県","富山県","石川県","福井県","山梨県","長野県","岐阜県","静岡県","愛知県","三重県","滋賀県","京都府","大阪府","兵庫県","奈良県","和歌山県","鳥取県","島根県","岡山県","広島県","山口県","徳島県","香川県","愛媛県","高知県","福岡県","佐賀県","長崎県","熊本県","大分県","宮崎県","鹿児島県","沖縄県","日本国外"];
+  const sel = document.getElementById("f-pref");
+  for (const p of PREFS) sel.append(new Option(p, p));
+
+  const form = document.getElementById("contactForm");
+  const btn = document.getElementById("sendBtn");
+  const status = document.getElementById("formStatus");
+  const say = (text, kind = "") => { status.textContent = text; status.className = `status ${kind}`; };
+  const LABEL = { org: "学校名・団体名", name: "担当者のお名前", role: "立場", pref: "都道府県", email: "メールアドレス", message: "相談の内容", agree: "確認のチェック" };
+  let widget = null;
+
+  const notReady = () => say("フォームは準備中です。使えるようになるまで、しばらくお待ちください。");
+  fetch("/api/contact", { headers: { accept: "application/json" } })
+    .then((r) => (r.ok ? r.json() : { ready: false }))
+    .then((cfg) => {
+      if (!cfg.ready) return notReady();
+      const s = document.createElement("script");
+      s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+      s.async = true;
+      s.onload = () => {
+        widget = window.turnstile.render("#tsBox", { sitekey: cfg.sitekey, language: "ja", callback: () => { btn.disabled = false; say("入力して「送る」を押してください。"); }, "expired-callback": () => { btn.disabled = true; } });
+        say("確認が済むと「送る」が押せるようになります。");
+      };
+      s.onerror = notReady;
+      document.head.append(s);
+    })
+    .catch(notReady);
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const missing = [...form.querySelectorAll("[required]")].find((el) => (el.type === "checkbox" ? !el.checked : !el.value.trim()) || !el.checkValidity());
+    if (missing) {
+      say(`「${LABEL[missing.name]}」を確かめてください。`, "ng");
+      missing.focus();
+      return;
+    }
+    btn.disabled = true;
+    say("送っています…");
+    try {
+      const res = await fetch("/api/contact", { method: "POST", body: new FormData(form) });
+      const out = await res.json().catch(() => ({}));
+      if (res.ok && out.ok) {
+        form.reset();
+        say("送りました。ありがとうございます。作者から、書いていただいたメールアドレスに返事をします。", "ok");
+        return;
+      }
+      say(out.error && LABEL[out.error] ? `「${LABEL[out.error]}」を確かめてください。` : "送れませんでした。時間をおいて、もう一度お試しください。", "ng");
+    } catch {
+      say("送れませんでした。ネットのつながりを確かめて、もう一度お試しください。", "ng");
+    }
+    if (widget !== null) window.turnstile.reset(widget);
+  });
+})();
+</script>
+</body>
+</html>
