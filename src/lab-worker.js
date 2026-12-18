@@ -1,7 +1,10 @@
 // 試作の部屋（/lab/）にだけパスワードをかける（2026-10-20 オーナー）。
+// 2026-12-18 から、GMN 局の相談の受付口（/api/contact。src/contact.js）もここを通る。
 // ほかの道は Worker を通らず、web/ の静的なファイルをそのまま配る（wrangler.jsonc の assets.run_worker_first）。
 // パスワードはリポジトリに書かない。Cloudflare の Worker のシークレット LAB_PASSWORD に入れる（未設定のあいだは開かない）。
 // ※リポジトリは公開なので、/lab/ のファイルの中身は GitHub では見える。鍵は「公開のサイトで見つからないように」するためのもの
+
+import { handleContact } from "./contact.js";
 
 const REALM = "VOYASCOPE lab";
 
@@ -35,6 +38,7 @@ export function passwordOf(header) {
 export default {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
+    if (pathname === "/api/contact") return handleContact(request, env);
     if (pathname === "/lab" || pathname.startsWith("/lab/")) {
       if (!env.LAB_PASSWORD) return deny(503, "試作の部屋は準備中です。");
       const pw = passwordOf(request.headers.get("authorization"));

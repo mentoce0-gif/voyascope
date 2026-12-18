@@ -28,5 +28,7 @@ User-agent: *
 Allow: /
 # 試作の部屋（パスワードつき）
 Disallow: /lab/
+# 相談の受付口（2026-12-18）
+Disallow: /api/
 
 Sitemap: https://voyascope.org/sitemap.xml
