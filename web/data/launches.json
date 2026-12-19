@@ -2,48 +2,9 @@
   "$comment": "Launch Library 2（The Space Devs）の打ち上げ予定から scripts/fetch-launches.mjs が作る。手で編集しない。宇宙機関の公式の発表ではない（画面では「参考」の印を付ける）",
   "source": "https://thespacedevs.com/llapi",
   "source_label": "Launch Library 2（The Space Devs）",
-  "fetched_at": "2026-12-19T05:12:28.238Z",
+  "fetched_at": "2026-12-19T12:07:45.094Z",
   "days_ahead": 45,
   "launches": [
-    {
-      "id": "9b9db235-8ffb-4569-b09b-0e852ad231a0",
-      "net": "2026-12-19T08:53:00.000Z",
-      "precision": "min",
-      "window_end": "2026-12-19T11:18:00.000Z",
-      "status": "go",
-      "status_label": "Go",
-      "status_ja": "日時が確かめられている",
-      "updated": "2026-12-18T22:55:09Z",
-      "rocket": {
-        "name": "Falcon 9",
-        "full_name": "Falcon 9 Block 5"
-      },
-      "provider": {
-        "name": "SpaceX",
-        "ja": "スペースX"
-      },
-      "mission": {
-        "name": "Amazon Leo (LF-04)",
-        "placeholder": false,
-        "type": "Communications",
-        "type_ja": "通信",
-        "orbit": "Low Earth Orbit",
-        "orbit_ja": "低軌道"
-      },
-      "site": {
-        "location_id": 12,
-        "name": "Cape Canaveral SFS, FL, USA",
-        "ja": "ケープカナベラル宇宙軍基地",
-        "short": "ケープカナベラル",
-        "pad": "Space Launch Complex 40",
-        "country": "USA",
-        "country_ja": "アメリカ",
-        "position": {
-          "lat": 28.56194122,
-          "lng": -80.57735736
-        }
-      }
-    },
     {
       "id": "22e117bf-041c-49d5-9d09-7b180036e143",
       "net": "2026-12-20T00:36:00.000Z",
@@ -52,7 +13,7 @@
       "status": "go",
       "status_label": "Go",
       "status_ja": "日時が確かめられている",
-      "updated": "2026-12-18T23:11:22Z",
+      "updated": "2026-12-19T08:57:35Z",
       "rocket": {
         "name": "Ariane 62",
         "full_name": "Ariane 62"
@@ -358,13 +319,13 @@
     },
     {
       "id": "517a5db1-26e7-499c-9b1b-67a81d88e7bd",
-      "net": "2026-12-26T10:00:00.000Z",
+      "net": "2026-12-26T11:40:00.000Z",
       "precision": "hour",
-      "window_end": "2026-12-26T13:00:00.000Z",
-      "status": "tbc",
-      "status_label": "TBC",
-      "status_ja": "日付はほぼ決まり、公式の確認を待っている",
-      "updated": "2026-12-17T19:06:55Z",
+      "window_end": "2026-12-26T11:54:00.000Z",
+      "status": "go",
+      "status_label": "Go",
+      "status_ja": "日時が確かめられている",
+      "updated": "2026-12-19T10:26:05Z",
       "rocket": {
         "name": "Long March 4B",
         "full_name": "Long March 4B"
@@ -470,6 +431,45 @@
         "position": {
           "lat": 34.632,
           "lng": -120.611
+        }
+      }
+    },
+    {
+      "id": "2827cda3-4066-4607-a3f5-2baac564cafd",
+      "net": "2026-12-28T20:00:00.000Z",
+      "precision": "hour",
+      "window_end": "2026-12-28T23:00:00.000Z",
+      "status": "tbc",
+      "status_label": "TBC",
+      "status_ja": "日付はほぼ決まり、公式の確認を待っている",
+      "updated": "2026-12-17T19:07:02Z",
+      "rocket": {
+        "name": "Long March 12",
+        "full_name": "Long March 12"
+      },
+      "provider": {
+        "name": "China Aerospace Science and Technology Corporation",
+        "ja": "中国航天科技集団（CASC）"
+      },
+      "mission": {
+        "name": "SatNet LEO Group TBD?",
+        "placeholder": false,
+        "type": "Communications",
+        "type_ja": "通信",
+        "orbit": "Low Earth Orbit",
+        "orbit_ja": "低軌道"
+      },
+      "site": {
+        "location_id": 8,
+        "name": "Wenchang Space Launch Site, People's Republic of China",
+        "ja": "文昌宇宙発射場",
+        "short": "文昌",
+        "pad": "Commercial LC-2",
+        "country": "CHN",
+        "country_ja": "中国",
+        "position": {
+          "lat": 19.59755,
+          "lng": 110.936481
         }
       }
     }
