@@ -2,7 +2,7 @@
   "$comment": "Launch Library 2（The Space Devs）の打ち上げ予定から scripts/fetch-launches.mjs が作る。手で編集しない。宇宙機関の公式の発表ではない（画面では「参考」の印を付ける）",
   "source": "https://thespacedevs.com/llapi",
   "source_label": "Launch Library 2（The Space Devs）",
-  "fetched_at": "2026-12-21T05:40:44.057Z",
+  "fetched_at": "2026-12-21T15:21:19.768Z",
   "days_ahead": 45,
   "launches": [
     {
@@ -46,13 +46,13 @@
     },
     {
       "id": "82873f6f-dc68-46bd-a3cb-456a3871ed27",
-      "net": "2026-12-21T21:00:00.000Z",
-      "precision": "min",
+      "net": "2026-12-21T21:01:35.000Z",
+      "precision": "sec",
       "window_end": "2026-12-21T22:15:00.000Z",
       "status": "go",
       "status_label": "Go",
       "status_ja": "日時が確かめられている",
-      "updated": "2026-12-20T22:10:21Z",
+      "updated": "2026-12-21T14:57:19Z",
       "rocket": {
         "name": "Starship",
         "full_name": "Starship V3"

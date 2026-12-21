@@ -4,15 +4,15 @@
   "norad_id": 29479,
   "name": "HINODE (SOLAR-B)",
   "format": "omm",
-  "epoch": "2026-12-20T18:52:06.054Z",
+  "epoch": "2026-12-20T18:52:06.055Z",
   "source": "https://celestrak.org/NORAD/elements/gp.php?CATNR=29479&FORMAT=JSON",
-  "fetched_at": "2026-12-21T05:40:37.592Z",
+  "fetched_at": "2026-12-21T15:21:14.899Z",
   "omm": {
     "OBJECT_NAME": "HINODE (SOLAR-B)",
     "OBJECT_ID": "2006-041A",
-    "EPOCH": "2026-12-20T18:52:06.054816",
+    "EPOCH": "2026-12-20T18:52:06.055680",
     "MEAN_MOTION": 14.68808548,
-    "ECCENTRICITY": 0.0018488,
+    "ECCENTRICITY": 0.00184878,
     "INCLINATION": 98.0481,
     "RA_OF_ASC_NODE": 8.1477,
     "ARG_OF_PERICENTER": 58.2172,
@@ -22,7 +22,7 @@
     "NORAD_CAT_ID": 29479,
     "ELEMENT_SET_NO": 999,
     "REV_AT_EPOCH": 8226,
-    "BSTAR": 0.000049364,
+    "BSTAR": 0.000049364091,
     "MEAN_MOTION_DOT": 0.0000024,
     "MEAN_MOTION_DDOT": 0
   }
