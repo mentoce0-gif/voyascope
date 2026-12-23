@@ -2,48 +2,9 @@
   "$comment": "Launch Library 2（The Space Devs）の打ち上げ予定から scripts/fetch-launches.mjs が作る。手で編集しない。宇宙機関の公式の発表ではない（画面では「参考」の印を付ける）",
   "source": "https://thespacedevs.com/llapi",
   "source_label": "Launch Library 2（The Space Devs）",
-  "fetched_at": "2026-12-22T23:06:45.995Z",
+  "fetched_at": "2026-12-23T06:01:46.321Z",
   "days_ahead": 45,
   "launches": [
-    {
-      "id": "599ba2df-7483-4b2f-a083-2b5ddc06e069",
-      "net": "2026-12-23T04:45:00.000Z",
-      "precision": "min",
-      "window_end": null,
-      "status": "go",
-      "status_label": "Go",
-      "status_ja": "日時が確かめられている",
-      "updated": "2026-12-22T21:04:50Z",
-      "rocket": {
-        "name": "Electron",
-        "full_name": "Electron"
-      },
-      "provider": {
-        "name": "Rocket Lab",
-        "ja": "ロケットラボ"
-      },
-      "mission": {
-        "name": "LOX'd & Loaded (LOXSAT 1)",
-        "placeholder": false,
-        "type": "Technology",
-        "type_ja": "技術の試験",
-        "orbit": "Low Earth Orbit",
-        "orbit_ja": "低軌道"
-      },
-      "site": {
-        "location_id": 10,
-        "name": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
-        "ja": "マヒア半島の発射場",
-        "short": "マヒア",
-        "pad": "Rocket Lab Launch Complex 1B",
-        "country": "NZL",
-        "country_ja": "ニュージーランド",
-        "position": {
-          "lat": -39.262833,
-          "lng": 177.864469
-        }
-      }
-    },
     {
       "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
       "net": "2026-12-23T20:02:00.000Z",
@@ -470,6 +431,45 @@
         "position": {
           "lat": 28.58341025,
           "lng": -80.58303644
+        }
+      }
+    },
+    {
+      "id": "7149bbf6-bf27-4115-bb19-8c7c7b93fad9",
+      "net": "2027-01-22T06:00:00.000Z",
+      "precision": "min",
+      "window_end": "2027-01-22T06:20:00.000Z",
+      "status": "go",
+      "status_label": "Go",
+      "status_ja": "日時が確かめられている",
+      "updated": "2026-11-24T11:40:25Z",
+      "rocket": {
+        "name": "KAIROS",
+        "full_name": "Kii-based Advanced & Instant ROcket System"
+      },
+      "provider": {
+        "name": "Space One",
+        "ja": null
+      },
+      "mission": {
+        "name": "JSDF SDA Demonstration satellite",
+        "placeholder": false,
+        "type": "Space Situational Awareness",
+        "type_ja": null,
+        "orbit": "Sun-Synchronous Orbit",
+        "orbit_ja": "太陽同期軌道"
+      },
+      "site": {
+        "location_id": 166,
+        "name": "Spaceport Kii, Japan",
+        "ja": "スペースポート紀伊",
+        "short": "串本",
+        "pad": "Space One Launch Pad",
+        "country": "JPN",
+        "country_ja": "日本",
+        "position": {
+          "lat": 33.544224,
+          "lng": 135.889502
         }
       }
     }
