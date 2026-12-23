@@ -2,18 +2,18 @@
   "$comment": "Launch Library 2（The Space Devs）の打ち上げ予定から scripts/fetch-launches.mjs が作る。手で編集しない。宇宙機関の公式の発表ではない（画面では「参考」の印を付ける）",
   "source": "https://thespacedevs.com/llapi",
   "source_label": "Launch Library 2（The Space Devs）",
-  "fetched_at": "2026-12-23T13:49:04.924Z",
+  "fetched_at": "2026-12-23T22:56:32.420Z",
   "days_ahead": 45,
   "launches": [
     {
       "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
-      "net": "2026-12-23T20:02:00.000Z",
-      "precision": "min",
+      "net": "2026-12-23T23:08:47.000Z",
+      "precision": "sec",
       "window_end": "2026-12-24T00:02:00.000Z",
       "status": "go",
       "status_label": "Go",
       "status_ja": "日時が確かめられている",
-      "updated": "2026-12-22T15:42:26Z",
+      "updated": "2026-12-23T22:43:16Z",
       "rocket": {
         "name": "Falcon 9",
         "full_name": "Falcon 9 Block 5"
@@ -84,45 +84,6 @@
       }
     },
     {
-      "id": "5aa3575e-f3ff-48ec-969f-e7e4c669f866",
-      "net": "2026-12-26T05:15:00.000Z",
-      "precision": "hour",
-      "window_end": "2026-12-26T15:00:00.000Z",
-      "status": "tbc",
-      "status_label": "TBC",
-      "status_ja": "日付はほぼ決まり、公式の確認を待っている",
-      "updated": "2026-12-22T03:01:44Z",
-      "rocket": {
-        "name": "Electron",
-        "full_name": "Electron"
-      },
-      "provider": {
-        "name": "Rocket Lab",
-        "ja": "ロケットラボ"
-      },
-      "mission": {
-        "name": "BlackSky Gen-3 7",
-        "placeholder": false,
-        "type": "Earth Science",
-        "type_ja": "地球観測",
-        "orbit": "Low Earth Orbit",
-        "orbit_ja": "低軌道"
-      },
-      "site": {
-        "location_id": 10,
-        "name": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
-        "ja": "マヒア半島の発射場",
-        "short": "マヒア",
-        "pad": "Unknown Pad",
-        "country": "NZL",
-        "country_ja": "ニュージーランド",
-        "position": {
-          "lat": -39.260881,
-          "lng": 177.865826
-        }
-      }
-    },
-    {
       "id": "517a5db1-26e7-499c-9b1b-67a81d88e7bd",
       "net": "2026-12-26T11:40:00.000Z",
       "precision": "hour",
@@ -158,6 +119,45 @@
         "position": {
           "lat": 40.960482,
           "lng": 100.298059
+        }
+      }
+    },
+    {
+      "id": "5aa3575e-f3ff-48ec-969f-e7e4c669f866",
+      "net": "2026-12-26T12:45:00.000Z",
+      "precision": "hour",
+      "window_end": "2026-12-26T15:00:00.000Z",
+      "status": "go",
+      "status_label": "Go",
+      "status_ja": "日時が確かめられている",
+      "updated": "2026-12-23T19:57:00Z",
+      "rocket": {
+        "name": "Electron",
+        "full_name": "Electron"
+      },
+      "provider": {
+        "name": "Rocket Lab",
+        "ja": "ロケットラボ"
+      },
+      "mission": {
+        "name": "BlackSky Gen-3 7",
+        "placeholder": false,
+        "type": "Earth Science",
+        "type_ja": "地球観測",
+        "orbit": "Low Earth Orbit",
+        "orbit_ja": "低軌道"
+      },
+      "site": {
+        "location_id": 10,
+        "name": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
+        "ja": "マヒア半島の発射場",
+        "short": "マヒア",
+        "pad": "Unknown Pad",
+        "country": "NZL",
+        "country_ja": "ニュージーランド",
+        "position": {
+          "lat": -39.260881,
+          "lng": 177.865826
         }
       }
     },
@@ -240,41 +240,41 @@
       }
     },
     {
-      "id": "2827cda3-4066-4607-a3f5-2baac564cafd",
-      "net": "2026-12-28T20:00:00.000Z",
-      "precision": "hour",
-      "window_end": "2026-12-28T23:00:00.000Z",
-      "status": "tbc",
-      "status_label": "TBC",
-      "status_ja": "日付はほぼ決まり、公式の確認を待っている",
-      "updated": "2026-12-17T19:07:02Z",
+      "id": "912a8aee-8fc2-47b4-81a5-040fa0e0a36f",
+      "net": "2026-12-28T09:44:25.000Z",
+      "precision": "sec",
+      "window_end": null,
+      "status": "go",
+      "status_label": "Go",
+      "status_ja": "日時が確かめられている",
+      "updated": "2026-12-23T15:41:27Z",
       "rocket": {
-        "name": "Long March 12",
-        "full_name": "Long March 12"
+        "name": "Vega-C",
+        "full_name": "Vega-C"
       },
       "provider": {
-        "name": "China Aerospace Science and Technology Corporation",
-        "ja": "中国航天科技集団（CASC）"
+        "name": "Avio S.p.A",
+        "ja": null
       },
       "mission": {
-        "name": "SatNet LEO Group TBD?",
+        "name": "IRIDE 1",
         "placeholder": false,
-        "type": "Communications",
-        "type_ja": "通信",
+        "type": "Earth Science",
+        "type_ja": "地球観測",
         "orbit": "Low Earth Orbit",
         "orbit_ja": "低軌道"
       },
       "site": {
-        "location_id": 8,
-        "name": "Wenchang Space Launch Site, People's Republic of China",
-        "ja": "文昌宇宙発射場",
-        "short": "文昌",
-        "pad": "Commercial LC-2",
-        "country": "CHN",
-        "country_ja": "中国",
+        "location_id": 13,
+        "name": "Guiana Space Centre, French Guiana",
+        "ja": "ギアナ宇宙センター",
+        "short": "ギアナ",
+        "pad": "Ariane Launch Area 1 (ELV)",
+        "country": "GUF",
+        "country_ja": "フランス領ギアナ",
         "position": {
-          "lat": 19.59755,
-          "lng": 110.936481
+          "lat": 5.236,
+          "lng": -52.775
         }
       }
     },
@@ -396,6 +396,45 @@
       }
     },
     {
+      "id": "2827cda3-4066-4607-a3f5-2baac564cafd",
+      "net": "2027-01-16T14:00:00.000Z",
+      "precision": "hour",
+      "window_end": "2027-01-16T18:00:00.000Z",
+      "status": "tbc",
+      "status_label": "TBC",
+      "status_ja": "日付はほぼ決まり、公式の確認を待っている",
+      "updated": "2026-12-23T14:29:54Z",
+      "rocket": {
+        "name": "Long March 12",
+        "full_name": "Long March 12"
+      },
+      "provider": {
+        "name": "China Aerospace Science and Technology Corporation",
+        "ja": "中国航天科技集団（CASC）"
+      },
+      "mission": {
+        "name": "SatNet LEO Group TBD?",
+        "placeholder": false,
+        "type": "Communications",
+        "type_ja": "通信",
+        "orbit": "Low Earth Orbit",
+        "orbit_ja": "低軌道"
+      },
+      "site": {
+        "location_id": 8,
+        "name": "Wenchang Space Launch Site, People's Republic of China",
+        "ja": "文昌宇宙発射場",
+        "short": "文昌",
+        "pad": "Commercial LC-2",
+        "country": "CHN",
+        "country_ja": "中国",
+        "position": {
+          "lat": 19.59755,
+          "lng": 110.936481
+        }
+      }
+    },
+    {
       "id": "07e945c1-2ec6-4d29-a500-1afbe920440f",
       "net": "2027-01-19T19:35:00.000Z",
       "precision": "min",
@@ -431,45 +470,6 @@
         "position": {
           "lat": 28.58341025,
           "lng": -80.58303644
-        }
-      }
-    },
-    {
-      "id": "7149bbf6-bf27-4115-bb19-8c7c7b93fad9",
-      "net": "2027-01-22T06:00:00.000Z",
-      "precision": "min",
-      "window_end": "2027-01-22T06:20:00.000Z",
-      "status": "go",
-      "status_label": "Go",
-      "status_ja": "日時が確かめられている",
-      "updated": "2026-11-24T11:40:25Z",
-      "rocket": {
-        "name": "KAIROS",
-        "full_name": "Kii-based Advanced & Instant ROcket System"
-      },
-      "provider": {
-        "name": "Space One",
-        "ja": null
-      },
-      "mission": {
-        "name": "JSDF SDA Demonstration satellite",
-        "placeholder": false,
-        "type": "Space Situational Awareness",
-        "type_ja": null,
-        "orbit": "Sun-Synchronous Orbit",
-        "orbit_ja": "太陽同期軌道"
-      },
-      "site": {
-        "location_id": 166,
-        "name": "Spaceport Kii, Japan",
-        "ja": "スペースポート紀伊",
-        "short": "串本",
-        "pad": "Space One Launch Pad",
-        "country": "JPN",
-        "country_ja": "日本",
-        "position": {
-          "lat": 33.544224,
-          "lng": 135.889502
         }
       }
     }
