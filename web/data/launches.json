@@ -2,48 +2,9 @@
   "$comment": "Launch Library 2（The Space Devs）の打ち上げ予定から scripts/fetch-launches.mjs が作る。手で編集しない。宇宙機関の公式の発表ではない（画面では「参考」の印を付ける）",
   "source": "https://thespacedevs.com/llapi",
   "source_label": "Launch Library 2（The Space Devs）",
-  "fetched_at": "2026-12-24T13:53:03.580Z",
+  "fetched_at": "2026-12-24T22:55:00.051Z",
   "days_ahead": 45,
   "launches": [
-    {
-      "id": "113d7d42-1e9d-4431-87a7-ccdf61580f4e",
-      "net": "2026-12-24T14:25:00.000Z",
-      "precision": "hour",
-      "window_end": "2026-12-24T14:46:00.000Z",
-      "status": "go",
-      "status_label": "Go",
-      "status_ja": "日時が確かめられている",
-      "updated": "2026-12-17T19:06:47Z",
-      "rocket": {
-        "name": "Long March 2C",
-        "full_name": "Long March 2C"
-      },
-      "provider": {
-        "name": "China Aerospace Science and Technology Corporation",
-        "ja": "中国航天科技集団（CASC）"
-      },
-      "mission": {
-        "name": "積み荷は非公表",
-        "placeholder": true,
-        "type": null,
-        "type_ja": null,
-        "orbit": null,
-        "orbit_ja": null
-      },
-      "site": {
-        "location_id": 16,
-        "name": "Xichang Satellite Launch Center, People's Republic of China",
-        "ja": "西昌衛星発射センター",
-        "short": "西昌",
-        "pad": "Launch Complex 3 (LC-3/LA-1)",
-        "country": "CHN",
-        "country_ja": "中国",
-        "position": {
-          "lat": 28.247059,
-          "lng": 102.029008
-        }
-      }
-    },
     {
       "id": "517a5db1-26e7-499c-9b1b-67a81d88e7bd",
       "net": "2026-12-26T11:40:00.000Z",
@@ -80,45 +41,6 @@
         "position": {
           "lat": 40.960482,
           "lng": 100.298059
-        }
-      }
-    },
-    {
-      "id": "5aa3575e-f3ff-48ec-969f-e7e4c669f866",
-      "net": "2026-12-26T12:45:00.000Z",
-      "precision": "hour",
-      "window_end": "2026-12-26T15:00:00.000Z",
-      "status": "go",
-      "status_label": "Go",
-      "status_ja": "日時が確かめられている",
-      "updated": "2026-12-23T19:57:00Z",
-      "rocket": {
-        "name": "Electron",
-        "full_name": "Electron"
-      },
-      "provider": {
-        "name": "Rocket Lab",
-        "ja": "ロケットラボ"
-      },
-      "mission": {
-        "name": "BlackSky Gen-3 7",
-        "placeholder": false,
-        "type": "Earth Science",
-        "type_ja": "地球観測",
-        "orbit": "Low Earth Orbit",
-        "orbit_ja": "低軌道"
-      },
-      "site": {
-        "location_id": 10,
-        "name": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
-        "ja": "マヒア半島の発射場",
-        "short": "マヒア",
-        "pad": "Unknown Pad",
-        "country": "NZL",
-        "country_ja": "ニュージーランド",
-        "position": {
-          "lat": -39.260881,
-          "lng": 177.865826
         }
       }
     },
@@ -201,41 +123,41 @@
       }
     },
     {
-      "id": "0825dab9-0f0f-4855-818e-3e88038d5799",
-      "net": "2026-12-28T01:48:00.000Z",
-      "precision": "min",
-      "window_end": "2026-12-28T05:48:00.000Z",
+      "id": "5aa3575e-f3ff-48ec-969f-e7e4c669f866",
+      "net": "2026-12-27T12:15:00.000Z",
+      "precision": "hour",
+      "window_end": "2026-12-27T15:00:00.000Z",
       "status": "go",
       "status_label": "Go",
       "status_ja": "日時が確かめられている",
-      "updated": "2026-12-19T23:48:02Z",
+      "updated": "2026-12-24T19:25:57Z",
       "rocket": {
-        "name": "Falcon 9",
-        "full_name": "Falcon 9 Block 5"
+        "name": "Electron",
+        "full_name": "Electron"
       },
       "provider": {
-        "name": "SpaceX",
-        "ja": "スペースX"
+        "name": "Rocket Lab",
+        "ja": "ロケットラボ"
       },
       "mission": {
-        "name": "USSF-494",
+        "name": "BlackSky Gen-3 7",
         "placeholder": false,
-        "type": "Government/Top Secret",
-        "type_ja": "政府（内容は非公開）",
+        "type": "Earth Science",
+        "type_ja": "地球観測",
         "orbit": "Low Earth Orbit",
         "orbit_ja": "低軌道"
       },
       "site": {
-        "location_id": 11,
-        "name": "Vandenberg SFB, CA, USA",
-        "ja": "ヴァンデンバーグ宇宙軍基地",
-        "short": "ヴァンデンバーグ",
-        "pad": "Space Launch Complex 4E",
-        "country": "USA",
-        "country_ja": "アメリカ",
+        "location_id": 10,
+        "name": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
+        "ja": "マヒア半島の発射場",
+        "short": "マヒア",
+        "pad": "Unknown Pad",
+        "country": "NZL",
+        "country_ja": "ニュージーランド",
         "position": {
-          "lat": 34.632,
-          "lng": -120.611
+          "lat": -39.260881,
+          "lng": 177.865826
         }
       }
     },
@@ -279,14 +201,14 @@
       }
     },
     {
-      "id": "935c53f8-218c-425f-9644-6d083e9aa2fc",
-      "net": "2026-12-30T18:21:00.000Z",
+      "id": "0825dab9-0f0f-4855-818e-3e88038d5799",
+      "net": "2026-12-30T01:20:00.000Z",
       "precision": "min",
-      "window_end": "2026-12-30T22:21:00.000Z",
+      "window_end": "2026-12-30T05:20:00.000Z",
       "status": "go",
       "status_label": "Go",
       "status_ja": "日時が確かめられている",
-      "updated": "2026-12-20T17:22:33Z",
+      "updated": "2026-12-24T18:00:10Z",
       "rocket": {
         "name": "Falcon 9",
         "full_name": "Falcon 9 Block 5"
@@ -296,10 +218,10 @@
         "ja": "スペースX"
       },
       "mission": {
-        "name": "Starlink Group 15-19",
+        "name": "USSF-494",
         "placeholder": false,
-        "type": "Communications",
-        "type_ja": "通信",
+        "type": "Government/Top Secret",
+        "type_ja": "政府（内容は非公開）",
         "orbit": "Low Earth Orbit",
         "orbit_ja": "低軌道"
       },
@@ -318,14 +240,14 @@
       }
     },
     {
-      "id": "56ca6058-7ccc-4ec0-b1b0-fb49f3bfee49",
-      "net": "2027-01-03T08:50:00.000Z",
+      "id": "935c53f8-218c-425f-9644-6d083e9aa2fc",
+      "net": "2027-01-02T17:38:00.000Z",
       "precision": "min",
-      "window_end": "2027-01-03T12:50:00.000Z",
-      "status": "tbc",
-      "status_label": "TBC",
-      "status_ja": "日付はほぼ決まり、公式の確認を待っている",
-      "updated": "2026-12-18T14:49:18Z",
+      "window_end": "2027-01-02T21:38:00.000Z",
+      "status": "go",
+      "status_label": "Go",
+      "status_ja": "日時が確かめられている",
+      "updated": "2026-12-24T18:02:26Z",
       "rocket": {
         "name": "Falcon 9",
         "full_name": "Falcon 9 Block 5"
@@ -335,10 +257,10 @@
         "ja": "スペースX"
       },
       "mission": {
-        "name": "NROL-195",
+        "name": "Starlink Group 15-19",
         "placeholder": false,
-        "type": "Government/Top Secret",
-        "type_ja": "政府（内容は非公開）",
+        "type": "Communications",
+        "type_ja": "通信",
         "orbit": "Low Earth Orbit",
         "orbit_ja": "低軌道"
       },
@@ -470,6 +392,84 @@
         "position": {
           "lat": 28.58341025,
           "lng": -80.58303644
+        }
+      }
+    },
+    {
+      "id": "7149bbf6-bf27-4115-bb19-8c7c7b93fad9",
+      "net": "2027-01-22T06:00:00.000Z",
+      "precision": "min",
+      "window_end": "2027-01-22T06:20:00.000Z",
+      "status": "go",
+      "status_label": "Go",
+      "status_ja": "日時が確かめられている",
+      "updated": "2026-11-24T11:40:25Z",
+      "rocket": {
+        "name": "KAIROS",
+        "full_name": "Kii-based Advanced & Instant ROcket System"
+      },
+      "provider": {
+        "name": "Space One",
+        "ja": null
+      },
+      "mission": {
+        "name": "JSDF SDA Demonstration satellite",
+        "placeholder": false,
+        "type": "Space Situational Awareness",
+        "type_ja": null,
+        "orbit": "Sun-Synchronous Orbit",
+        "orbit_ja": "太陽同期軌道"
+      },
+      "site": {
+        "location_id": 166,
+        "name": "Spaceport Kii, Japan",
+        "ja": "スペースポート紀伊",
+        "short": "串本",
+        "pad": "Space One Launch Pad",
+        "country": "JPN",
+        "country_ja": "日本",
+        "position": {
+          "lat": 33.544224,
+          "lng": 135.889502
+        }
+      }
+    },
+    {
+      "id": "cb0c27fd-496c-4f74-aa04-9c0e5af33e3c",
+      "net": "2027-02-01T03:30:00.000Z",
+      "precision": "min",
+      "window_end": "2027-02-01T08:00:00.000Z",
+      "status": "go",
+      "status_label": "Go",
+      "status_ja": "日時が確かめられている",
+      "updated": "2026-12-01T02:18:10Z",
+      "rocket": {
+        "name": "Epsilon S",
+        "full_name": "Epsilon S"
+      },
+      "provider": {
+        "name": "Japan Aerospace Exploration Agency",
+        "ja": "宇宙航空研究開発機構（JAXA）"
+      },
+      "mission": {
+        "name": "Demo Flight",
+        "placeholder": false,
+        "type": "Test Flight",
+        "type_ja": "試験飛行",
+        "orbit": "Sun-Synchronous Orbit",
+        "orbit_ja": "太陽同期軌道"
+      },
+      "site": {
+        "location_id": 24,
+        "name": "Uchinoura Space Center, Japan",
+        "ja": "内之浦宇宙空間観測所",
+        "short": "内之浦",
+        "pad": "Mu Center",
+        "country": "JPN",
+        "country_ja": "日本",
+        "position": {
+          "lat": 31.2509794,
+          "lng": 131.0821319
         }
       }
     }
