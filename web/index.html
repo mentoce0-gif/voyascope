@@ -80,13 +80,14 @@
 
     <!-- 部屋の切り替え（PC）。いまある部屋だけを出す（2026-10-04 オーナー：イメージ図の A 案）。
          「これから行く」は、打ち上げ予定のみの表示（射場のピン）と一覧の「予定」。
-         うしろのリンクは別のページへ。並びは≡の行き先シートと同じ（遠くの旅 → 読む・眺める。アルテミス2号は 2026-12-21） -->
+         うしろのリンクは別のページへ。並びは≡の行き先シートと同じ（遠くの旅 → 読む・眺める。アルテミス2号は 2026-12-21）。
+         流星を眺めるは、帯を細くするため字を「流星」に（読み上げは「流星を眺める」。2026-12-25 オーナー） -->
     <nav id="room-nav" class="room-nav" aria-label="部屋">
       <button type="button" data-room="earth" aria-current="true">地球のまわり</button>
       <button type="button" data-room="far">遠くを見る</button>
       <button type="button" data-room="launch">これから行く</button>
       <a class="room-link moon-link" href="tour/artemis2/">アルテミス2号</a>
-      <a class="room-link meteor-link" href="meteors/">流星を眺める</a>
+      <a class="room-link meteor-link" href="meteors/" aria-label="流星を眺める">流星</a>
       <a class="room-link" href="missions/">SpaceTips</a>
     </nav>
 
