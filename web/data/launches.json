@@ -2,7 +2,7 @@
   "$comment": "Launch Library 2（The Space Devs）の打ち上げ予定から scripts/fetch-launches.mjs が作る。手で編集しない。宇宙機関の公式の発表ではない（画面では「参考」の印を付ける）",
   "source": "https://thespacedevs.com/llapi",
   "source_label": "Launch Library 2（The Space Devs）",
-  "fetched_at": "2026-12-25T13:46:39.406Z",
+  "fetched_at": "2026-12-25T22:55:15.806Z",
   "days_ahead": 45,
   "launches": [
     {
@@ -46,13 +46,13 @@
     },
     {
       "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
-      "net": "2026-12-26T19:18:00.000Z",
-      "precision": "min",
+      "net": "2026-12-26T20:00:00.000Z",
+      "precision": "sec",
       "window_end": "2026-12-26T23:18:00.000Z",
       "status": "go",
       "status_label": "Go",
       "status_ja": "日時が確かめられている",
-      "updated": "2026-12-25T06:50:18Z",
+      "updated": "2026-12-25T20:56:31Z",
       "rocket": {
         "name": "Falcon 9",
         "full_name": "Falcon 9 Block 5"
