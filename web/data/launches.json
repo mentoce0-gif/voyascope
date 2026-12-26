@@ -2,48 +2,9 @@
   "$comment": "Launch Library 2（The Space Devs）の打ち上げ予定から scripts/fetch-launches.mjs が作る。手で編集しない。宇宙機関の公式の発表ではない（画面では「参考」の印を付ける）",
   "source": "https://thespacedevs.com/llapi",
   "source_label": "Launch Library 2（The Space Devs）",
-  "fetched_at": "2026-12-26T05:53:28.274Z",
+  "fetched_at": "2026-12-26T13:03:11.808Z",
   "days_ahead": 45,
   "launches": [
-    {
-      "id": "517a5db1-26e7-499c-9b1b-67a81d88e7bd",
-      "net": "2026-12-26T11:40:00.000Z",
-      "precision": "hour",
-      "window_end": "2026-12-26T11:54:00.000Z",
-      "status": "go",
-      "status_label": "Go",
-      "status_ja": "日時が確かめられている",
-      "updated": "2026-12-19T10:26:05Z",
-      "rocket": {
-        "name": "Long March 4B",
-        "full_name": "Long March 4B"
-      },
-      "provider": {
-        "name": "China Aerospace Science and Technology Corporation",
-        "ja": "中国航天科技集団（CASC）"
-      },
-      "mission": {
-        "name": "積み荷は非公表",
-        "placeholder": true,
-        "type": null,
-        "type_ja": null,
-        "orbit": null,
-        "orbit_ja": null
-      },
-      "site": {
-        "location_id": 17,
-        "name": "Jiuquan Satellite Launch Center, People's Republic of China",
-        "ja": "酒泉衛星発射センター",
-        "short": "酒泉",
-        "pad": "Launch Area 94 (SLS-2 / 603)",
-        "country": "CHN",
-        "country_ja": "中国",
-        "position": {
-          "lat": 40.960482,
-          "lng": 100.298059
-        }
-      }
-    },
     {
       "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
       "net": "2026-12-26T20:00:00.000Z",
