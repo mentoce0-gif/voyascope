@@ -2,7 +2,7 @@
   "$comment": "Launch Library 2（The Space Devs）の打ち上げ予定から scripts/fetch-launches.mjs が作る。手で編集しない。宇宙機関の公式の発表ではない（画面では「参考」の印を付ける）",
   "source": "https://thespacedevs.com/llapi",
   "source_label": "Launch Library 2（The Space Devs）",
-  "fetched_at": "2026-12-27T13:16:59.506Z",
+  "fetched_at": "2026-12-27T22:16:23.106Z",
   "days_ahead": 45,
   "launches": [
     {
@@ -13,7 +13,7 @@
       "status": "go",
       "status_label": "Go",
       "status_ja": "日時が確かめられている",
-      "updated": "2026-12-27T01:16:21Z",
+      "updated": "2026-12-27T14:56:15Z",
       "rocket": {
         "name": "Vega-C",
         "full_name": "Vega-C"
