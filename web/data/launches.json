@@ -2,48 +2,9 @@
   "$comment": "Launch Library 2（The Space Devs）の打ち上げ予定から scripts/fetch-launches.mjs が作る。手で編集しない。宇宙機関の公式の発表ではない（画面では「参考」の印を付ける）",
   "source": "https://thespacedevs.com/llapi",
   "source_label": "Launch Library 2（The Space Devs）",
-  "fetched_at": "2026-12-27T05:45:19.577Z",
+  "fetched_at": "2026-12-27T13:16:59.506Z",
   "days_ahead": 45,
   "launches": [
-    {
-      "id": "5aa3575e-f3ff-48ec-969f-e7e4c669f866",
-      "net": "2026-12-27T12:15:00.000Z",
-      "precision": "hour",
-      "window_end": "2026-12-27T15:00:00.000Z",
-      "status": "go",
-      "status_label": "Go",
-      "status_ja": "日時が確かめられている",
-      "updated": "2026-12-24T19:25:57Z",
-      "rocket": {
-        "name": "Electron",
-        "full_name": "Electron"
-      },
-      "provider": {
-        "name": "Rocket Lab",
-        "ja": "ロケットラボ"
-      },
-      "mission": {
-        "name": "BlackSky Gen-3 7",
-        "placeholder": false,
-        "type": "Earth Science",
-        "type_ja": "地球観測",
-        "orbit": "Low Earth Orbit",
-        "orbit_ja": "低軌道"
-      },
-      "site": {
-        "location_id": 10,
-        "name": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
-        "ja": "マヒア半島の発射場",
-        "short": "マヒア",
-        "pad": "Unknown Pad",
-        "country": "NZL",
-        "country_ja": "ニュージーランド",
-        "position": {
-          "lat": -39.260881,
-          "lng": 177.865826
-        }
-      }
-    },
     {
       "id": "912a8aee-8fc2-47b4-81a5-040fa0e0a36f",
       "net": "2026-12-28T09:44:25.000Z",
