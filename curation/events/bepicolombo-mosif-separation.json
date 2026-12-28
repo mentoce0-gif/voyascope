@@ -1,35 +1,41 @@
 {
   "id": "bepicolombo-mosif-separation",
-  "kind": "separation",
+  "kind": "milestone",
   "regions": [
     "world"
   ],
   "title": {
-    "ja": "「みお」の日よけ（MOSIF）の切り離し",
-    "en": "MPO jettisons Mio's sunshield (MOSIF)"
+    "ja": "日よけ（MOSIF）が切り離せていないとわかる",
+    "en": "MOSIF sunshield found to be still attached to MPO"
   },
   "summary": {
-    "value": "「みお」と分かれたあと、ESA の MPO が、みおを守ってきた日よけ（MOSIF）を切り離す。MPO はそのあと3か月かけて、水星に近い観測の軌道へ下りる",
-    "source": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/bepicolombo-orbiters-to-separate-on-9-10-december",
-    "as_of": "2026-12-09"
+    "value": "12月16日に、ESA の MPO から、みおを守ってきた日よけ（MOSIF）を切り離す運用をした。成功を示すデータが届いたが、そのあとほかのデータも調べ、まだ付いていると判断した。探査機は安全",
+    "source": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury",
+    "as_of": "2026-12-28"
   },
   "when": {
     "value": {
-      "date": "2026-12-16"
+      "date": "2026-12-18"
     },
     "source": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury",
-    "as_of": "2026-12-09",
-    "note": "ESA の原文「an operation scheduled for 16 December」。時刻は出ていない"
+    "as_of": "2026-12-28",
+    "note": "ESA が判断を知らせた日（18日 10:03 GMT）。切り離しの運用は16日"
+  },
+  "status": {
+    "value": "done",
+    "source": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury",
+    "as_of": "2026-12-28",
+    "note": "原文「the team to conclude that the sunshield is still attached」。続報は遅くとも1月中旬"
   },
   "links": [
     {
-      "label": "ESA 2機が分かれるお知らせ（2026年12月4日・英語）",
-      "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/bepicolombo-orbiters-to-separate-on-9-10-december"
-    },
-    {
       "label": "ESA ベピコロンボ到着の最新情報（英語）",
       "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury"
+    },
+    {
+      "label": "ESA 2機が分かれるお知らせ（2026年12月4日・英語）",
+      "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/bepicolombo-orbiters-to-separate-on-9-10-december"
     }
   ],
-  "updated_at": "2026-12-09"
+  "updated_at": "2026-12-28"
 }

@@ -17,14 +17,14 @@
   },
   "status": {
     "value": "operating",
-    "source": "https://www.isas.jaxa.jp/topics/004720.html",
-    "as_of": "2026-12-10",
-    "note": "水星を回る軌道で「みお」と MPO が分かれた（2026年12月10日 7:47 日本時間）。みおの状態は数日かけて確かめる（JAXA）"
+    "source": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury",
+    "as_of": "2026-12-28",
+    "note": "MPO の日よけ（MOSIF）が、切り離しのあともまだ付いていると ESA が判断し、調べている。探査機は安全。続報は遅くとも2027年1月中旬"
   },
   "location": {
-    "value": "8年の旅のあと、2026年11月22日（日本時間）に水星を回る軌道に入った。いまは水星のまわりを回っている",
-    "source": "https://www.isas.jaxa.jp/topics/004695.html",
-    "as_of": "2026-12-09"
+    "value": "水星を回る軌道にいる。「みお」は2026年12月10日に MPO と分かれ、状態の確認を終えて、観測用のワイヤーアンテナを伸ばす段階に入る",
+    "source": "https://www.jaxa.jp/press/2026/12/20261214-1_j.html",
+    "as_of": "2026-12-28"
   },
   "mission": {
     "value": "JAXA の「みお」と ESA の MPO、2機の探査機を水星のまわりに送り、水星を同時に観測する",
@@ -35,9 +35,9 @@
     "method": "horizons",
     "horizons_id": "-121",
     "supplier": "ESA",
-    "datasheet_quotes": ["Trajectory from ESA."],
+    "datasheet_quotes": ["Trajectory for MPO from ESA."],
     "source": "https://ssd.jpl.nasa.gov/horizons/",
-    "as_of": "2026-10-04"
+    "as_of": "2026-12-28"
   },
   "events": ["bepicolombo-mercury-orbit", "bepicolombo-mio-separation", "bepicolombo-mosif-separation", "bepicolombo-science-start"],
   "official_links": [
@@ -45,7 +45,14 @@
       "label": "ESA「BepiColombo の水星到着」最新情報",
       "url": "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/Latest_updates_BepiColombo_s_arrival_at_Mercury"
     },
-    { "label": "JAXA 水星磁気圏探査機「みお」", "url": "https://mio.isas.jaxa.jp/mission/" }
+    {
+      "label": "JAXA「みお」の分離結果（2026年12月14日）",
+      "url": "https://www.jaxa.jp/press/2026/12/20261214-1_j.html"
+    },
+    {
+      "label": "JAXA 水星磁気圏探査機「みお」",
+      "url": "https://mio.isas.jaxa.jp/mission/"
+    }
   ],
-  "updated_at": "2026-12-10"
+  "updated_at": "2026-12-28"
 }

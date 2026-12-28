@@ -59,9 +59,9 @@
         "en": "MPO and Mio separate"
       },
       "summary": {
-        "value": "水星を回る軌道で、「みお」が MPO から分かれた。みおからの電波を受け取れたことを確かめた。みおの状態は、これから数日かけて確かめる",
-        "source": "https://www.isas.jaxa.jp/topics/004720.html",
-        "as_of": "2026-12-10"
+        "value": "水星を回る軌道で、「みお」が MPO から分かれ、予定した軌道に入った。そのあと数日かけて、大きなアンテナ（ハイゲインアンテナ）での通信と、みおの状態を確かめた",
+        "source": "https://www.jaxa.jp/press/2026/12/20261214-1_j.html",
+        "as_of": "2026-12-28"
       },
       "when": {
         "value": {
@@ -79,8 +79,8 @@
       },
       "links": [
         {
-          "label": "JAXA 宇宙科学研究所「分離成功」（2026年12月10日）",
-          "url": "https://www.isas.jaxa.jp/topics/004720.html"
+          "label": "JAXA「みお」の分離結果（2026年12月14日）",
+          "url": "https://www.jaxa.jp/press/2026/12/20261214-1_j.html"
         },
         {
           "label": "JAXA「みお」分離運用ライブ中継（YouTube）",
@@ -91,42 +91,48 @@
           "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury"
         }
       ],
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-28"
     },
     {
       "id": "bepicolombo-mosif-separation",
-      "kind": "separation",
+      "kind": "milestone",
       "regions": [
         "world"
       ],
       "title": {
-        "ja": "「みお」の日よけ（MOSIF）の切り離し",
-        "en": "MPO jettisons Mio's sunshield (MOSIF)"
+        "ja": "日よけ（MOSIF）が切り離せていないとわかる",
+        "en": "MOSIF sunshield found to be still attached to MPO"
       },
       "summary": {
-        "value": "「みお」と分かれたあと、ESA の MPO が、みおを守ってきた日よけ（MOSIF）を切り離す。MPO はそのあと3か月かけて、水星に近い観測の軌道へ下りる",
-        "source": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/bepicolombo-orbiters-to-separate-on-9-10-december",
-        "as_of": "2026-12-09"
+        "value": "12月16日に、ESA の MPO から、みおを守ってきた日よけ（MOSIF）を切り離す運用をした。成功を示すデータが届いたが、そのあとほかのデータも調べ、まだ付いていると判断した。探査機は安全",
+        "source": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury",
+        "as_of": "2026-12-28"
       },
       "when": {
         "value": {
-          "date": "2026-12-16"
+          "date": "2026-12-18"
         },
         "source": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury",
-        "as_of": "2026-12-09",
-        "note": "ESA の原文「an operation scheduled for 16 December」。時刻は出ていない"
+        "as_of": "2026-12-28",
+        "note": "ESA が判断を知らせた日（18日 10:03 GMT）。切り離しの運用は16日"
+      },
+      "status": {
+        "value": "done",
+        "source": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury",
+        "as_of": "2026-12-28",
+        "note": "原文「the team to conclude that the sunshield is still attached」。続報は遅くとも1月中旬"
       },
       "links": [
         {
-          "label": "ESA 2機が分かれるお知らせ（2026年12月4日・英語）",
-          "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/bepicolombo-orbiters-to-separate-on-9-10-december"
-        },
-        {
           "label": "ESA ベピコロンボ到着の最新情報（英語）",
           "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury"
+        },
+        {
+          "label": "ESA 2機が分かれるお知らせ（2026年12月4日・英語）",
+          "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/bepicolombo-orbiters-to-separate-on-9-10-december"
         }
       ],
-      "updated_at": "2026-12-09"
+      "updated_at": "2026-12-28"
     },
     {
       "id": "bepicolombo-science-start",
@@ -1097,15 +1103,15 @@
         "value": {
           "at": "2026-10-19T19:41:03Z"
         },
-        "source": "https://www.jaxa.jp/press/2026/10/20261018-1_j.html",
-        "as_of": "2026-10-19",
-        "note": "2026-10-18 の打上げ時刻のお知らせで、日時は変わらず"
+        "source": "https://www.jaxa.jp/press/2026/10/20261020-1_j.html",
+        "as_of": "2026-12-28",
+        "note": "JAXA の打上げ結果「2026年10月20日4時41分03秒（日本標準時）」"
       },
       "status": {
         "value": "done",
-        "source": "https://www.youtube.com/watch?v=sZGyK9jfoy4",
-        "as_of": "2026-10-20",
-        "note": "JAXA の打上げライブ中継で、4:41 の打ち上げと 5:52 ごろの MMX の分離を確認（オーナー）"
+        "source": "https://www.jaxa.jp/press/2026/10/20261020-1_j.html",
+        "as_of": "2026-12-28",
+        "note": "JAXA の打上げ結果で、打ち上げの約1時間11分13秒後の MMX の分離を確認"
       },
       "window_end": {
         "value": "2026-11-09",
@@ -1137,19 +1143,19 @@
       },
       "links": [
         {
+          "label": "JAXA 打上げ結果（2026年10月20日）",
+          "url": "https://www.jaxa.jp/press/2026/10/20261020-1_j.html"
+        },
+        {
           "label": "JAXA プレスリリース（MMX の打上げ時刻・10月18日）",
           "url": "https://www.jaxa.jp/press/2026/10/20261018-1_j.html"
         },
         {
           "label": "JAXA 打上げ計画書（PDF）",
           "url": "https://www.jaxa.jp/press/2026/08/files/jaxa20260820-1_01.pdf"
-        },
-        {
-          "label": "MMX プロジェクトサイト",
-          "url": "https://www.mmx.jaxa.jp/"
         }
       ],
-      "updated_at": "2026-10-20",
+      "updated_at": "2026-12-28",
       "greeting": {
         "name": "MMX",
         "until": "2026-10-27"

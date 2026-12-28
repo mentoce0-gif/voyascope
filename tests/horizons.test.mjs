@@ -10,6 +10,8 @@ import { roomItems } from "../web/js/far/room.js";
 
 // 2026-10-04 に取った応答（表は最初の3日だけに縮めたもの）
 const FIX = JSON.parse(readFileSync("tests/fixtures/horizons-2026-10-04.json", "utf8")).probes;
+// 2026-12-28 に取った応答（「みお」と分かれたあとの MPO。説明の文が変わった）
+const BEPI_NOW = JSON.parse(readFileSync("tests/fixtures/horizons-bepicolombo-2026-12-28.json", "utf8"));
 const curation = readdirSync("curation/probes")
   .filter((f) => f.endsWith(".json"))
   .map((f) => JSON.parse(readFileSync(join("curation/probes", f), "utf8")));
@@ -63,7 +65,7 @@ test("応答を読む：形が違えば止める（version・ちがう対象・�
 test("いまのカード：Horizons の探査機は、説明の原文がいまの応答にある（2026-10-04）", () => {
   assert.equal(horizonsCards.length, 7); // 2026-10-21 MMX を足した
   for (const c of horizonsCards) {
-    const fx = FIX[c.id];
+    const fx = c.id === "bepicolombo" ? BEPI_NOW : FIX[c.id];
     assert.ok(fx, `${c.id} の応答の見本がない`);
     assert.equal(fx.command, c.distance.horizons_id, c.id);
     if (fx.quotesOnly) { // 表の形が違う見本：説明の原文と対象だけ

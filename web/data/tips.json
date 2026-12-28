@@ -26,11 +26,11 @@
    "id": "bepicolombo-mosif-separation",
    "card": "bepicolombo",
    "name": "ベピコロンボ（みお）",
-   "title": "「みお」の日よけ（MOSIF）の切り離し",
+   "title": "日よけ（MOSIF）が切り離せていないとわかる",
    "when": {
-    "date": "2026-12-16"
+    "date": "2026-12-18"
    },
-   "status": "scheduled",
+   "status": "done",
    "href": "missions/bepicolombo/"
   },
   {
