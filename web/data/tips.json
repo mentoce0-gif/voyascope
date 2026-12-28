@@ -177,6 +177,17 @@
    "href": "missions/mmx/"
   },
   {
+   "id": "mmx-first-mars-image",
+   "card": "mmx",
+   "name": "火星衛星探査機（MMX）",
+   "title": "MMX が火星を初めてカメラでとらえる",
+   "when": {
+    "at": "2026-11-25T19:16:49Z"
+   },
+   "status": "done",
+   "href": "missions/mmx/"
+  },
+  {
    "id": "voyager-1-one-light-day",
    "card": "voyager-1",
    "name": "ボイジャー1号",
