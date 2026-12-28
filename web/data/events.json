@@ -1084,6 +1084,44 @@
       "updated_at": "2026-10-26"
     },
     {
+      "id": "mmx-first-mars-image",
+      "kind": "milestone",
+      "regions": [
+        "japan"
+      ],
+      "title": {
+        "ja": "MMX が火星を初めてカメラでとらえる",
+        "en": "MMX captures its first image of Mars"
+      },
+      "summary": {
+        "value": "打ち上げのあと初めて、めざす火星を撮影した。JAXA と NHK が共同で開発した 4K カメラで、火星と木星が一緒に写った。このとき火星までは約1億7000万 km、地球からは約960万 km",
+        "source": "https://www.jaxa.jp/press/2026/12/20261216-1_j.html",
+        "as_of": "2026-12-28",
+        "note": "JAXA のお知らせ（2026-12-16）。画像は JAXA のページで見られる"
+      },
+      "when": {
+        "value": {
+          "at": "2026-11-25T19:16:49Z"
+        },
+        "source": "https://www.jaxa.jp/press/2026/12/20261216-1_j.html",
+        "as_of": "2026-12-28",
+        "note": "原文「撮影日時：2026年11月26日（木）4時16分49秒（日本時間）」。公開は12月16日"
+      },
+      "status": {
+        "value": "done",
+        "source": "https://www.jaxa.jp/press/2026/12/20261216-1_j.html",
+        "as_of": "2026-12-28",
+        "note": "原文「MMXが目指す火星を、MMXの打上げ後初めて捉えました」"
+      },
+      "links": [
+        {
+          "label": "JAXA「MMX 搭載スーパーハイビジョンカメラによる撮影画像の公開」（2026年12月16日）",
+          "url": "https://www.jaxa.jp/press/2026/12/20261216-1_j.html"
+        }
+      ],
+      "updated_at": "2026-12-28"
+    },
+    {
       "id": "mmx-launch",
       "kind": "launch",
       "regions": [
