@@ -2,48 +2,9 @@
   "$comment": "Launch Library 2（The Space Devs）の打ち上げ予定から scripts/fetch-launches.mjs が作る。手で編集しない。宇宙機関の公式の発表ではない（画面では「参考」の印を付ける）",
   "source": "https://thespacedevs.com/llapi",
   "source_label": "Launch Library 2（The Space Devs）",
-  "fetched_at": "2026-12-28T06:33:33.560Z",
+  "fetched_at": "2026-12-28T22:28:20.613Z",
   "days_ahead": 45,
   "launches": [
-    {
-      "id": "912a8aee-8fc2-47b4-81a5-040fa0e0a36f",
-      "net": "2026-12-28T09:44:25.000Z",
-      "precision": "sec",
-      "window_end": null,
-      "status": "go",
-      "status_label": "Go",
-      "status_ja": "日時が確かめられている",
-      "updated": "2026-12-27T14:56:15Z",
-      "rocket": {
-        "name": "Vega-C",
-        "full_name": "Vega-C"
-      },
-      "provider": {
-        "name": "Avio S.p.A",
-        "ja": null
-      },
-      "mission": {
-        "name": "IRIDE 1",
-        "placeholder": false,
-        "type": "Earth Science",
-        "type_ja": "地球観測",
-        "orbit": "Low Earth Orbit",
-        "orbit_ja": "低軌道"
-      },
-      "site": {
-        "location_id": 13,
-        "name": "Guiana Space Centre, French Guiana",
-        "ja": "ギアナ宇宙センター",
-        "short": "ギアナ",
-        "pad": "Ariane Launch Area 1 (ELV)",
-        "country": "GUF",
-        "country_ja": "フランス領ギアナ",
-        "position": {
-          "lat": 5.236,
-          "lng": -52.775
-        }
-      }
-    },
     {
       "id": "0825dab9-0f0f-4855-818e-3e88038d5799",
       "net": "2026-12-30T01:20:00.000Z",
