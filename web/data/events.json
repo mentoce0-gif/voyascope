@@ -1342,6 +1342,139 @@
       "updated_at": "2026-10-18"
     },
     {
+      "id": "quadrantids-2027",
+      "kind": "meteor",
+      "regions": [
+        "world"
+      ],
+      "title": {
+        "ja": "しぶんぎ座流星群",
+        "en": "Quadrantids"
+      },
+      "summary": {
+        "value": "1年の最初を飾る、三大流星群のひとつ。名前は、いまは使われていない「壁面四分儀座」から。母天体はまだ確定していないが、小惑星 2003 EH1 が有力とされる",
+        "source": "https://www.nao.ac.jp/astro/basic/quadrantid.html",
+        "as_of": "2026-12-28",
+        "note": "国立天文台「しぶんぎ座流星群」"
+      },
+      "when": {
+        "value": {
+          "date": "2027-01-04"
+        },
+        "source": "https://www.nao.ac.jp/astro/sky/2027/01-topics03.html",
+        "as_of": "2026-12-28",
+        "note": "国立天文台「ほしぞら情報」2027年1月：4日12時頃に極大（日本では昼。見ごろは4日未明）"
+      },
+      "when_label": "極大",
+      "active": {
+        "value": {
+          "from": "2026-12-28",
+          "to": "2027-01-12"
+        },
+        "source": "https://www.nao.ac.jp/astro/basic/major-meteor-shower.html",
+        "as_of": "2026-12-28",
+        "note": "国立天文台の表「流星出現期間」12月28日 - 1月12日（毎年の目安）"
+      },
+      "rate": {
+        "value": "いちばん多いのは4日5時ごろで、空の暗い場所で1時間におよそ15〜20個（東京付近）。月明かりの影響は小さい。年によって数が変わりやすい",
+        "source": "https://www.nao.ac.jp/astro/sky/2027/01-topics03.html",
+        "as_of": "2026-12-28",
+        "note": "国立天文台「しぶんぎ座流星群が極大（2027年1月）」。街明かりの中や極大でない時期には何分の1かに減ることがある"
+      },
+      "radiant": {
+        "value": {
+          "ra": 229.6,
+          "dec": 49.8
+        },
+        "source": "https://www.ta3.sk/IAUC22DB/MDC2022/Roje/pojedynczy_obiekt.php?kodstrumienia=00010",
+        "as_of": "2026-12-28",
+        "note": "IAU 流星データセンター（00010 QUA）。Jenniskens 2023 の値（太陽黄経 283.1° のとき）"
+      },
+      "constellation": {
+        "name": "うしかい座とりゅう座の境",
+        "stars": {
+          "value": [
+            {
+              "name": "アークトゥルス（α）",
+              "ra": 213.9153,
+              "dec": 19.182409,
+              "mag": -0.05
+            },
+            {
+              "name": "イザル（ε）",
+              "ra": 221.246763,
+              "dec": 27.074207,
+              "mag": 2.35
+            },
+            {
+              "name": "ネッカル（β）",
+              "ra": 225.48651,
+              "dec": 40.390567,
+              "mag": 3.49
+            },
+            {
+              "name": "セギヌス（γ）",
+              "ra": 218.019466,
+              "dec": 38.308251,
+              "mag": 3.04
+            },
+            {
+              "name": "トゥバン（α）",
+              "ra": 211.097291,
+              "dec": 64.375851,
+              "mag": 3.67
+            },
+            {
+              "name": "エダシク（ι）",
+              "ra": 231.232396,
+              "dec": 58.966063,
+              "mag": 3.29
+            }
+          ],
+          "source": "https://www.pas.rochester.edu/~emamajek/WGSN/IAU-CSN.txt",
+          "as_of": "2026-12-28",
+          "note": "IAU 恒星名ワーキンググループの星名カタログ（IAU-CSN、J2000）。名前の読みは VOYASCOPE"
+        },
+        "lines": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            5
+          ]
+        ]
+      },
+      "links": [
+        {
+          "label": "国立天文台 しぶんぎ座流星群が極大（2027年1月）",
+          "url": "https://www.nao.ac.jp/astro/sky/2027/01-topics03.html"
+        },
+        {
+          "label": "国立天文台 しぶんぎ座流星群",
+          "url": "https://www.nao.ac.jp/astro/basic/quadrantid.html"
+        },
+        {
+          "label": "国立天文台 主な流星群",
+          "url": "https://www.nao.ac.jp/astro/basic/major-meteor-shower.html"
+        }
+      ],
+      "updated_at": "2026-12-28"
+    },
+    {
       "id": "voyager-1-one-light-day",
       "kind": "milestone",
       "regions": [

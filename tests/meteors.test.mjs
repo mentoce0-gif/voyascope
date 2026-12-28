@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { radiantSky, meteorNight, moonLit, activeMeteors, meteorHtml } from "../web/js/meteors.js";
+import { radiantSky, meteorNight, moonLit, activeMeteors, meteorHtml, radiantRiseIndex, THIN_MOON } from "../web/js/meteors.js";
 
 const D = Math.PI / 180;
 const tokyo = { latitude: 35.69 * D, longitude: 139.69 * D, height: 0 };
@@ -176,4 +176,25 @@ test("今夜の欄：放射点の出典は「IAU 流星データセンター」�
   const card = JSON.parse(readFileSync("curation/events/orionids-2026.json", "utf8"));
   const html = meteorHtml(card, tokyo, "東京", new Date("2026-10-21T12:00:00Z"));
   assert.match(html, /放射点の位置の<span>出典：<a [^>]*>IAU 流星データセンター</);
+});
+
+test("しぶんぎ座流星群：母天体が確定していないので、軌道の図と「彗星」の字を出さない。年をまたいで 1/5 の終わりまで", () => {
+  const card = JSON.parse(readFileSync("curation/events/quadrantids-2027.json", "utf8"));
+  const html = meteorStoryHtml(card, new Date("2027-01-03T12:00:00Z"));
+  assert.doesNotMatch(html, /彗星|①|②|通り道のそばを通ります/);
+  assert.match(html, /うしかい座とりゅう座の境から降ってくるの/);
+  assert.equal(activeMeteors([card], new Date("2026-12-27T14:59:00Z")).length, 0);
+  assert.equal(activeMeteors([card], new Date("2026-12-27T15:00:00Z")).length, 1);
+  assert.equal(activeMeteors([card], new Date("2027-01-05T14:59:00Z")).length, 1);
+  assert.equal(activeMeteors([card], new Date("2027-01-05T15:00:00Z")).length, 0);
+  // 放射点は夜明けに向けて高くなる（国立天文台：いちばん多いのは空が明るくなり始める直前の5時ごろ。アプリの「暗い」は薄明のはじめを含むので6時台まで）
+  const night = meteorNight(card.radiant.value, tokyo, new Date("2027-01-03T12:00:00Z"));
+  const h = (d) => (d.getUTCHours() + 9) % 24;
+  assert.ok([5, 6].includes(h(night.best.date)), night.best.date.toISOString());
+  assert.ok(night.best.rad.el > 40);
+  // 宵に沈んで、夜中にまたのぼる
+  const rise = radiantRiseIndex(night.samples);
+  assert.ok(night.samples[0].rad.el > 0 && rise > 0, "はじめは出ていて、あとでまたのぼる");
+  assert.match(meteorHtml(card, tokyo, "東京", new Date("2027-01-03T12:00:00Z")), /いったん沈み、<strong>\d+:\d\d<\/strong> ごろ<strong>北/);
+  assert.ok(night.moonLit < THIN_MOON, "細い月（見ごろを区切らない）");
 });

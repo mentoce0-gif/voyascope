@@ -105,7 +105,7 @@ function radiantChart(night) {
   };
   const up = night.samples.filter((s) => s.rad.el > 0);
   const hourly = up.filter((s) => new Date(s.date).getUTCMinutes() < 10);
-  const path = up.map((s, i) => `${i ? "L" : "M"}${pt(s.rad).join(" ")}`).join("");
+  const path = up.map((s, i) => `${i && s.date - up[i - 1].date <= STEP ? "L" : "M"}${pt(s.rad).join(" ")}`).join("");
   const dots = hourly
     .map((s) => {
       const [x, y] = pt(s.rad);
@@ -129,7 +129,11 @@ function radiantChart(night) {
   </svg>`;
 }
 
-const moonWord = (lit) => (lit < 0.25 ? "細い（ほとんど邪魔にならない）" : lit < 0.6 ? "半分くらい" : "明るい（暗い流れ星は見えにくい）");
+export const THIN_MOON = 0.25; // これより細い月は、ほとんど邪魔にならないとみなす（目安）
+const moonWord = (lit) => (lit < THIN_MOON ? "細い（ほとんど邪魔にならない）" : lit < 0.6 ? "半分くらい" : "明るい（暗い流れ星は見えにくい）");
+
+// 今夜、放射点が地平線からのぼる番号（なければ −1）。宵に沈んで夜中にまたのぼるときも、のぼるほう
+export const radiantRiseIndex = (samples) => samples.findIndex((s, i) => i > 0 && s.rad.el > 0 && samples[i - 1].rad.el <= 0);
 
 // 放射点が今夜どう動くかを、ことばで
 function radiantWords({ samples, best }) {
@@ -137,6 +141,8 @@ function radiantWords({ samples, best }) {
   const parts = [];
   if (first.rad.el > 0) {
     parts.push(`暗くなる <strong>${hm(first.date)}</strong> ごろ、放射点は<strong>${dir8(first.rad.az)}</strong>の空（高さ約${Math.round(first.rad.el)}°）。`);
+    const again = samples[radiantRiseIndex(samples)];
+    if (again) parts.push(`いったん沈み、<strong>${hm(again.date)}</strong> ごろ<strong>${dir8(again.rad.az)}</strong>の空からまたのぼります。`);
   } else {
     const rise = samples.find((s) => s.rad.el > 0);
     if (!rise) return "今夜の暗いあいだ、放射点は地平線の下にあります。";
@@ -391,6 +397,7 @@ const LABELS = {
   "draconids-2026": { center: { ra: 250, dec: 60 }, left: [1], up: [2, 3, 4, 5], down: [0, 1] }, // ラスタバン・エルタニンは放射点の下に寄せる
   "orionids-2026": { left: [0, 3], up: [0, 1, 2], hide: [5] },
   "leonids-2026": { left: [5], up: [3, 4], hide: [2] }, // アダフェラは放射点のすぐそば（名前は放射点の文字と重なる）
+  "quadrantids-2027": { left: [2, 5], up: [2], down: [5] }, // エダシク・ネッカルは放射点の文字と反対の左へ
   "geminids-2026": { left: [0], hide: [5, 7] }, // プロプス・メクブダは隣の星と近すぎる
 };
 // 放射点のある星座のあたりの星の図（空を見上げた向き：上が北、左が東）
@@ -451,6 +458,7 @@ export function meteorStoryHtml(ev, date) {
   if (!o?.value && !k?.stars?.value) return "";
   const moid = ev.parent?.moid?.value;
   const peak = peakDate(ev, date);
+  const body = o?.value ? "彗星" : "もとの天体（母天体）"; // 母天体が確定していない流星群（しぶんぎ座）は、軌道の図も「彗星」の字も出さない
   return `<section class="meteor-story">
     <h3 class="event-h">しくみ：どうして${esc(k?.name ?? "その星座")}から降ってくるの？</h3>
     ${
@@ -464,10 +472,10 @@ export function meteorStoryHtml(ev, date) {
     ${
       k?.stars?.value
         ? `<figure class="story-fig">${constellationSvg(ev)}
-      <figcaption>② 地上から見ると、ちりはほぼ平行に飛び込んでくるので、空の一点（放射点）から流れ出すように見えます。その点が${esc(k.name)}にあります。<br>
+      <figcaption>${o?.value ? "② " : ""}地上から見ると、ちりはほぼ平行に飛び込んでくるので、空の一点（放射点）から流れ出すように見えます。その点が${esc(k.name)}にあります。<br>
       <span class="k">星の位置：${src(k.stars.source, "IAU 星名一覧")}（J2000）。線は${esc(k.name)}の形の一部（イメージ）。放射点：${src(ev.radiant.source)}。</span></figcaption></figure>`
         : ""
     }
-    <p class="small">ちりは彗星の通り道に沿って広がっていて、地球がそこを横切ると、まとめて大気に飛び込みます。${esc(k?.name ?? "星座")}は「ちりが来る向き」で、彗星がいまそこにあるわけではありません。<span class="k">（説明：${src("https://www.nao.ac.jp/astro/basic/meteor-shower.html", "国立天文台 流星群とは")}）</span></p>
+    <p class="small">ちりは${body}の通り道に沿って広がっていて、地球がそこを横切ると、まとめて大気に飛び込みます。${esc(k?.name ?? "星座")}は「ちりが来る向き」で、${body}がいまそこにあるわけではありません。<span class="k">（説明：${src("https://www.nao.ac.jp/astro/basic/meteor-shower.html", "国立天文台 流星群とは")}）</span></p>
   </section>`;
 }

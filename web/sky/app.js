@@ -3,7 +3,7 @@
 // 位置は県（県庁あたり）だけ。GPS は使わない。記録・写真はこの端末の中だけ（送らない）
 import { satrecFromOrbit } from "../js/orbit.js";
 import { findVisiblePasses, observerOf, skyAt, dir8, SUN_BELOW } from "../js/passes.js";
-import { radiantSky, meteorNight, moonEci, moonLit, activeMeteors } from "../js/meteors.js";
+import { radiantSky, meteorNight, moonEci, moonLit, activeMeteors, radiantRiseIndex, THIN_MOON } from "../js/meteors.js";
 import { whenWord, clockWord, loadPrefecture, savePrefecture } from "../js/tonight.js";
 import { esc } from "../js/format.js";
 import { gstime, eciToEcf, ecfToLookAngles } from "../vendor/satellite.min.js";
@@ -105,11 +105,11 @@ function meteorTonightRaw(now) {
   const night = meteorNight(meteorEvent.radiant.value, observer(), now);
   if (!night) return null;
   const { samples } = night;
-  const rise = samples[0].rad.el > 0 ? null : samples.find((x) => x.rad.el > 0)?.date ?? null;
+  const rise = samples[radiantRiseIndex(samples)]?.date ?? null; // 宵に沈んで夜中にまたのぼるもの（しぶんぎ座）もある
   const moonSet = samples.find((x, i) => i > 0 && samples[i - 1].moon.el > 0 && x.moon.el <= 0)?.date ?? null;
   const moonRise = samples.find((x, i) => i > 0 && samples[i - 1].moon.el <= 0 && x.moon.el > 0)?.date ?? null;
-  // 見ごろ（計算の目安）：月が沈んでいて、放射点が高さ25°以上
-  let good = samples.filter((x) => x.moon.el < 0 && x.rad.el >= 25);
+  // 見ごろ（計算の目安）：月が沈んでいて（細い月は気にしない）、放射点が高さ25°以上
+  let good = samples.filter((x) => (x.moon.el < 0 || night.moonLit < THIN_MOON) && x.rad.el >= 25);
   if (!good.length) good = samples.filter((x) => x.rad.el >= 25);
   const best = good.length ? { start: good[0].date, end: good.at(-1).date, moonless: good[0].moon.el < 0 } : null;
   return { ...night, rise, moonSet, moonRise, best };
@@ -224,7 +224,7 @@ function homeMeteor(now) {
       <li>放射点：<a href="${esc(ev.radiant.source)}" target="_blank" rel="noopener">${esc(ev.radiant.note ?? ev.radiant.source)}</a></li>
       ${rate ? `<li>数の目安：${esc(rate)}（<a href="${esc(ev.rate.source)}" target="_blank" rel="noopener">${esc(ev.rate.note ?? "出典")}</a>）</li>` : ""}
       ${ev.constellation?.stars ? `<li>星座の星の位置：<a href="${esc(ev.constellation.stars.source)}" target="_blank" rel="noopener">${esc(ev.constellation.stars.note ?? "出典")}</a></li>` : ""}
-      <li>放射点・月の位置と「見ごろ」は、VOYASCOPE がブラウザで計算した目安です（月が沈んでいて、放射点が高さ25°以上の時間）</li>
+      <li>放射点・月の位置と「見ごろ」は、VOYASCOPE がブラウザで計算した目安です（月が沈んでいるか細くて、放射点が高さ25°以上の時間）</li>
     </ul></details>`;
 }
 

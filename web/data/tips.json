@@ -257,6 +257,21 @@
     "end": "2026-10-23T15:00:00.000Z"
    },
    "href": "sky/?s=meteor&m=orionids-2026"
+  },
+  {
+   "id": "quadrantids-2027",
+   "kind": "meteor",
+   "name": "流星群",
+   "title": "しぶんぎ座流星群の極大",
+   "when": {
+    "date": "2027-01-04"
+   },
+   "status": "scheduled",
+   "show": {
+    "start": "2026-12-27T15:00:00.000Z",
+    "end": "2027-01-05T15:00:00.000Z"
+   },
+   "href": "sky/?s=meteor&m=quadrantids-2027"
   }
  ]
 }
