@@ -19,9 +19,9 @@
   },
   "status": {
     "value": "operating",
-    "source": "https://science.nasa.gov/blogs/voyager/2026/12/10/nasas-voyager-1-sending-data-to-earth-again/",
-    "as_of": "2026-12-11",
-    "note": "11月14日にデータが止まり、12月8日に機体のデータは戻った。科学データはまだ送らない形で、NASA が原因を調べている"
+    "source": "https://science.nasa.gov/blogs/voyager/2026/12/22/nasas-voyager-1-returns-science-data-to-earth-again/",
+    "as_of": "2026-12-28",
+    "note": "11月14日にデータが止まったが、機体のデータは12月8日、科学データは12月19日に、また届き始めた"
   },
   "location": {
     "value": "太陽圏の外の「恒星間空間」を飛んでいる。人がつくったもので、いちばん遠くにある",
@@ -57,9 +57,9 @@
       "url": "https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/"
     },
     {
-      "label": "NASA の Voyager ブログ（2026年12月10日）",
-      "url": "https://science.nasa.gov/blogs/voyager/2026/12/10/nasas-voyager-1-sending-data-to-earth-again/"
+      "label": "NASA の Voyager ブログ（2026年12月22日）",
+      "url": "https://science.nasa.gov/blogs/voyager/2026/12/22/nasas-voyager-1-returns-science-data-to-earth-again/"
     }
   ],
-  "updated_at": "2026-12-11"
+  "updated_at": "2026-12-28"
 }

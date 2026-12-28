@@ -14,21 +14,21 @@
   },
   "launch_date": {
     "value": "2026-10-20",
-    "source": "https://www.jaxa.jp/press/2026/08/20260820-1_j.html",
-    "as_of": "2026-10-20",
-    "note": "日本時間 4時41分03秒の予定どおり打ち上げ（JAXA の打上げライブ中継で確認）"
+    "source": "https://www.jaxa.jp/press/2026/10/20261020-1_j.html",
+    "as_of": "2026-12-28",
+    "note": "日本時間 4時41分03秒に打ち上げ（JAXA の打上げ結果）"
   },
   "status": {
     "value": "operating",
-    "source": "https://www.youtube.com/watch?v=sZGyK9jfoy4",
-    "as_of": "2026-10-20",
-    "note": "2026-10-20 4:41 に打ち上げ、5:52 ごろ H3 ロケットから分離（JAXA の打上げライブ中継で確認）"
+    "source": "https://www.jaxa.jp/press/2026/10/20261021-1_j.html",
+    "as_of": "2026-12-28",
+    "note": "2026年10月21日に、太陽電池パドルの展開などの初期の重要な運用を終え、探査機が健全なことを確かめた（JAXA）"
   },
   "location": {
-    "value": "H3ロケット10号機から分離し、火星へ向かう軌道に入った",
-    "source": "https://www.youtube.com/watch?v=sZGyK9jfoy4",
-    "as_of": "2026-10-20",
-    "note": "JAXA の打上げライブ中継で確認。JAXA の打上げ結果のお知らせが出たら出典を差し替える"
+    "value": "地球から火星圏へ向かう途中",
+    "source": "https://www.jaxa.jp/press/2026/12/20261216-1_j.html",
+    "as_of": "2026-12-28",
+    "note": "JAXA の 2026-12-16 のお知らせ「地球から火星圏への往路」"
   },
   "mission": {
     "value": "火星の衛星フォボスを観測し、表面の砂や岩石を地球に持ち帰る",
@@ -54,9 +54,9 @@
       "url": "https://www.mmx.jaxa.jp/"
     },
     {
-      "label": "JAXA プレスリリース（MMX の打上げ）",
-      "url": "https://www.jaxa.jp/press/2026/08/20260820-1_j.html"
+      "label": "JAXA 打上げ結果（2026年10月20日）",
+      "url": "https://www.jaxa.jp/press/2026/10/20261020-1_j.html"
     }
   ],
-  "updated_at": "2026-10-21"
+  "updated_at": "2026-12-28"
 }

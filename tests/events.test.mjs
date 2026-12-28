@@ -152,7 +152,8 @@ test("詳細：出典を項目ごとに、打ち上げは残り時間と射場",
   assert.match(html, /data-live="countdown"/);
   assert.match(html, /種子島宇宙センター/);
   assert.match(html, /2026年11月9日（月）まで/);
-  assert.match(html, /JAXA プレスリリース（MMX の打上げ時刻・10月18日）<\/a> <span class="k">（日時・予備期間）/);
+  assert.match(html, /JAXA 打上げ結果（2026年10月20日）<\/a> <span class="k">（日時/); // 2026-12-28 に、日時の出典を打上げ結果に
+  assert.match(html, /JAXA プレスリリース（MMX の打上げ時刻・10月18日）<\/a> <span class="k">（予備期間/);
   assert.match(html, /打ち上がるまで、軌道は描きません/);
   // 予定の時刻を過ぎたら、残り時間の代わりに「公式の発表で確かめて」
   const after = eventPanelHtml(card, at("2026-10-19T20:00:00Z"));
