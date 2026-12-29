@@ -2,18 +2,18 @@
   "$comment": "Launch Library 2（The Space Devs）の打ち上げ予定から scripts/fetch-launches.mjs が作る。手で編集しない。宇宙機関の公式の発表ではない（画面では「参考」の印を付ける）",
   "source": "https://thespacedevs.com/llapi",
   "source_label": "Launch Library 2（The Space Devs）",
-  "fetched_at": "2026-12-29T07:09:55.643Z",
+  "fetched_at": "2026-12-29T19:58:01.337Z",
   "days_ahead": 45,
   "launches": [
     {
       "id": "0825dab9-0f0f-4855-818e-3e88038d5799",
-      "net": "2026-12-30T01:20:00.000Z",
-      "precision": "min",
+      "net": "2026-12-30T01:28:11.000Z",
+      "precision": "sec",
       "window_end": "2026-12-30T05:20:00.000Z",
       "status": "go",
       "status_label": "Go",
       "status_ja": "日時が確かめられている",
-      "updated": "2026-12-28T01:20:16Z",
+      "updated": "2026-12-29T16:54:25Z",
       "rocket": {
         "name": "Falcon 9",
         "full_name": "Falcon 9 Block 5"
@@ -166,10 +166,10 @@
       "net": "2027-01-19T19:35:00.000Z",
       "precision": "min",
       "window_end": null,
-      "status": "tbc",
-      "status_label": "TBC",
-      "status_ja": "日付はほぼ決まり、公式の確認を待っている",
-      "updated": "2026-12-18T14:58:50Z",
+      "status": "go",
+      "status_label": "Go",
+      "status_ja": "日時が確かめられている",
+      "updated": "2026-12-29T19:38:39Z",
       "rocket": {
         "name": "Atlas V N22",
         "full_name": "Atlas V N22"
