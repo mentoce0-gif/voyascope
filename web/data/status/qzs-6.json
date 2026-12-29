@@ -3,8 +3,8 @@
   "id": "qzs-6",
   "source": "https://sys.qzss.go.jp/dod/constellation.html",
   "source_label": "みちびきウェブサイト「衛星運用状況」",
-  "page_updated": "2026-12-28",
-  "fetched_at": "2026-12-28T22:28:20.226Z",
+  "page_updated": "2026-12-29",
+  "fetched_at": "2026-12-29T07:09:55.257Z",
   "name": "QZS06",
   "svn": "007",
   "services": [
@@ -51,5 +51,15 @@
       "naqu": null
     }
   ],
-  "notices": []
+  "notices": [
+    {
+      "number": "2026287",
+      "type": "PNT_FCSTDV",
+      "kind": "forecast",
+      "svn": "007",
+      "subject": "SVN007 (PRN200) FORECAST OUTAGE JDAY 006/0459 - JDAY 010/0459",
+      "start": "2027-01-06T04:59:00.000Z",
+      "stop": "2027-01-10T04:59:00.000Z"
+    }
+  ]
 }
