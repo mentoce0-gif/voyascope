@@ -2,18 +2,18 @@
   "$comment": "Launch Library 2（The Space Devs）の打ち上げ予定から scripts/fetch-launches.mjs が作る。手で編集しない。宇宙機関の公式の発表ではない（画面では「参考」の印を付ける）",
   "source": "https://thespacedevs.com/llapi",
   "source_label": "Launch Library 2（The Space Devs）",
-  "fetched_at": "2026-12-30T06:27:12.995Z",
+  "fetched_at": "2026-12-30T23:33:01.953Z",
   "days_ahead": 45,
   "launches": [
     {
-      "id": "935c53f8-218c-425f-9644-6d083e9aa2fc",
-      "net": "2027-01-02T17:38:00.000Z",
+      "id": "c277ebf9-3ce3-49d6-b212-2f350a2b89ee",
+      "net": "2027-01-07T23:49:00.000Z",
       "precision": "min",
-      "window_end": "2027-01-02T21:38:00.000Z",
-      "status": "go",
-      "status_label": "Go",
-      "status_ja": "日時が確かめられている",
-      "updated": "2026-12-30T03:13:06Z",
+      "window_end": "2027-01-08T03:06:00.000Z",
+      "status": "tbc",
+      "status_label": "TBC",
+      "status_ja": "日付はほぼ決まり、公式の確認を待っている",
+      "updated": "2026-12-30T15:24:03Z",
       "rocket": {
         "name": "Falcon 9",
         "full_name": "Falcon 9 Block 5"
@@ -23,10 +23,49 @@
         "ja": "スペースX"
       },
       "mission": {
-        "name": "Starlink Group 15-19",
+        "name": "Amazon Leo (LF-05)",
         "placeholder": false,
         "type": "Communications",
         "type_ja": "通信",
+        "orbit": "Low Earth Orbit",
+        "orbit_ja": "低軌道"
+      },
+      "site": {
+        "location_id": 12,
+        "name": "Cape Canaveral SFS, FL, USA",
+        "ja": "ケープカナベラル宇宙軍基地",
+        "short": "ケープカナベラル",
+        "pad": "Space Launch Complex 40",
+        "country": "USA",
+        "country_ja": "アメリカ",
+        "position": {
+          "lat": 28.56194122,
+          "lng": -80.57735736
+        }
+      }
+    },
+    {
+      "id": "0825dab9-0f0f-4855-818e-3e88038d5799",
+      "net": "2027-01-08T23:02:00.000Z",
+      "precision": "min",
+      "window_end": "2027-01-09T03:02:00.000Z",
+      "status": "go",
+      "status_label": "Go",
+      "status_ja": "日時が確かめられている",
+      "updated": "2026-12-30T20:37:23Z",
+      "rocket": {
+        "name": "Falcon 9",
+        "full_name": "Falcon 9 Block 5"
+      },
+      "provider": {
+        "name": "SpaceX",
+        "ja": "スペースX"
+      },
+      "mission": {
+        "name": "USSF-494",
+        "placeholder": false,
+        "type": "Government/Top Secret",
+        "type_ja": "政府（内容は非公開）",
         "orbit": "Low Earth Orbit",
         "orbit_ja": "低軌道"
       },
@@ -45,14 +84,14 @@
       }
     },
     {
-      "id": "0825dab9-0f0f-4855-818e-3e88038d5799",
-      "net": "2027-01-04T00:11:00.000Z",
+      "id": "5ec63207-4b41-4a8c-ad8b-1d8f1d9031fb",
+      "net": "2027-01-10T02:45:00.000Z",
       "precision": "min",
-      "window_end": "2027-01-04T04:11:00.000Z",
-      "status": "go",
-      "status_label": "Go",
-      "status_ja": "日時が確かめられている",
-      "updated": "2026-12-30T01:13:20Z",
+      "window_end": "2027-01-10T06:45:00.000Z",
+      "status": "tbc",
+      "status_label": "TBC",
+      "status_ja": "日付はほぼ決まり、公式の確認を待っている",
+      "updated": "2026-12-30T15:24:20Z",
       "rocket": {
         "name": "Falcon 9",
         "full_name": "Falcon 9 Block 5"
@@ -62,7 +101,7 @@
         "ja": "スペースX"
       },
       "mission": {
-        "name": "USSF-494",
+        "name": "USSF-xxx (\"R-10\")",
         "placeholder": false,
         "type": "Government/Top Secret",
         "type_ja": "政府（内容は非公開）",
