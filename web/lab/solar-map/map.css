@@ -1,0 +1,71 @@
+:root {
+  color-scheme: dark;
+  --bg: #050e1f; --mint: #5ef2c2; --amber: #ffb547; --text: #d9f4ea; --dim: #8fb3a8; --line: rgba(94, 242, 194, 0.22);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: "Zen Kaku Gothic New", system-ui, sans-serif; line-height: 1.55; }
+.mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+a { color: var(--mint); }
+h1 { margin: 0; font-size: 1.35rem; line-height: 1.3; }
+h2 { margin: 0 0 6px; font-size: 0.9rem; color: var(--amber); }
+ul, ol { list-style: none; margin: 0; padding: 0; }
+.k { margin: 0 0 8px; font-size: 0.78rem; color: var(--dim); }
+
+header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 16px 10px; }
+.date { margin: 0; font-size: 0.72rem; white-space: nowrap; color: var(--dim); }
+.views { display: flex; border: 1px solid var(--mint); border-radius: 4px; overflow: hidden; flex: none; }
+.views button { min-height: 44px; padding: 0 12px; font-size: 0.85rem; color: var(--mint); }
+.views button[aria-pressed="true"] { background: var(--mint); color: var(--bg); font-weight: 700; }
+
+/* ---------- 地図 ---------- */
+.stage { position: relative; height: min(108vw, 66vh); min-height: 380px; overflow: hidden; }
+.stage svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.orbit { fill: none; stroke: #6f93a8; stroke-opacity: 0.55; stroke-width: 1; }
+.past { fill: none; stroke: var(--amber); stroke-width: 2; }
+.future { fill: none; stroke: var(--amber); stroke-width: 1.5; stroke-dasharray: 3 5; }
+.lead { stroke: var(--dim); stroke-opacity: 0.7; stroke-width: 1; }
+.mark { position: absolute; left: 0; top: 0; white-space: nowrap; line-height: 1.2; will-change: transform; }
+.mark.planet { font-size: 0.78rem; color: #b9d2ca; pointer-events: none; text-shadow: 0 0 3px var(--bg), 0 0 3px var(--bg), 0 0 3px var(--bg); }
+.mark.craft { display: flex; align-items: center; gap: 4px; font-size: 0.88rem; font-weight: 700; color: var(--mint); min-height: 44px; text-shadow: 0 0 4px var(--bg), 0 0 4px var(--bg); }
+.mark.craft[data-id="mmx"] { color: var(--amber); }
+.mark img { width: 44px; height: 44px; }
+.scale { position: absolute; left: 16px; bottom: 6px; margin: 0; font-size: 0.75rem; color: var(--dim); pointer-events: none; }
+
+.card { position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 5; padding: 14px 16px; background: #0c2140; border: 1px solid var(--mint); border-radius: 8px; font-size: 0.88rem; max-width: 420px; }
+.card h3 { margin: 0 44px 4px 0; font-size: 1.05rem; }
+.card p { margin: 0 0 6px; }
+.card .close { position: absolute; top: 0; right: 0; width: 44px; height: 44px; text-align: center; font-size: 1.2rem; }
+.card .src { font-size: 0.75rem; color: var(--dim); }
+
+/* ---------- まわりの一覧 ---------- */
+.side, .next { padding: 14px 16px; }
+.side li { border-top: 1px solid var(--line); padding: 6px 0; }
+.side .place { font-size: 0.78rem; color: var(--dim); }
+.row { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; font-size: 0.92rem; line-height: 1.35; }
+.row img { width: 36px; height: 36px; flex: none; }
+.row .km { display: block; font-size: 0.78rem; color: var(--dim); }
+.row b { color: var(--mint); font-weight: 700; }
+#unknown-box { margin-top: 18px; }
+.next ol { display: grid; gap: 0 24px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+.next li { display: flex; gap: 12px; align-items: baseline; padding: 8px 0; border-top: 1px solid var(--line); font-size: 0.9rem; }
+.next time { flex: none; width: 5.6em; color: var(--amber); font-size: 0.82rem; }
+.next small { color: var(--dim); display: block; }
+footer { padding: 8px 16px 28px; font-size: 0.75rem; color: var(--dim); }
+footer p { margin: 0 0 6px; max-width: 80em; }
+
+@media (min-width: 1000px) {
+  header { padding: 16px 24px 6px; }
+  h1 { font-size: 1.7rem; }
+  main { display: grid; grid-template-columns: 220px minmax(0, 1fr) 250px; grid-template-areas: "here stage off" "next next next"; }
+  .stage { grid-area: stage; height: max(480px, calc(100vh - 250px)); }
+  .here { grid-area: here; padding-left: 24px; }
+  .off { grid-area: off; padding-right: 24px; }
+  .next { grid-area: next; padding: 8px 24px 14px; }
+  .mark.planet { font-size: 0.85rem; }
+  .mark.craft { font-size: 1rem; }
+  .mark img { width: 52px; height: 52px; }
+  footer { padding: 4px 24px 24px; }
+}

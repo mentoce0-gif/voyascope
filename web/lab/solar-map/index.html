@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>太陽系のいま（試作）— VOYASCOPE</title>
+  <!-- 試作の部屋 05：太陽系の探査機を1枚で見わたす地図。機体の絵は node scripts/build-map-icons.mjs で作る -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#050e1f">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
+  <link rel="stylesheet" href="map.css">
+  <script type="module" src="map.js"></script>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>太陽系のいま</h1>
+      <p class="date mono" id="date"></p>
+    </div>
+    <div class="views" role="group" aria-label="見る範囲">
+      <button type="button" data-view="inner">火星まで</button>
+      <button type="button" data-view="whole">海王星まで</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="stage" id="stage" aria-label="太陽系の地図">
+      <svg id="svg" aria-hidden="true"></svg>
+      <div id="marks"></div>
+      <p class="scale" id="scale"></p>
+      <aside class="card" id="card" hidden></aside>
+    </section>
+
+    <section class="side here">
+      <h2>どこに、何がいる</h2>
+      <ul id="here"></ul>
+    </section>
+    <section class="side off">
+      <h2>海王星より遠く</h2>
+      <p class="k">地図の外。数字は地球からの距離</p>
+      <ul id="beyond"></ul>
+      <div id="unknown-box">
+        <h2>旅の途中</h2>
+        <p class="k">距離は分かるが、方角のデータがまだないので、地図には置いていない</p>
+        <ul id="unknown"></ul>
+      </div>
+    </section>
+
+    <section class="next">
+      <h2>これからの出来事</h2>
+      <ol id="events"></ol>
+    </section>
+  </main>
+
+  <footer>
+    <p>惑星の位置は計算（Astronomy Engine）。MMX は計画の軌道から計算しただいたいの位置で、到着日は仮。星と機体の大きさ、ウェッブと地球の間は誇張。小惑星帯の点はイメージ。</p>
+    <p id="credit"></p>
+    <p>非公式のファンメイド作品です。JAXA・NASA などの宇宙機関とは関係ありません。<a href="../">試作の部屋へ戻る</a></p>
+  </footer>
+</body>
+</html>
